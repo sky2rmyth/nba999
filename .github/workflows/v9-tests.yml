@@ -1,0 +1,16 @@
+name: V9 engine tests
+on:
+  push:
+    branches: [v9-three-engine-rollout]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run independent V9 engine tests
+        run: python -m unittest discover -s v9/tests -v

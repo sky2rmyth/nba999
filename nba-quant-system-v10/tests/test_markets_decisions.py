@@ -40,3 +40,16 @@ def test_decision_is_not_forced():
 def test_positive_edge_can_qualify():
     strong = evaluate_side("spread", "away", 0.60, 0.52, 1.95)
     assert strong.recommendation
+
+
+def test_push_aware_quarter_line_ev():
+    from app.decision import evaluate_two_sides
+    result = evaluate_two_sides(
+        "total", "OVER", "UNDER",
+        win_a=0.5, win_b=0.0, push_probability=0.5,
+        odds_a=2.0, odds_b=2.0, min_edge=0.0, min_ev=0.0,
+    )
+    assert result["decision"] == "OVER"
+    assert result["sides"][0]["expected_value"] == pytest.approx(0.5)
+    assert result["sides"][0]["conditional_probability"] == pytest.approx(1.0)
+    assert result["sides"][1]["loss_probability"] == pytest.approx(0.5)

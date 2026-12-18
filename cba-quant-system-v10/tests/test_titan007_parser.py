@@ -40,7 +40,8 @@ def test_titan007_extracts_open_and_live_lines_for_each_book():
     assert crow_open["raw_line"] == 11.5
     assert crow_open["line"] == -11.5
     assert crow_live["line"] == -15.5
-    assert crow_live["home_odds"] == 0.90
+    assert crow_live["home_odds"] == 1.90
+    assert crow_live["source_label"].endswith("HK_ODDS")
     assert crow_live["direction_verified"] is True
 
 

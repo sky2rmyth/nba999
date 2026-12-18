@@ -60,6 +60,32 @@ def score_bucket(records):
     return {"n":n,"hit_rate":hit,"brier":brier,"log_loss":ll}
 
 
+def external_market_benchmark():
+    path=DATA_DIR/"tipsaudit-1x2-public-ccby.csv"
+    if not path.exists():
+        return {"n":0,"note":"TipsAudit dataset unavailable"}
+    records=[]
+    with path.open(newline="",encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r.get("void_reason") or r.get("result") not in {"1","X","2"}:
+                continue
+            if r.get("teams_reversed_after_logging")=="1":
+                continue
+            try:
+                p=[float(r["fair_prob_home"]),float(r["fair_prob_draw"]),float(r["fair_prob_away"])]
+                if any(x<=0 or x>=1 for x in p) or abs(sum(p)-1)>.005:
+                    continue
+                actual={"1":0,"X":1,"2":2}[r["result"]]
+                records.append({"hit":int(max(range(3),key=lambda i:p[i])==actual),
+                    "brier":sum((p[i]-int(i==actual))**2 for i in range(3)),
+                    "log_loss":-math.log(max(min(p[actual],1-1e-15),1e-15))})
+            except (KeyError,ValueError):
+                continue
+    result=score_bucket(records)
+    result["note"]="Separate external market-probability benchmark; not the V10 model and not same-period paired evaluation"
+    return result
+
+
 def run_training():
     rows=load_results()
     if not rows:
@@ -67,12 +93,12 @@ def run_training():
     by_comp=defaultdict(list)
     for r in rows: by_comp[r["competition_id"]].append(r)
     per_comp={}
-    all_1x2=[]; all_total=[]; all_btts=[]
+    all_1x2=[]; all_total=[]; all_btts=[]\n    all_base_1x2=[]; all_base_total=[]; all_base_btts=[]
     skipped={}
     for comp, games in sorted(by_comp.items()):
         games.sort(key=lambda x:x["event_time"])
         test=[g for g in games if g["event_time"]>=TEST_START]
-        hist=[]; one=[]; totals=[]; btts_rows=[]; skip=0
+        hist=[]; one=[]; totals=[]; btts_rows=[]\n        base_one=[]; base_totals=[]; base_btts=[]; skip=0
         for game in games:
             if game["event_time"]<TEST_START:
                 hist.append(game); continue
@@ -90,12 +116,12 @@ def run_training():
                 one.append({"hit":int(max(range(3),key=lambda i:p1x2[i])==actual),
                     "brier":sum((p1x2[i]-int(i==actual))**2 for i in range(3)),
                     "log_loss":-math.log(p_actual)})
-                actual_over=int(game["home_score"]+game["away_score"]>2.5)
+                actual_over=int(game["home_score"]+game["away_score"]>2.5)\n                if pre:\n                    base_totals.append({"hit":int((bo>=.5)==bool(actual_over)),\n                        "brier":(bo-actual_over)**2+(1-bo-(1-actual_over))**2,\n                        "log_loss":-math.log(max(min(bo if actual_over else 1-bo,1-1e-15),1e-15))})
                 po=p_over if actual_over else p_under
                 totals.append({"hit":int((p_over>=.5)==bool(actual_over)),
                     "brier":(p_over-actual_over)**2+(p_under-(1-actual_over))**2,
                     "log_loss":-math.log(max(min(po,1-1e-15),1e-15))})
-                actual_btts=int(game["home_score"]>0 and game["away_score"]>0)
+                actual_btts=int(game["home_score"]>0 and game["away_score"]>0)\n                if pre:\n                    base_btts.append({"hit":int((bb>=.5)==bool(actual_btts)),\n                        "brier":(bb-actual_btts)**2+(1-bb-(1-actual_btts))**2,\n                        "log_loss":-math.log(max(min(bb if actual_btts else 1-bb,1-1e-15),1e-15))})
                 pb=p_btts if actual_btts else 1-p_btts
                 btts_rows.append({"hit":int((p_btts>=.5)==bool(actual_btts)),
                     "brier":(p_btts-actual_btts)**2+(1-p_btts-(1-actual_btts))**2,

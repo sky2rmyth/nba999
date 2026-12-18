@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 from typing import Any
+from .competition import classify_competition
 
 
 class SnapshotError(ValueError):
@@ -30,6 +31,12 @@ class PageSnapshot:
     snapshot_id: str
     sport: str
     competition: str
+    competition_classification: dict[str, Any]
+    season: str | None
+    stage: str | None
+    leg: str | None
+    neutral_venue: bool | None
+    venue: str | None
     event_id: str
     event_time: str
     captured_at: str
@@ -100,7 +107,11 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             timing=timing, direction_verified=verified))
     return PageSnapshot(
         snapshot_id=str(payload["snapshot_id"]), sport="football",
-        competition=str(payload["competition"]), event_id=str(payload["event_id"]),
+        competition=str(payload["competition"]),
+        competition_classification=classify_competition(str(payload["competition"]), competition_code=payload.get("competition_code")),
+        season=payload.get("season"), stage=payload.get("stage"), leg=payload.get("leg"),
+        neutral_venue=payload.get("neutral_venue"), venue=payload.get("venue"),
+        event_id=str(payload["event_id"]),
         event_time=str(payload["event_time"]),
         captured_at=str(payload.get("captured_at") or datetime.now(timezone.utc).isoformat()),
         home_team=str(payload["home_team"]), away_team=str(payload["away_team"]),

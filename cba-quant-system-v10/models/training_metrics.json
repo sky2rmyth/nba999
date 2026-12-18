@@ -1,0 +1,87 @@
+{
+  "sport": "cba",
+  "model_version": "CBA-SCORE-V1",
+  "source": "BALLDONTLIE completed games API",
+  "api_games_fetched": 5483,
+  "usable_pregame_rows": 5406,
+  "first_event": "2015-11-15T11:35:00+00:00",
+  "last_event": "2026-12-17T11:35:00+00:00",
+  "feature_count": 17,
+  "target": [
+    "home_score",
+    "away_score"
+  ],
+  "market_labels_available": false,
+  "walk_forward_folds": [
+    {
+      "train_samples": 2972,
+      "validation_samples": 432,
+      "home": {
+        "mae": 11.484023733951322,
+        "rmse": 14.986127128924387,
+        "r2": 0.13894930074676415,
+        "test_samples": 432
+      },
+      "away": {
+        "mae": 11.644208936397158,
+        "rmse": 15.380944614475881,
+        "r2": 0.13947438103593424,
+        "test_samples": 432
+      }
+    },
+    {
+      "train_samples": 3513,
+      "validation_samples": 432,
+      "home": {
+        "mae": 10.921912893728022,
+        "rmse": 14.73226661504059,
+        "r2": 0.002633002690656583,
+        "test_samples": 432
+      },
+      "away": {
+        "mae": 10.671233275858732,
+        "rmse": 13.911160805330107,
+        "r2": 0.075332363537986,
+        "test_samples": 432
+      }
+    },
+    {
+      "train_samples": 4053,
+      "validation_samples": 271,
+      "home": {
+        "mae": 12.112366228062562,
+        "rmse": 15.104133157381618,
+        "r2": 0.20980948074965733,
+        "test_samples": 271
+      },
+      "away": {
+        "mae": 10.709110017386962,
+        "rmse": 13.601082441300104,
+        "r2": 0.2068145008440101,
+        "test_samples": 271
+      }
+    }
+  ],
+  "final_holdout": {
+    "train_samples": 4324,
+    "test_samples": 1082,
+    "home_score": {
+      "mae": 10.296918957156294,
+      "rmse": 12.960201305933438,
+      "r2": 0.2892087005340348,
+      "test_samples": 1082
+    },
+    "away_score": {
+      "mae": 10.334130194379373,
+      "rmse": 12.83457622048111,
+      "r2": 0.23344543215054847,
+      "test_samples": 1082
+    }
+  },
+  "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
+  "created_at": "2026-12-18T08:10:35.352769+00:00",
+  "limitations": [
+    "No historical odds labels: no ATS/total betting probabilities or ROI claims.",
+    "Features use only games completed before each tip-off."
+  ]
+}

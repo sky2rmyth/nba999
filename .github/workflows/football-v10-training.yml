@@ -1,0 +1,35 @@
+name: Football V10.2 training
+on:
+  push:
+    branches: ["v10/football-independent"]
+    paths:
+      - "football-quant-system-v10/**"
+      - ".github/workflows/football-v10-training.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r football-quant-system-v10/requirements.txt
+      - name: Run tests
+        working-directory: football-quant-system-v10
+        run: pytest -q
+      - name: Train and walk-forward evaluate
+        working-directory: football-quant-system-v10
+        run: python -m app.train_model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-v10.2-trained-model-and-report
+          path: |
+            football-quant-system-v10/data/trained-model-v10.2.json
+            football-quant-system-v10/data/training-report-v10.2.json
+          retention-days: 90

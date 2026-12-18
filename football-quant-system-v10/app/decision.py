@@ -49,7 +49,7 @@ def evaluate_two_way(prob_a: float, prob_b: float, odds_a: float, odds_b: float,
     sides = []
     for label, p, cp, price, mp in zip(labels, [prob_a, prob_b], cond,
                                        [odds_a, odds_b], fair):
-        sides.append({"selection":label, "probability":p,
+        sides.append({"selection":label, "probability":p, "push_probability":push,
                       "conditional_probability":cp, "odds":price,
                       "fair_market_probability":mp, "edge":cp-mp,
                       "expected_value":p*(price-1)-(1-p-push)})

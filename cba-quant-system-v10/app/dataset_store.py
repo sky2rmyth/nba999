@@ -18,6 +18,16 @@ CREATE TABLE IF NOT EXISTS page_snapshots (
  normalized_json TEXT NOT NULL, missing_fields_json TEXT NOT NULL, created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_cba_snapshots_event ON page_snapshots(event_id,captured_at);
+CREATE TABLE IF NOT EXISTS market_observations (
+ snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
+ source_company TEXT NOT NULL, market TEXT NOT NULL CHECK(market IN ('spread','total','moneyline')),
+ period TEXT NOT NULL, timing TEXT NOT NULL CHECK(timing IN ('opening','live','closing')),
+ raw_line REAL, normalized_line REAL NOT NULL, home_odds REAL, away_odds REAL,
+ over_odds REAL, under_odds REAL, direction_verified INTEGER NOT NULL,
+ source_label TEXT, source_row_json TEXT NOT NULL,
+ PRIMARY KEY(snapshot_id,source_company,market,period,timing)
+);
+CREATE INDEX IF NOT EXISTS idx_cba_market_history ON market_observations(market,timing,source_company);
 CREATE TABLE IF NOT EXISTS predictions (
  prediction_id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
  sport TEXT NOT NULL CHECK(sport='cba'), model_name TEXT NOT NULL, model_version TEXT NOT NULL,
@@ -75,6 +85,21 @@ class DatasetStore:
                 snapshot["away_team"], snapshot.get("source_url"), snapshot.get("source_page_title"),
                 raw_content, digest, canonical_json(snapshot),
                 canonical_json(snapshot.get("missing_fields", [])), now))
+            for market in snapshot.get("markets", []):
+                company = market.get("source_company") or market.get("source_label")
+                if not company:
+                    continue
+                db.execute("""INSERT INTO market_observations
+                (snapshot_id,source_company,market,period,timing,raw_line,normalized_line,
+                 home_odds,away_odds,over_odds,under_odds,direction_verified,source_label,source_row_json)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+                    snapshot["snapshot_id"], str(company), market["market"],
+                    market.get("period", "full_game"), market.get("timing", "live"),
+                    market.get("raw_line"), float(market["line"]),
+                    market.get("home_odds"), market.get("away_odds"),
+                    market.get("over_odds"), market.get("under_odds"),
+                    int(bool(market.get("direction_verified", False))),
+                    market.get("source_label"), canonical_json(market.get("source_row", []))))
             db.execute("INSERT INTO audit_events(entity_type,entity_id,action,detail_json,created_at) VALUES(?,?,?,?,?)",
                        ("snapshot", snapshot["snapshot_id"], "created",
                         canonical_json({"raw_sha256": digest}), now))
@@ -125,6 +150,16 @@ class DatasetStore:
             return {"snapshots":db.execute("SELECT COUNT(*) FROM page_snapshots").fetchone()[0],
                     "predictions":db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0],
                     "settlements":db.execute("SELECT COUNT(*) FROM settlements").fetchone()[0]}
+
+    def market_observation_count(self) -> int:
+        with self.connect() as db:
+            return int(db.execute("SELECT COUNT(*) FROM market_observations").fetchone()[0])
+
+    def export_market_observations(self) -> list[dict[str, Any]]:
+        with self.connect() as db:
+            rows = db.execute("""SELECT * FROM market_observations
+                ORDER BY snapshot_id,source_company,market,timing""").fetchall()
+            return [dict(row) for row in rows]
 
     def export_jsonl(self, output: str | Path) -> int:
         with self.connect() as db, open(output,"w",encoding="utf-8") as stream:

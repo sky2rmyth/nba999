@@ -1,0 +1,66 @@
+from app.pipeline import run_nba_prediction_from_history
+
+
+def history_rows(n=210):
+    rows = []
+    for day in range(n):
+        rows.append({
+            "id": day + 1,
+            "datetime": f"2026-01-{(day % 28) + 1:02d}T12:00:00+00:00",
+            "status": "Final",
+            "home_team": "Boston Celtics",
+            "visitor_team": "Miami Heat",
+            "home_team_score": 105 + (day % 17),
+            "visitor_team_score": 98 + (day % 13),
+        })
+    # Make chronology unique and strictly increasing.
+    from datetime import datetime, timedelta, timezone
+    start = datetime(2025, 1, 1, tzinfo=timezone.utc)
+    for i, row in enumerate(rows):
+        row["datetime"] = (start + timedelta(days=i)).isoformat()
+    return rows
+
+
+def snapshot():
+    return {
+        "snapshot_id": "nba-pipeline-snap-1", "sport": "nba",
+        "competition": "NBA", "event_id": "nba-future-1",
+        "event_time": "2026-10-01T19:30:00+00:00",
+        "home_team": "Boston Celtics", "away_team": "Miami Heat",
+        "markets": [
+            {"market": "spread", "line": -4.5, "direction_verified": True,
+             "home_odds": 1.91, "away_odds": 1.91},
+            {"market": "total", "line": 220.5, "over_odds": 1.90,
+             "under_odds": 1.92},
+        ],
+    }
+
+
+def test_nba_pipeline_simulates_both_markets_and_archives_as_hold(tmp_path):
+    rows = history_rows()
+    rows.append({
+        "id": 999, "datetime": "2026-10-02T12:00:00+00:00", "status": "Final",
+        "home_team": "Boston Celtics", "visitor_team": "Miami Heat",
+        "home_team_score": 160, "visitor_team_score": 100,
+    })
+    result = run_nba_prediction_from_history(
+        snapshot(), rows, database_path=str(tmp_path / "nba.sqlite"),
+        min_training_rows=150, n_simulations=10_000,
+    )
+    assert result["model_status"] == "SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    assert result["historical_fit"]["excluded_future_games"] == 1
+    assert result["archive_counts"] == {"snapshots": 1, "predictions": 2, "settlements": 0}
+    assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
+    assert all(x["selection"] == "NO_BET" for x in result["results"])
+    assert all(x["simulation"]["simulation_count"] == 10_000 for x in result["results"])
+
+
+def test_nba_pipeline_refuses_unverified_handicap(tmp_path):
+    data = snapshot()
+    data["markets"][0]["direction_verified"] = False
+    result = run_nba_prediction_from_history(
+        data, history_rows(), database_path=str(tmp_path / "nba-unverified.sqlite"),
+        min_training_rows=150, n_simulations=10_000,
+    )
+    assert result["results"][0]["status"] == "SKIPPED"
+    assert result["archive_counts"]["predictions"] == 1

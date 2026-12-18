@@ -1,0 +1,136 @@
+"""End-to-end CBA page snapshot -> score baseline -> Monte Carlo -> two-sided EV -> archive.
+
+The caller must supply independently sourced CBA team profiles and league baselines.
+This module never guesses missing team statistics or handicap direction.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import uuid
+from typing import Any
+
+from .decision import evaluate_spread, evaluate_total
+from .dataset_store import DatasetStore
+from .market_simulation import simulate_markets
+from .page_snapshot import validate_page_snapshot
+from .score_model import TeamProfile, estimate_score_parameters
+
+
+def run_cba_prediction(
+    snapshot_payload: dict[str, Any],
+    team_profiles: dict[str, TeamProfile],
+    *,
+    league_pace: float,
+    league_offensive_rating: float,
+    home_court_points: float,
+    database_path: str,
+    model_version: str = "CBA-V10.1",
+    n_simulations: int = 200_000,
+    min_edge: float = 0.02,
+    min_ev: float = 0.01,
+    raw_page_content: str | None = None,
+    code_commit: str | None = None,
+) -> dict[str, Any]:
+    """Run and persist one CBA event snapshot.
+
+    Spread market line contract: line is normalized home_spread (negative means
+    home gives points; positive means away gives points). The page extractor must
+    set direction_verified=true only after checking team names, market labels,
+    favorite identity and corroborating page data.
+    """
+    snapshot = validate_page_snapshot(snapshot_payload)
+    if snapshot.home_team not in team_profiles or snapshot.away_team not in team_profiles:
+        raise ValueError("missing CBA TeamProfile; refusing to invent team statistics")
+    params = estimate_score_parameters(
+        team_profiles[snapshot.home_team], team_profiles[snapshot.away_team],
+        league_pace, league_offensive_rating, home_court_points,
+    )
+    store = DatasetStore(database_path)
+    store.save_snapshot(snapshot.to_dict(), raw_page_content)
+
+    results: list[dict[str, Any]] = []
+    for index, market in enumerate(snapshot.markets):
+        if market.market == "moneyline":
+            results.append({"market": "moneyline", "status": "SKIPPED",
+                            "reason": "moneyline simulation is not implemented in CBA V10.1"})
+            continue
+        if market.market == "spread" and not market.direction_verified:
+            results.append({"market": "spread", "status": "SKIPPED",
+                            "reason": "handicap direction is not verified"})
+            continue
+        if market.market == "spread" and (market.home_odds is None or market.away_odds is None):
+            results.append({"market": "spread", "status": "SKIPPED",
+                            "reason": "both home and away odds are required"})
+            continue
+        if market.market == "total" and (market.over_odds is None or market.under_odds is None):
+            results.append({"market": "total", "status": "SKIPPED",
+                            "reason": "both over and under odds are required"})
+            continue
+
+        sim = simulate_markets(
+            snapshot.event_id, model_version, params,
+            market.line if market.market == "spread" else 0.0,
+            market.line if market.market == "total" else 0.0,
+            n_simulations=n_simulations,
+        )
+        if market.market == "spread":
+            evaluation = evaluate_spread(sim, market.home_odds, market.away_odds,
+                                         min_edge=min_edge, min_ev=min_ev)
+            side_map = {"A": "HOME", "B": "AWAY"}
+        else:
+            evaluation = evaluate_total(sim, market.over_odds, market.under_odds,
+                                        min_edge=min_edge, min_ev=min_ev)
+            side_map = {"A": "OVER", "B": "UNDER"}
+
+        selected_key = evaluation["decision"]
+        selected = next((s for s in evaluation["sides"] if s["selection"] == selected_key), None)
+        selection = side_map.get(selected_key, "NO_BET")
+        prediction_id = str(uuid.uuid4())
+        now = datetime.now(timezone.utc).isoformat()
+        prediction = {
+            "prediction_id": prediction_id,
+            "snapshot_id": snapshot.snapshot_id,
+            "sport": "cba",
+            "model_name": "CBA-V10-independent",
+            "model_version": model_version,
+            "code_commit": code_commit,
+            "market": market.market,
+            "selection": selection,
+            "line": market.line,
+            "odds": selected["odds"] if selected else None,
+            "model_probability": selected["probability"] if selected else None,
+            "market_probability": selected["fair_market_probability"] if selected else None,
+            "edge": selected["edge"] if selected else None,
+            "expected_value": selected["expected_value"] if selected else None,
+            "decision": selection,
+            "decision_reason": evaluation["reason"],
+            "simulation_runs": sim["simulation_count"],
+            "random_seed": sim["random_seed"],
+            "predicted_at": now,
+            "home_team": snapshot.home_team,
+            "away_team": snapshot.away_team,
+            "simulation": sim,
+            "two_sided_evaluation": evaluation,
+            "score_parameters": {
+                "expected_home_score": params.expected_home_score,
+                "expected_away_score": params.expected_away_score,
+                "home_score_std": params.home_score_std,
+                "away_score_std": params.away_score_std,
+                "score_correlation": params.score_correlation,
+                "projected_pace": params.projected_pace,
+            },
+            "market_source_label": market.source_label,
+            "market_timing": market.timing,
+        }
+        store.save_prediction(prediction)
+        results.append({"market": market.market, "status": "SAVED",
+                        "prediction_id": prediction_id, "selection": selection,
+                        "line": market.line, "simulation": sim,
+                        "evaluation": evaluation})
+
+    return {
+        "sport": "cba", "event_id": snapshot.event_id,
+        "snapshot_id": snapshot.snapshot_id, "model_version": model_version,
+        "database": database_path, "results": results,
+        "archive_counts": store.dataset_counts(),
+    }

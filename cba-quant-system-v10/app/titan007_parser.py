@@ -18,6 +18,8 @@ class _TableParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.rows: list[list[str]] = []
         self.images: list[str] = []
+        self.row_links: list[list[str]] = []
+        self._links: list[str] | None = None
         self._row: list[str] | None = None
         self._cell: list[str] | None = None
 
@@ -29,6 +31,9 @@ class _TableParser(HTMLParser):
                 self.images.append(alt.strip())
         elif tag.lower() == "tr" and self._row is None:
             self._row = []
+            self._links = []
+        elif tag.lower() == "a" and self._row is not None and attrs.get("href") and self._links is not None:
+            self._links.append(attrs["href"])
         elif tag.lower() in {"td", "th"} and self._row is not None and self._cell is None:
             self._cell = []
 
@@ -46,7 +51,9 @@ class _TableParser(HTMLParser):
                 self._row.append(" ".join("".join(self._cell).split()))
                 self._cell = None
             self.rows.append(self._row)
+            self.row_links.append(self._links or [])
             self._row = None
+            self._links = None
 
 
 def _number(value: str) -> float | None:
@@ -90,6 +97,53 @@ def _direction_is_corroborated(rows: list[list[str]]) -> tuple[bool, dict[str, i
     }
 
 
+def _historical_result_rows(
+    rows: list[list[str]], row_links: list[list[str]], source_company: str | None
+) -> list[dict[str, Any]]:
+    """Extract page-reported past scores and associated spread/total result labels."""
+    in_history = False
+    results: list[dict[str, Any]] = []
+    for index, row in enumerate(rows):
+        joined = "|".join(row)
+        if all(token in joined for token in ("比赛时间", "比分", "让分盘", "总分盘")):
+            in_history = True
+            continue
+        if not in_history or len(row) < 12:
+            continue
+        score = _score(row[3])
+        raw_spread = _number(row[7])
+        total_points = _number(row[9])
+        total_line = _number(row[10])
+        if score is None or raw_spread is None or total_points is None or total_line is None:
+            continue
+        links = row_links[index] if index < len(row_links) else []
+        match_id = None
+        for link in links:
+            match = re.search(r"(?:matchid|id)=(\d+)", link, flags=re.I)
+            if match:
+                match_id = match.group(1)
+                break
+        if not match_id:
+            continue
+        margin = score[0] - score[1]
+        spread_diff = margin - raw_spread
+        home_cover = "win" if spread_diff > 0 else ("loss" if spread_diff < 0 else "push")
+        total_result = "over" if total_points > total_line else (
+            "under" if total_points < total_line else "push"
+        )
+        results.append({
+            "historical_event_id": match_id, "competition": row[0],
+            "match_date": row[1], "home_team": row[2], "away_team": row[4],
+            "home_score": score[0], "away_score": score[1],
+            "total_points": total_points, "raw_spread": raw_spread,
+            "normalized_home_spread": -raw_spread, "home_cover_result": home_cover,
+            "source_reported_ats": row[8], "total_line": total_line,
+            "total_result": total_result, "source_reported_total": row[11],
+            "source_company": source_company, "source_row": tuple(row),
+        })
+    return results
+
+
 def parse_titan007_cba_analysis(
     page_html: str,
     *,
@@ -128,6 +182,9 @@ def parse_titan007_cba_analysis(
     captured = captured_at or datetime.now(timezone.utc).isoformat()
     sid = snapshot_id or "titan007-cba-" + event_id + "-" + re.sub(r"[^0-9]", "", captured)
     direction_verified, direction_audit = _direction_is_corroborated(rows)
+    selected_match = re.search(r"<option[^>]*selected[^>]*>([^<]+)</option>", page_html, flags=re.I)
+    historical_company = selected_match.group(1).strip() if selected_match else None
+    historical_results = _historical_result_rows(rows, parser.row_links, historical_company)
 
     market_header = None
     markets: list[dict[str, Any]] = []
@@ -197,9 +254,11 @@ def parse_titan007_cba_analysis(
         "home_team": home,
         "away_team": away,
         "markets": markets,
+        "historical_results": historical_results,
         "source_url": source_url,
         "source_page_title": f"{home} vs {away} - Titan007 CBA",
         "raw_excerpt": page_html,
-        "missing_fields": [] if direction_verified else ["spread_direction_not_corroborated"],
+        "missing_fields": ([] if direction_verified else ["spread_direction_not_corroborated"])
+            + ([] if historical_results else ["historical_result_rows_not_found"]),
         "direction_audit": direction_audit,
     }

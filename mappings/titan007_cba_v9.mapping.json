@@ -1,0 +1,229 @@
+{
+  "mapping_version": "1.0",
+  "provider": "Titan007",
+  "extraction_mode": "DOM/table semantic mapping; CSS selectors intentionally not assumed",
+  "common_rules": [
+    "Preserve raw source text and source row for every mapped value.",
+    "Store all timestamps as ISO-8601 UTC; retain page timezone and original text when known.",
+    "Missing or unavailable values become null; never infer or fabricate.",
+    "Do not mix opening, current, and historical odds rows.",
+    "Verify home/away identity against page header and team links before normalizing odds.",
+    "Normalize handicap to home-team perspective: negative means home favored/giving points; positive means home underdog/receiving points. If page orientation cannot be verified, set normalized value null and retain raw value.",
+    "Keep full-game, first-half, and first-quarter markets separate.",
+    "Keep regular season, cup, preseason, summer league, and playoffs separately tagged."
+  ],
+  "sections": {
+    "match_header": {
+      "source_labels": [
+        "league",
+        "match date/time",
+        "home team",
+        "away team",
+        "venue",
+        "match id"
+      ],
+      "target": "match"
+    },
+    "bookmaker_odds": {
+      "source_labels": [
+        "公司",
+        "初",
+        "即时",
+        "主队",
+        "让分",
+        "客队",
+        "大分",
+        "总分",
+        "小分",
+        "变化"
+      ],
+      "target": "odds[]",
+      "extract_opening_and_current_separately": true
+    },
+    "league_standings": {
+      "source_labels": [
+        "赛",
+        "胜",
+        "负",
+        "得",
+        "失",
+        "净",
+        "排名",
+        "胜率",
+        "连胜负"
+      ],
+      "target": "team_profiles[]"
+    },
+    "head_to_head": {
+      "source_labels": [
+        "赛事",
+        "比赛时间",
+        "主队",
+        "比分(半场)",
+        "客队",
+        "胜负",
+        "分差",
+        "让分盘",
+        "盘路",
+        "总分",
+        "总分盘"
+      ],
+      "target": "head_to_head[]"
+    },
+    "recent_results": {
+      "source_labels": [
+        "赛事",
+        "比赛时间",
+        "主队",
+        "比分(半场)",
+        "客队",
+        "胜负",
+        "分差",
+        "让分盘",
+        "盘路",
+        "总分",
+        "总分盘"
+      ],
+      "target": "recent_games[]"
+    },
+    "spread_records": {
+      "source_labels": [
+        "赛",
+        "赢盘",
+        "走水",
+        "输盘",
+        "赢率",
+        "近6场"
+      ],
+      "target": "spread_records[]"
+    },
+    "total_records": {
+      "source_labels": [
+        "赛",
+        "大",
+        "走水",
+        "小",
+        "赢率",
+        "近6场"
+      ],
+      "target": "total_records[]"
+    },
+    "quarter_scoring": {
+      "source_labels": [
+        "第一节",
+        "第二节",
+        "第三节",
+        "第四节",
+        "加时",
+        "全场",
+        "得",
+        "失"
+      ],
+      "target": "quarter_stats[]"
+    },
+    "team_statistics": {
+      "source_labels": [
+        "投篮命中率",
+        "三分命中率",
+        "平均篮板",
+        "平均助攻",
+        "平均抢断",
+        "平均失误"
+      ],
+      "target": "team_statistics[]"
+    },
+    "score_distribution": {
+      "source_labels": [
+        "70-",
+        "71-80",
+        "81-90",
+        "91-100",
+        "101-110",
+        "111-120",
+        "120+",
+        "160-",
+        "161-170",
+        "171-180",
+        "181-190",
+        "191-200",
+        "201-210",
+        "211-220",
+        "221-230",
+        "230+"
+      ],
+      "target": "score_distributions[]"
+    },
+    "halftime_fulltime": {
+      "source_labels": [
+        "半场",
+        "全场",
+        "胜",
+        "和",
+        "负"
+      ],
+      "target": "halftime_fulltime[]"
+    },
+    "schedule": {
+      "source_labels": [
+        "赛事",
+        "时间",
+        "主队",
+        "比分",
+        "客队",
+        "与本场相隔"
+      ],
+      "target": "schedule[]"
+    },
+    "injuries_lineups": {
+      "source_labels": [
+        "正选",
+        "后备",
+        "球员",
+        "伤停情况"
+      ],
+      "target": "injuries_lineups[]"
+    },
+    "page_recommendation": {
+      "source_labels": [
+        "心水推介",
+        "信心指数",
+        "推荐理由"
+      ],
+      "target": "not_a_model_feature",
+      "use_for_training": false
+    }
+  },
+  "sport": "CBA",
+  "league_tags": [
+    "CBA",
+    "CBA Cup",
+    "CBA Preseason",
+    "CBA Summer League",
+    "CBA Playoffs"
+  ],
+  "cba_fields": {
+    "import_player": {
+      "source": "player profile/lineup/injury extension",
+      "target": "injuries_lineups[].import_player",
+      "note": "Foreign-player flag; null if source does not identify."
+    },
+    "import_player_count": {
+      "source": "team roster/box score",
+      "target": "team_statistics[].import_player_count"
+    },
+    "foreign_player_minutes_share": {
+      "source": "player minutes and team minutes",
+      "target": "team_statistics[].foreign_player_minutes_share",
+      "note": "Derived only when underlying minutes are available."
+    },
+    "half_stats": {
+      "source": "half-time team summary",
+      "target": "quarter_stats[].half_for and half_against"
+    },
+    "competition_type": {
+      "source": "league/competition label",
+      "target": "match.league",
+      "note": "Keep regular season, CBA Cup, preseason and playoffs distinct."
+    }
+  }
+}

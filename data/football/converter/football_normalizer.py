@@ -55,6 +55,10 @@ def convert_1x2(bookmaker: str, home: Any, draw: Any, away: Any, *, phase: str,
 def convert_handicap(bookmaker: str, source_line: float, home_price: Any, away_price: Any,
                      *, quoted_team: str, direction_verified: bool, phase: str,
                      period: str = "full_time", source_row: str | None = None) -> dict:
+    if phase not in {"opening", "current", "historical"}:
+        raise ValueError("invalid phase")
+    if period not in {"full_time", "first_half"}:
+        raise ValueError("invalid period")
     magnitude = parse_asian_handicap_line(source_line)
     signed_source = -magnitude if magnitude else 0.0
     line = normalize_home_handicap(signed_source, quoted_team, direction_verified=direction_verified)

@@ -8,6 +8,7 @@
 - `app/decision.py`：去水、双边 edge/EV；两边都评估，不达阈值则 NO_BET。
 - `app/page_snapshot.py` 与 `app/dataset_store.py`：CBA 专属页面数据与追加式审计存储。
 - `app/pipeline.py`：页面快照→得分参数→模拟→双边评估→预测存档的端到端流程。
+- `app/evaluation.py`：冻结盘口结算、时间顺序 walk-forward、Brier、Log Loss、ROI、最大回撤和有收盘线时的 CLV。
 
 ## 盘口安全门
 让分线必须标准化为 `home_spread`：负数代表主队让分，正数代表客队让分。页面提取端必须经过主客队、盘口列标签、让球球队名称和同页数据交叉核验后，才可设置 `direction_verified=true`。缺失或未验证时跳过让分推荐，不猜方向。

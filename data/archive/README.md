@@ -1,36 +1,42 @@
 # GitHub-only three-sport archive
 
-This repository can store the historical archive without Supabase or another database service.
+The repository is the durable append-only archive. NBA, CBA and football have independent folders, counters, model versions and training histories.
 
-## Independent datasets
+## Per-match record streams
 
-- `data/archive/nba/`
-- `data/archive/cba/`
-- `data/archive/football/`
+- `matches.jsonl`: match identity, teams, competition, kickoff, source and page snapshot.
+- `odds_snapshots.jsonl`: immutable opening/current odds, raw lines and normalized handicap values.
+- `analyses.jsonl`: complete pregame reasoning, source facts, team-form assessment, market interpretation, uncertainty, model version and calibration status.
+- `simulations.jsonl`: actual simulation count, seed, parameters, score/line distributions and run status. Never claim a simulation that was not executed.
+- `recommendations.jsonl`: final market-by-market decision, side, line, odds, probability only when genuinely produced, confidence, stake tier if used, rationale, invalidation conditions and PASS reasons.
+- `predictions.jsonl`: structured model output and final pick snapshot (kept for compatibility with existing pipelines).
+- `results.jsonl`: final scores, market settlements and recommendation outcomes.
+- `training.jsonl`: training run metadata, dataset boundaries, model version and evaluation metrics.
 
-Each sport stores append-only JSON Lines streams:
+Every non-match record must carry the existing sport-specific `match_code`. NBA, CBA and football identifiers are never shared.
 
-- `matches.jsonl`: match identity, teams, competition, kickoff, source and captured page data.
-- `odds_snapshots.jsonl`: immutable opening/current odds and line snapshots.
-- `predictions.jsonl`: model version, probabilities, picks and recommendation.
-- `simulations.jsonl`: simulation count, parameters and distributions.
-- `results.jsonl`: final scores and settlement.
-- `training.jsonl`: training run metadata and metrics.
+## Recommended write order for every pregame analysis
 
-The independent counters in `counters.json` allocate NBA-00000001, CBA-00000001 and FB-00000001.
+1. Write the match and source-page snapshot.
+2. Write the opening/current odds snapshot, preserving raw Titan007 handicap text and the normalized home handicap separately.
+3. Write one analysis record containing the actual evidence reviewed, reasoning, model/version and calibration status.
+4. Write simulation records only for simulations actually run.
+5. Write a recommendation record for every market considered, including PASS decisions and reasons.
+6. After the event, append the result and settle each recorded recommendation against the exact archived line.
+
+Analysis and recommendation records are separate from raw match data and are linked by the same match code. A recommendation must preserve the exact line and odds available at decision time; do not overwrite it when the market moves.
 
 ## Write a record
 
-Open **Actions → GitHub Archive Writer → Run workflow**.
+Open **Actions → GitHub Archive Writer → Run workflow**. Choose sport and kind, supply the existing match code for all non-match records, and paste a JSON object into Payload. For a new match, choose kind `match` and include `home_team` and `away_team`; the writer allocates the next code.
 
-Choose the sport and record type, then paste a JSON object into Payload. For a new match, choose kind `match` and include `home_team` and `away_team`; the workflow allocates the next code. For odds, prediction, simulation, result or training records, supply the existing match code in the Match Code field.
+The workflow serializes writes and commits JSONL records. A successful Git commit and readback are the persistence confirmation; a chat response alone is not proof of storage.
 
-The workflow serializes writes, appends a JSONL record and commits it to GitHub. The workflow requires repository Actions write permission and the default token's Contents: write permission.
+## Quality rules
 
-## Important limitations
-
-- GitHub is being used as a versioned file archive, not a relational database. Querying and aggregations require Python scripts or GitHub Actions.
-- Do not store secrets, API keys, private user data or credentials in archive records.
-- Large volumes of odds ticks and simulations can grow repository history; periodically export/compress old records if the archive becomes large.
-- A commit to this repository is the persistence confirmation. A chat analysis that has not triggered a successful archive workflow is not yet stored.
-- This archive writer is an initial storage layer. Existing NBA/CBA/football prediction pipelines must be connected to it before every analysis is automatically archived.
+- Store the model's actual analysis and recommendation, not just source-page data.
+- Record probabilities only when calculated by a real model or simulation; label exploratory estimates as uncalibrated.
+- Store PASS as a valid decision, with the reason and markets considered.
+- Keep original source values, normalized values, units and timestamps.
+- Never store secrets, API keys, credentials or private user data.
+- This GitHub archive is versioned file storage, not a relational database. Existing analysis pipelines still need explicit integration with this writer to guarantee fully automatic archival.

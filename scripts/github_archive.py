@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub-native append-only archive for NBA, CBA and football.
-
-The repository is the durable store. GitHub Actions serializes writes and commits
-JSONL records back to the repository. No external database is required.
-"""
+"""GitHub-native append-only archive for NBA, CBA and football."""
 from __future__ import annotations
 
 import argparse
@@ -16,8 +12,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data" / "archive"
 SPORTS = {"NBA": "NBA", "CBA": "CBA", "FOOTBALL": "FB"}
-KINDS = {"match", "odds", "prediction", "simulation", "result", "training"}
-FILES = {"odds": "odds_snapshots.jsonl", "prediction": "predictions.jsonl", "simulation": "simulations.jsonl", "result": "results.jsonl", "training": "training.jsonl"}
+KINDS = {"match", "odds", "analysis", "simulation", "recommendation", "prediction", "result", "training"}
+FILES = {
+    "odds": "odds_snapshots.jsonl",
+    "analysis": "analyses.jsonl",
+    "simulation": "simulations.jsonl",
+    "recommendation": "recommendations.jsonl",
+    "prediction": "predictions.jsonl",
+    "result": "results.jsonl",
+    "training": "training.jsonl",
+}
 
 
 def now() -> str:
@@ -81,8 +85,9 @@ def main() -> int:
     match_code = args.match_code or row.get("match_code")
     if not match_code:
         raise SystemExit("Non-match records require --match-code or payload.match_code")
+    if not match_code.startswith(SPORTS[sport] + "-"):
+        raise SystemExit(f"Match code {match_code} does not belong to {sport}")
     row["match_code"] = match_code
-    row.setdefault("recorded_at", now())
     append_jsonl(ARCHIVE / sport.lower() / FILES[args.kind], row)
     print(match_code)
     return 0

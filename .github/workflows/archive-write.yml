@@ -12,7 +12,7 @@ on:
         description: Record type
         required: true
         type: choice
-        options: [match, odds, prediction, simulation, result, training]
+        options: [match, odds, analysis, simulation, recommendation, prediction, result, training]
       match_code:
         description: Existing match code (leave blank for a new match)
         required: false

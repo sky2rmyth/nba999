@@ -15,7 +15,7 @@ def test_store_emits_prediction_and_settlement_events(tmp_path):
       "score_parameters":{"home_mean":95,"away_mean":94}}
     db.save_prediction(p)
     db.settle("p1","loss",90,101)
-    pred=json.loads((tmp_path/"events/predictions/prediction:p1.json").read_text())
+    pred=json.loads((tmp_path/"events/predictions/prediction_p1.json").read_text())
     settle=json.loads(next((tmp_path/"events/settlements").glob("*.json")).read_text())
     assert pred["simulation"]["runs"]==1000 and len(pred["recommendations"])==3
     assert settle["status"]=="loss" and settle["away_score"]==101

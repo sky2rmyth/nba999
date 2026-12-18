@@ -1,0 +1,40 @@
+from app.pipeline import run_football_prediction
+
+
+def hist():
+    rows=[]
+    for day in range(1,9):
+        rows.append({"sport":"football","event_id":f"hist-{day}",
+          "event_time":f"2026-12-{day:02d}T12:00:00+08:00",
+          "home_team":"Arsenal","away_team":"Chelsea",
+          "home_score":2 if day%2 else 1,"away_score":1 if day%2 else 0})
+    return rows
+
+
+def page():
+    return {"snapshot_id":"snap-foot-1","sport":"football","competition":"EPL",
+      "event_id":"future-game","event_time":"2026-12-09T20:00:00+08:00",
+      "home_team":"Arsenal","away_team":"Chelsea","markets":[
+        {"market":"1x2","odds_home":2.2,"odds_draw":3.2,"odds_away":3.4},
+        {"market":"total","line":2.5,"odds_over":1.9,"odds_under":1.9},
+        {"market":"asian_handicap","line":-.5,"direction_verified":False,
+         "odds_home":1.9,"odds_away":1.9}]}
+
+
+def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
+    result=run_football_prediction(page(),hist(),database_path=str(tmp_path/"football.sqlite"),
+                                  min_team_games=5,n_simulations=10000)
+    assert result["historical_fit"]["game_count"]==8
+    assert result["historical_fit"]["excluded_future_games"]==0
+    assert result["archive_counts"]=={"snapshots":1,"predictions":2,"settlements":0}
+    assert result["results"][2]["status"]=="SKIPPED"
+
+
+def test_football_pipeline_excludes_future_games(tmp_path):
+    rows=hist()
+    rows.append({"sport":"football","event_id":"future-row",
+      "event_time":"2026-12-10T12:00:00+08:00","home_team":"Arsenal","away_team":"Chelsea",
+      "home_score":9,"away_score":0})
+    result=run_football_prediction(page(),rows,database_path=str(tmp_path/"future.sqlite"),
+                                  min_team_games=5,n_simulations=10000)
+    assert result["historical_fit"]["excluded_future_games"]==1

@@ -22,6 +22,10 @@ class MarketSnapshot:
     odds_yes: float | None = None
     odds_no: float | None = None
     source_label: str | None = None
+    source_company: str | None = None
+    raw_line: float | None = None
+    source_row: tuple[str, ...] = ()
+    period: str = "full_match"
     timing: str = "live"
     direction_verified: bool = False
 
@@ -46,6 +50,7 @@ class PageSnapshot:
     source_url: str | None = None
     raw_excerpt: str | None = None
     missing_fields: tuple[str, ...] = ()
+    historical_results: tuple[dict[str, Any], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -104,6 +109,10 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             odds_away=item.get("odds_away"), odds_over=item.get("odds_over"),
             odds_under=item.get("odds_under"), odds_yes=item.get("odds_yes"),
             odds_no=item.get("odds_no"), source_label=item.get("source_label"),
+            source_company=item.get("source_company"),
+            raw_line=None if item.get("raw_line") is None else float(item["raw_line"]),
+            source_row=tuple(item.get("source_row", ())),
+            period=str(item.get("period", "full_match")),
             timing=timing, direction_verified=verified))
     return PageSnapshot(
         snapshot_id=str(payload["snapshot_id"]), sport="football",
@@ -117,4 +126,5 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
         home_team=str(payload["home_team"]), away_team=str(payload["away_team"]),
         markets=tuple(markets), source_url=payload.get("source_url"),
         raw_excerpt=payload.get("raw_excerpt"),
-        missing_fields=tuple(payload.get("missing_fields", ())))
+        missing_fields=tuple(payload.get("missing_fields", ())),
+        historical_results=tuple(payload.get("historical_results", ())))

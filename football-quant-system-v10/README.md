@@ -13,6 +13,10 @@
 - `app/pipeline.py`：历史拟合→Dixon–Coles 模拟→1X2/大小球/亚洲让球/BTTS 双边评估→SQLite 存档。
 - `app/evaluation.py`：冻结盘口结算、时间序列 walk-forward、Brier、Log Loss、ROI 和回撤。
 
+- `app/competition.py`：赛事分类注册表、别名识别和模型路由；未知赛事自动 HOLD。
+- `data/competition-taxonomy.md`：联赛、国内杯赛、洲际俱乐部赛事、国家队大赛、预选赛和友谊赛的分类规则。
+- 页面快照保存 competition_id、season、stage、leg、venue 和 neutral_venue；历史训练只取完全相同 competition_id 的赛前数据，不够样本则暂停推荐。
+
 ## 模型路线
 球队攻防强度与联赛进球均值生成主客队期望进球；独立泊松比分矩阵叠加 Dixon–Coles 低比分修正；从修正后的联合比分分布进行 Monte Carlo 抽样。模型参数必须来自目标开赛时间之前的真实比赛数据。
 

@@ -5,6 +5,7 @@ import uuid
 from typing import Any
 from .dataset_store import FootballDatasetStore
 from .historical_import import load_history_games
+from .bundled_history import load_bundled_history
 from .consensus import aggregate_market_consensus
 from .competition import model_route
 from .decision import evaluate_1x2,evaluate_asian_handicap,evaluate_total,evaluate_two_way
@@ -30,7 +31,12 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                 "reason":"unknown competition; archived without generating a prediction",
                 "results":[],"archive_counts":store.counts()}
     if historical_games is None:
-        historical_games=load_history_games(database_path,classification["competition_id"],snap.event_time)
+        database_history=load_history_games(database_path,classification["competition_id"],snap.event_time)
+        bundled_history=load_bundled_history(classification["competition_id"],snap.event_time)
+        merged={g.get("event_id"):g for g in database_history}
+        for game in bundled_history:
+            merged.setdefault(game.get("event_id"),game)
+        historical_games=list(merged.values())
     matching_history=[g for g in historical_games if g.get("competition_id")==classification["competition_id"]]
     if not matching_history:
         return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,

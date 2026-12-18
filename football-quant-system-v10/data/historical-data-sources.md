@@ -43,3 +43,10 @@
 
 ## 状态
 当前是数据接入器和来源审计，不代表任何历史文件已经下载、导入或模型已经训练。不会擅自购买付费数据。
+
+| OpenFootball / footballcsv | 多国联赛、世界杯等赛果；部分仓库声明 CC0 公共领域 | **只有赛果/赛程，不提供对应历史盘口** | 需逐个仓库核验具体数据集的 CC0 声明及来源 | **可作为进球/赛果基线候选**，不得用于盘口 EV/CLV 训练 |
+| TipsAudit public track record | CC BY 4.0 的赛前 1X2 概率、Pinnacle 收盘价、结果和 CLV | 适合市场概率/校准研究，但不是完整亚洲让球和大小球报价档案 | CC BY 4.0，按要求署名并遵守许可 | **候选辅助数据**，不能替代多市场赔率档案 |
+
+Additional links:
+- OpenFootball data map: https://github.com/withqwerty/open-football
+- TipsAudit CC BY 4.0 dataset: https://github.com/tipsaudit/track-record-public

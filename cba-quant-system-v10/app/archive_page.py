@@ -43,6 +43,10 @@ def archive_titan007_cba_page(
         "market_observations_saved": sum(
             1 for row in observations if row["snapshot_id"] == snapshot.snapshot_id
         ),
+        "historical_results_saved": sum(
+            1 for row in store.export_historical_results()
+            if row["snapshot_id"] == snapshot.snapshot_id
+        ),
         "direction_verified": all(
             m.direction_verified for m in snapshot.markets if m.market == "spread"
         ),

@@ -1,5 +1,5 @@
 import unittest
-from football_normalizer import normalize_home_handicap, normalize_total_line, convert_handicap
+from football_normalizer import normalize_home_handicap, normalize_total_line, parse_asian_handicap_line, convert_handicap
 
 class NormalizerTests(unittest.TestCase):
     def test_home_gives(self):
@@ -9,6 +9,10 @@ class NormalizerTests(unittest.TestCase):
     def test_unverified_direction_blocks(self):
         with self.assertRaises(ValueError):
             normalize_home_handicap(-0.5, "home", direction_verified=False)
+    def test_chinese_handicap_labels(self):
+        self.assertEqual(parse_asian_handicap_line("半/一"), 0.75)
+        self.assertEqual(parse_asian_handicap_line("一球"), 1.0)
+        self.assertEqual(parse_asian_handicap_line("一/球半"), 1.25)
     def test_split_total(self):
         self.assertEqual(normalize_total_line("2.5/3"), (2.75, "2.5/3"))
     def test_audit_metadata(self):

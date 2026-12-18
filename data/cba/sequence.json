@@ -1,0 +1,6 @@
+{
+  "league": "CBA",
+  "next_id": 1,
+  "format": "CBA-000001",
+  "note": "Counter reserved for archived records only; field-test pages do not consume IDs."
+}

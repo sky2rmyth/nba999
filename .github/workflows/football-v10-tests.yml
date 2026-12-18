@@ -3,6 +3,10 @@ name: Football V10 tests
 permissions:
   contents: read
 
+concurrency:
+  group: football-v10-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [v10/football-independent]

@@ -71,9 +71,16 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                 results.append({"market":"btts","status":"SKIPPED","reason":"both BTTS odds required"}); continue
             evaluation=evaluate_two_way(sim["btts_yes_probability"],sim["btts_no_probability"],
                 market.odds_yes,market.odds_no,("YES","NO"),min_edge=min_edge,min_ev=min_ev)
-        chosen=next((x for x in evaluation["sides"] if x["selection"]==evaluation["decision"]),None)
+        candidate=evaluation["decision"]
+        chosen=next((x for x in evaluation["sides"] if x["selection"]==candidate),None)
+        # Goal-score history is not historical odds/market-label calibration.
+        # Preserve the candidate for analysis, but suppress uncalibrated picks.
+        selection="NO_BET"
+        hold_reason=("BASELINE_HOLD: football score model has no historical odds labels "
+                     "or out-of-sample betting calibration; diagnostic candidate="+candidate)
         pred={"prediction_id":str(uuid.uuid4()),"snapshot_id":snap.snapshot_id,"sport":"football",
-              "market":market.market,"selection":evaluation["decision"],"line":market.line,
+              "market":market.market,"selection":selection,"diagnostic_candidate":candidate,
+              "decision_reason":hold_reason,"line":market.line,
               "odds":chosen["odds"] if chosen else None,
               "model_probability":chosen["probability"] if chosen else None,
               "edge":chosen["edge"] if chosen else None,"expected_value":chosen["expected_value"] if chosen else None,
@@ -83,10 +90,11 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
               "away_lambda":params.away_lambda,"rho":params.rho},
               "source_label":market.source_label,"timing":market.timing,"code_commit":code_commit}
         store.save_prediction(pred)
-        results.append({"market":market.market,"status":"SAVED","selection":pred["selection"],
+        results.append({"market":market.market,"status":"BASELINE_HOLD","selection":pred["selection"],
+                        "diagnostic_candidate":candidate,"reason":hold_reason,
                         "prediction_id":pred["prediction_id"],"evaluation":evaluation})
     return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
-            "model_version":model_version,"competition":classification,"model_route":route,"status":"READY_BASELINE","historical_fit":{"game_count":fitted["historical_game_count"],
+            "model_version":model_version,"competition":classification,"model_route":route,"status":"BASELINE_HOLD_NOT_CALIBRATED","historical_fit":{"game_count":fitted["historical_game_count"],
             "excluded_future_games":fitted["excluded_future_games"],"as_of":fitted["as_of"]},
             "simulation":sim,"cross_book_consensus":aggregate_market_consensus([m.__dict__ for m in snap.markets]),
             "results":results,"archive_counts":store.counts()}

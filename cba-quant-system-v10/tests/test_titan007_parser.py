@@ -82,3 +82,24 @@ def test_archive_page_persists_raw_snapshot_and_each_bookmaker_market(tmp_path):
     labels = store.export_historical_results()
     assert labels[0]["home_cover_result"] in {"win", "loss", "push"}
     assert labels[0]["total_result"] in {"over", "under", "push"}
+
+
+def test_real_page_fixture_parses_all_books_and_historical_rows():
+    from pathlib import Path
+
+    fixture = Path(__file__).parent / "fixtures" / "titan007_cba_743765_20261218.html"
+    payload = parse_titan007_cba_analysis(
+        fixture.read_text(encoding="utf-8"),
+        event_id="743765",
+        source_url="https://nba.titan007.com/analysis/743765.htm",
+        captured_at="2026-12-18T10:20:26Z",
+    )
+    assert payload["home_team"] == "山西汾酒"
+    assert payload["away_team"] == "吉林长白山恩都里"
+    assert payload["direction_audit"]["historical_ats_checks"] >= 2
+    assert payload["direction_audit"]["historical_ats_matches"] >= 2
+    assert all(x["direction_verified"] for x in payload["markets"] if x["market"] == "spread")
+    assert len(payload["markets"]) >= 40
+    assert len(payload["historical_results"]) >= 8
+    assert payload["historical_results"][0]["historical_event_id"].isdigit()
+    assert all(x["source_company"] == "Crow*" for x in payload["historical_results"])

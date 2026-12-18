@@ -8,7 +8,7 @@ class CBAInput:
     expected_home_points: float
     expected_away_points: float
     total_line: float
-    home_spread: float  # HOME-team market handicap; home -5.5 => -5.5
+    home_spread: float  # NORMALIZED home handicap; +5.5 means home receives 5.5, -5.5 means home gives 5.5. Convert Titan007 raw CBA line by negating it.
     runs: int = 100_000
     seed: int = 109
 
@@ -26,6 +26,7 @@ def simulate(data: CBAInput) -> dict:
         a = max(0, round(rng.gauss(data.expected_away_points, away_sd)))
         total, margin = h+a, h-a
         over += total > data.total_line
+        # A normalized positive handicap is points received by the home team.
         cover += margin + data.home_spread > 0
         win += margin > 0
     p = over/data.runs; c = cover/data.runs; w = win/data.runs

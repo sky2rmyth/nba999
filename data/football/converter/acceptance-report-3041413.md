@@ -34,7 +34,9 @@ The page provides overall and same-venue scoring splits, recent six-match handic
 - Home perspective sign checked: home giving -0.75 / -1.00; away-quoted side is inverted only when explicitly identified.
 - Unverified handicap direction raises an error and blocks conversion.
 - Split total 2.5/3 normalizes to 2.75 and preserves its source label.
-- 15 bookmaker rows passed structural conversion checks; 30 rows each were generated for 1X2, Asian handicap and goals totals.
+- The committed converter was exercised against all 15 extracted bookmaker rows; it generated 30 rows each for 1X2, Asian handicap and goals totals. All rows passed line/sign/value assertions.
+- The committed unit-test suite passed 8/8 tests (including Chinese handicap parsing and away-perspective inversion).
+- Full automated JSON Schema validation and a CI workflow run remain pending.
 
 ## Known gaps before production capture
 - Kickoff UTC remains null until the page timezone is explicitly established; original local display text is retained.

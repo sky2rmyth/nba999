@@ -13,6 +13,26 @@ CREATE TABLE IF NOT EXISTS page_snapshots(
  captured_at TEXT NOT NULL,home_team TEXT NOT NULL,away_team TEXT NOT NULL,
  raw_content TEXT,raw_sha256 TEXT,normalized_json TEXT NOT NULL,created_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_football_event ON page_snapshots(event_id,captured_at);
+CREATE TABLE IF NOT EXISTS market_observations(
+ snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
+ source_company TEXT NOT NULL, market TEXT NOT NULL,
+ period TEXT NOT NULL,timing TEXT NOT NULL CHECK(timing IN ('opening','live','closing')),
+ raw_line REAL,normalized_line REAL,odds_home REAL,odds_draw REAL,odds_away REAL,
+ odds_over REAL,odds_under REAL,odds_yes REAL,odds_no REAL,
+ direction_verified INTEGER NOT NULL,source_label TEXT,source_row_json TEXT NOT NULL,
+ PRIMARY KEY(snapshot_id,source_company,market,period,timing)
+);
+CREATE INDEX IF NOT EXISTS idx_football_market_history ON market_observations(market,timing,source_company);
+CREATE TABLE IF NOT EXISTS historical_results(
+ snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
+ historical_event_id TEXT NOT NULL,competition TEXT,match_date TEXT,
+ home_team TEXT NOT NULL,away_team TEXT NOT NULL,home_goals INTEGER NOT NULL,
+ away_goals INTEGER NOT NULL,total_goals INTEGER NOT NULL,result_1x2 TEXT,
+ total_result TEXT,btts_result TEXT,asian_handicap_line REAL,
+ asian_handicap_result TEXT,source_company TEXT NOT NULL,source_row_json TEXT NOT NULL,
+ PRIMARY KEY(snapshot_id,historical_event_id,source_company)
+);
+CREATE INDEX IF NOT EXISTS idx_football_historical_results ON historical_results(competition,match_date,result_1x2,total_result);
 CREATE TABLE IF NOT EXISTS predictions(
  prediction_id TEXT PRIMARY KEY,snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
  sport TEXT NOT NULL CHECK(sport='football'),market TEXT NOT NULL,selection TEXT NOT NULL,
@@ -56,8 +76,39 @@ class FootballDatasetStore:
                 snapshot["snapshot_id"],"football",snapshot["competition"],snapshot["event_id"],
                 snapshot["event_time"],snapshot["captured_at"],snapshot["home_team"],
                 snapshot["away_team"],raw_content,digest,_json(snapshot),_now()))
+            for market in snapshot.get("markets", []):
+                company = market.get("source_company") or market.get("source_label")
+                if not company:
+                    continue
+                db.execute("""INSERT INTO market_observations
+                (snapshot_id,source_company,market,period,timing,raw_line,normalized_line,
+                 odds_home,odds_draw,odds_away,odds_over,odds_under,odds_yes,odds_no,
+                 direction_verified,source_label,source_row_json)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+                    snapshot["snapshot_id"], str(company), market["market"],
+                    market.get("period", "full_match"), market.get("timing", "live"),
+                    market.get("raw_line"), market.get("line"),
+                    market.get("odds_home"), market.get("odds_draw"), market.get("odds_away"),
+                    market.get("odds_over"), market.get("odds_under"), market.get("odds_yes"),
+                    market.get("odds_no"), int(bool(market.get("direction_verified", False))),
+                    market.get("source_label"), _json(market.get("source_row", []))))
+            for result in snapshot.get("historical_results", []):
+                db.execute("""INSERT OR IGNORE INTO historical_results
+                (snapshot_id,historical_event_id,competition,match_date,home_team,away_team,
+                 home_goals,away_goals,total_goals,result_1x2,total_result,btts_result,
+                 asian_handicap_line,asian_handicap_result,source_company,source_row_json)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+                    snapshot["snapshot_id"], str(result["historical_event_id"]),
+                    result.get("competition"), result.get("match_date"),
+                    result["home_team"], result["away_team"], int(result["home_goals"]),
+                    int(result["away_goals"]), int(result["home_goals"])+int(result["away_goals"]),
+                    result.get("result_1x2"), result.get("total_result"), result.get("btts_result"),
+                    result.get("asian_handicap_line"), result.get("asian_handicap_result"),
+                    result.get("source_company") or "unknown", _json(result.get("source_row", []))))
             db.execute("INSERT INTO audit_events(entity_type,entity_id,action,detail_json,created_at) VALUES(?,?,?,?,?)",
-                       ("snapshot",snapshot["snapshot_id"],"created",_json({"sha256":digest}),_now()))
+                       ("snapshot",snapshot["snapshot_id"],"created",
+                        _json({"sha256":digest,"market_observations":len(snapshot.get("markets",[])),
+                               "historical_results":len(snapshot.get("historical_results",[]))}),_now()))
         return digest
 
     def save_prediction(self,p: dict[str,Any]):
@@ -71,6 +122,22 @@ class FootballDatasetStore:
                 p.get("expected_value"),p["model_version"],p["predicted_at"],_json(p)))
             db.execute("INSERT INTO audit_events(entity_type,entity_id,action,detail_json,created_at) VALUES(?,?,?,?,?)",
                        ("prediction",p["prediction_id"],"created",_json({"snapshot_id":p["snapshot_id"]}),_now()))
+
+    def market_observation_count(self):
+        with self.connect() as db:
+            return int(db.execute("SELECT COUNT(*) FROM market_observations").fetchone()[0])
+
+    def historical_result_count(self):
+        with self.connect() as db:
+            return int(db.execute("SELECT COUNT(*) FROM historical_results").fetchone()[0])
+
+    def export_market_observations(self):
+        with self.connect() as db:
+            return [dict(x) for x in db.execute("SELECT * FROM market_observations ORDER BY snapshot_id,source_company,market,timing").fetchall()]
+
+    def export_historical_results(self):
+        with self.connect() as db:
+            return [dict(x) for x in db.execute("SELECT * FROM historical_results ORDER BY match_date,historical_event_id").fetchall()]
 
     def counts(self):
         with self.connect() as db:

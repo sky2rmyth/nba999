@@ -77,3 +77,21 @@ def test_asian_quarter_total_splits_push_and_win_stakes():
     assert under["probability"] == pytest.approx(.5)
     assert under["push_probability"] == pytest.approx(.5)
     assert under["expected_value"] == pytest.approx(.45)
+
+
+def test_asian_quarter_handicap_splits_half_win_and_half_push():
+    sim={"score_matrix":[[1.0,0.0],[0.0,0.0]]}
+    result=evaluate_asian_handicap(sim,-.25,1.9,1.9)
+    home=next(x for x in result["sides"] if x["selection"]=="HOME")
+    away=next(x for x in result["sides"] if x["selection"]=="AWAY")
+    assert home["probability"] == pytest.approx(0.0)
+    assert home["push_probability"] == pytest.approx(.5)
+    assert home["loss_probability"] == pytest.approx(.5)
+    assert away["probability"] == pytest.approx(.5)
+    assert away["push_probability"] == pytest.approx(.5)
+
+
+def test_invalid_non_quarter_asian_line_rejected():
+    from app.decision import split_quarter_line
+    with pytest.raises(ValueError):
+        split_quarter_line(.1)

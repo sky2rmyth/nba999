@@ -24,3 +24,11 @@
 不把原始网页正负号直接当成主客方向；跨网站符号必须结合球队名称、市场标签、让球方和其他公司数据核验。缺数据不臆造；opening/live/closing 每次快照追加保存。所有盘口方向双边比较，低于 edge/EV 门槛则 NO_BET。赛后按预测时冻结盘口结算；按时间顺序 walk-forward，不能随机打乱未来数据。
 
 当前实现是透明基线，不代表已用真实历史数据训练或实战验证。
+
+## 历史数据训练启动（新增）
+- 数据来源审计见 data/historical-data-sources.md。未确认 ML 权利的文件禁止导入；不自动抓取、不绕过付费墙、不擅自购买。
+- 取得许可的数据先转换成 data/canonical-matches-template.csv 与 data/canonical-odds-template.csv 对应的规范字段。
+- 导入入口：app/historical_import.py 的 import_csv；必须显式传入 ml_authorized=True 和 expected_source_id。
+- SQLite 会保存赛果、赛前赔率、原始行、文件 SHA-256 和导入审计；内容哈希去重。
+- app/historical_import.py 的 load_history_games(database, competition_id, before) 只返回同一 competition_id 且严格早于开赛时间的历史赛果。run_football_prediction(..., historical_games=None) 可直接从该库读取；样本不足时保持 HOLD。
+- 当前提交的是接入/审计/导入基础设施。仓库没有已下载的授权历史数据，真实训练尚未发生，禁止将此状态标注为模型已训练。

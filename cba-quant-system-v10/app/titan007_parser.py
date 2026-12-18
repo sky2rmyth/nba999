@@ -119,7 +119,7 @@ def _historical_result_rows(
         links = row_links[index] if index < len(row_links) else []
         match_id = None
         for link in links:
-            match = re.search(r"(?:matchid|id)=(\d+)", link, flags=re.I)
+            match = re.search(r"(?:matchid|[?&]id)=(\d+)", link, flags=re.I)
             if match:
                 match_id = match.group(1)
                 break
@@ -182,8 +182,9 @@ def parse_titan007_cba_analysis(
     captured = captured_at or datetime.now(timezone.utc).isoformat()
     sid = snapshot_id or "titan007-cba-" + event_id + "-" + re.sub(r"[^0-9]", "", captured)
     direction_verified, direction_audit = _direction_is_corroborated(rows)
-    selected_match = re.search(r"<option[^>]*selected[^>]*>([^<]+)</option>", page_html, flags=re.I)
-    historical_company = selected_match.group(1).strip() if selected_match else None
+    selected_options = re.findall(r"<option[^>]*selected[^>]*>([^<]+)</option>", page_html, flags=re.I)
+    selected_company = next((x.strip() for x in selected_options if x.strip().endswith("*")), None)
+    historical_company = selected_company or (selected_options[0].strip() if selected_options else None)
     historical_results = _historical_result_rows(rows, parser.row_links, historical_company)
 
     market_header = None

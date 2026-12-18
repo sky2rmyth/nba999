@@ -1,5 +1,5 @@
 {
-  "mapping_version": "1.0",
+  "mapping_version": "1.1",
   "provider": "Titan007",
   "extraction_mode": "DOM/table semantic mapping; CSS selectors intentionally not assumed",
   "common_rules": [
@@ -8,7 +8,7 @@
     "Missing or unavailable values become null; never infer or fabricate.",
     "Do not mix opening, current, and historical odds rows.",
     "Verify home/away identity against page header and team links before normalizing odds.",
-    "Normalize handicap to home-team perspective: negative means home favored/giving points; positive means home underdog/receiving points. If page orientation cannot be verified, set normalized value null and retain raw value.",
+    "Titan007 CBA basketball raw handicap sign is opposite to the normalized home-team handicap: raw negative means the home team RECEIVES points; raw positive means the home team GIVES points. Normalize with home_handicap = -raw_handicap (e.g. raw -6.5 => home +6.5, home receives 6.5; away gives 6.5). Preserve the raw line and raw row. Verify against historical score margin and the page's win/loss/push settlement before accepting the orientation. If the page orientation or settlement cannot be verified, set normalized value null; never guess.",
     "Keep full-game, first-half, and first-quarter markets separate.",
     "Keep regular season, cup, preseason, summer league, and playoffs separately tagged."
   ],

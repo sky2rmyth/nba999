@@ -103,3 +103,23 @@ def test_real_page_fixture_parses_all_books_and_historical_rows():
     assert len(payload["historical_results"]) >= 8
     assert payload["historical_results"][0]["historical_event_id"].isdigit()
     assert all(x["source_company"] == "Crow*" for x in payload["historical_results"])
+
+
+def test_historical_market_labels_can_be_exported_without_claiming_odds(tmp_path):
+    from app.archive_page import archive_titan007_cba_page
+    from app.dataset_store import DatasetStore
+
+    db = str(tmp_path / "cba-labels.sqlite")
+    archive_titan007_cba_page(
+        PAGE, event_id="743765",
+        source_url="https://nba.titan007.com/analysis/743765.htm",
+        database_path=db, captured_at="2026-12-18T10:00:00Z",
+    )
+    store = DatasetStore(db)
+    spread_rows = store.export_market_training_rows("spread", source_company="Crow*")
+    total_rows = store.export_market_training_rows("total", source_company="Crow*")
+    assert len(spread_rows) == len(total_rows) == 3
+    assert all(x["result"] in {"win", "loss", "push"} for x in spread_rows)
+    assert all(x["result"] in {"over", "under", "push"} for x in total_rows)
+    assert all(x["line"] is not None for x in spread_rows + total_rows)
+    assert "odds" not in spread_rows[0]  # result labels/lines only, not ROI-ready prices

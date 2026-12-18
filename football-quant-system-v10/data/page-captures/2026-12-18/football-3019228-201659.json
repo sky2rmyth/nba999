@@ -1,0 +1,302 @@
+{
+  "snapshot_id": "titan007-football-3019228-20261218201659",
+  "sport": "football",
+  "competition": "德乙",
+  "event_id": "3019228",
+  "event_time": "2026-12-19T01:30:00+08:00",
+  "captured_at": "2026-12-18T20:16:59+08:00",
+  "home_team": "科特布斯",
+  "away_team": "荷尔斯泰因",
+  "source_url": "https://zq.titan007.com/analysis/3019228sb.htm",
+  "source_page_title": "科特布斯 VS 荷尔斯泰因(2026-2027赛季德乙)-数据分析-新球体育-球探体育",
+  "capture_type": "browser_rendered_table_extraction",
+  "season": "2026-2027",
+  "stage": "第16轮",
+  "venue": "友谊球场",
+  "missing_fields": [
+    "competition_unmapped_by_v10_taxonomy",
+    "no_same_competition_pre_kickoff_training_history",
+    "no_official_confirmed_starting_lineups",
+    "historical_match_rows_not_normalized_into_v10_training_schema",
+    "no_v10_prediction_generated_due_to_competition_hold"
+  ],
+  "historical_results": [],
+  "markets": [
+    {
+      "market": "1x2",
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*",
+      "timing": "opening",
+      "period": "full_match",
+      "line": null,
+      "odds_home": 3.3,
+      "odds_draw": 4.2,
+      "odds_away": 1.97,
+      "source_row": [
+        "Crow*",
+        "初",
+        "3.30",
+        "4.20",
+        "1.97"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*",
+      "timing": "opening",
+      "period": "full_match",
+      "line": 0.5,
+      "raw_line": "*半球",
+      "odds_home": 1.91,
+      "odds_away": 1.97,
+      "direction_verified": true,
+      "source_row": [
+        "Crow*",
+        "初",
+        "0.91",
+        "*半球",
+        "0.97"
+      ]
+    },
+    {
+      "market": "total",
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*",
+      "timing": "opening",
+      "period": "full_match",
+      "line": 3.25,
+      "raw_line": "3/3.5",
+      "odds_over": 1.9,
+      "odds_under": 1.9,
+      "source_row": [
+        "Crow*",
+        "初",
+        "0.90",
+        "3/3.5",
+        "0.90"
+      ]
+    },
+    {
+      "market": "1x2",
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*",
+      "timing": "live",
+      "period": "full_match",
+      "line": null,
+      "odds_home": 4.2,
+      "odds_draw": 4.15,
+      "odds_away": 1.74,
+      "source_row": [
+        "Crow*",
+        "即时",
+        "4.20",
+        "4.15",
+        "1.74"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 0.75,
+      "raw_line": "*半/一",
+      "odds_home": 1.94,
+      "odds_away": 1.95,
+      "direction_verified": true,
+      "source_row": [
+        "Crow*",
+        "即时",
+        "0.94",
+        "*半/一",
+        "0.95"
+      ]
+    },
+    {
+      "market": "total",
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 3,
+      "raw_line": "3",
+      "odds_over": 1.83,
+      "odds_under": 2.05,
+      "source_row": [
+        "Crow*",
+        "即时",
+        "0.83",
+        "3",
+        "1.05"
+      ]
+    },
+    {
+      "market": "1x2",
+      "source_company": "36*",
+      "source_label": "Titan007:36*",
+      "timing": "live",
+      "period": "full_match",
+      "line": null,
+      "odds_home": 4,
+      "odds_draw": 4.1,
+      "odds_away": 1.73,
+      "source_row": [
+        "36*",
+        "即时",
+        "4.00",
+        "4.10",
+        "1.73"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "source_company": "36*",
+      "source_label": "Titan007:36*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 0.75,
+      "raw_line": "*半/一",
+      "odds_home": 1.9,
+      "odds_away": 1.9,
+      "direction_verified": true,
+      "source_row": [
+        "36*",
+        "即时",
+        "0.90",
+        "*半/一",
+        "0.90"
+      ]
+    },
+    {
+      "market": "total",
+      "source_company": "36*",
+      "source_label": "Titan007:36*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 3,
+      "raw_line": "3",
+      "odds_over": 1.8,
+      "odds_under": 2,
+      "source_row": [
+        "36*",
+        "即时",
+        "0.80",
+        "3",
+        "1.00"
+      ]
+    },
+    {
+      "market": "1x2",
+      "source_company": "易*",
+      "source_label": "Titan007:易*",
+      "timing": "live",
+      "period": "full_match",
+      "line": null,
+      "odds_home": 4,
+      "odds_draw": 4,
+      "odds_away": 1.74,
+      "source_row": [
+        "易*",
+        "即时",
+        "4.00",
+        "4.00",
+        "1.74"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "source_company": "易*",
+      "source_label": "Titan007:易*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 0.75,
+      "raw_line": "*半/一",
+      "odds_home": 1.91,
+      "odds_away": 1.95,
+      "direction_verified": true,
+      "source_row": [
+        "易*",
+        "即时",
+        "0.91",
+        "*半/一",
+        "0.95"
+      ]
+    },
+    {
+      "market": "total",
+      "source_company": "易*",
+      "source_label": "Titan007:易*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 3,
+      "raw_line": "3",
+      "odds_over": 1.81,
+      "odds_under": 2.04,
+      "source_row": [
+        "易*",
+        "即时",
+        "0.81",
+        "3",
+        "1.04"
+      ]
+    },
+    {
+      "market": "1x2",
+      "source_company": "威*",
+      "source_label": "Titan007:威*",
+      "timing": "live",
+      "period": "full_match",
+      "line": null,
+      "odds_home": 4.1,
+      "odds_draw": 3.9,
+      "odds_away": 1.7,
+      "source_row": [
+        "威*",
+        "即时",
+        "4.10",
+        "3.90",
+        "1.70"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "source_company": "威*",
+      "source_label": "Titan007:威*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 0.75,
+      "raw_line": "*半/一",
+      "odds_home": 1.86,
+      "odds_away": 1.93,
+      "direction_verified": true,
+      "source_row": [
+        "威*",
+        "即时",
+        "0.86",
+        "*半/一",
+        "0.93"
+      ]
+    },
+    {
+      "market": "total",
+      "source_company": "威*",
+      "source_label": "Titan007:威*",
+      "timing": "live",
+      "period": "full_match",
+      "line": 3,
+      "raw_line": "3",
+      "odds_over": 1.8,
+      "odds_under": 2,
+      "source_row": [
+        "威*",
+        "即时",
+        "0.80",
+        "3",
+        "1.00"
+      ]
+    }
+  ],
+  "raw_excerpt": "Titan007页面：科特布斯(主) vs 荷尔斯泰因，德乙第16轮，2026-12-19 01:30；Crow*开盘1X2 3.30/4.20/1.97，即时4.20/4.15/1.74；亚洲原始盘由*半球升至*半/一，按Titan007足球页面标记及多家公司行、1X2客队低赔和500彩票网“科特布斯受半球”交叉核验，主队受让+0.75、客队让-0.75；大小球由3/3.5降至3。页面排名及赛季数据：科特布斯15战3胜5平7负、进21失30，主场7战2胜2平3负、进11失14，近6场1胜1平4负、进4失12；荷尔斯泰因15战4胜5平6负、进19失17，客场7战1胜1平5负、进3失10，近6场3胜0平3负、进9失6。"
+}

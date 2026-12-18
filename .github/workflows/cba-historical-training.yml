@@ -1,6 +1,11 @@
 name: CBA Historical Training
 
 on:
+  push:
+    branches: [v10/cba-independent]
+    paths:
+      - 'cba-quant-system-v10/app/train_history.py'
+      - '.github/workflows/cba-historical-training.yml'
   workflow_dispatch:
     inputs:
       first_season:

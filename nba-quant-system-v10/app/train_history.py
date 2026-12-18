@@ -129,3 +129,59 @@ def main():
     (models/"training_metrics.json").write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(metrics,ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
+
+
+def build_live_features(games, home_team, away_team, event_time):
+    """Build the exact training feature vector using only completed pre-tip games."""
+    target = event_time if isinstance(event_time, datetime) else datetime.fromisoformat(
+        str(event_time).replace("Z", "+00:00"))
+    history = defaultdict(lambda: deque(maxlen=10))
+    last = {}
+    excluded_future = 0
+    for game in sorted(games, key=game_time):
+        if not final(game):
+            continue
+        dt = game_time(game)
+        # Strict inequality prevents same-time and post-tip leakage.
+        if dt >= target:
+            excluded_future += 1
+            continue
+        home = team_name(game.get("home_team"))
+        away = team_name(game.get("visitor_team"))
+        hs = float(game["home_team_score"])
+        aws = float(game["visitor_team_score"])
+        history[home].append({"pf": hs, "pa": aws, "win": float(hs > aws)})
+        history[away].append({"pf": aws, "pa": hs, "win": float(aws > hs)})
+        last[home] = dt
+        last[away] = dt
+
+    def form(team):
+        rows = list(history[team])
+        if len(rows) < 5:
+            return None
+        recent5, recent10 = rows[-5:], rows[-10:]
+        rest = (target.date() - last[team].date()).days if team in last else 7
+        return {
+            "pf5": float(np.mean([x["pf"] for x in recent5])),
+            "pa5": float(np.mean([x["pa"] for x in recent5])),
+            "pf10": float(np.mean([x["pf"] for x in recent10])),
+            "pa10": float(np.mean([x["pa"] for x in recent10])),
+            "win10": float(np.mean([x["win"] for x in recent10])),
+            "rest": float(min(max(rest, 0), 7)),
+            "games": float(len(rows)),
+        }
+
+    hf, af = form(home_team), form(away_team)
+    if hf is None or af is None:
+        raise ValueError("each team needs at least five completed games before tip-off")
+    values = [
+        hf["pf5"], hf["pa5"], hf["pf10"], hf["pa10"], hf["win10"], hf["rest"], hf["games"],
+        af["pf5"], af["pa5"], af["pf10"], af["pa10"], af["win10"], af["rest"], af["games"],
+        hf["pf5"] - af["pf5"], hf["pa5"] - af["pa5"], hf["win10"] - af["win10"],
+    ]
+    return np.asarray([values], dtype=float), {
+        "home_history_games": int(len(history[home_team])),
+        "away_history_games": int(len(history[away_team])),
+        "excluded_future_games": int(excluded_future),
+        "as_of": target.isoformat(),
+    }

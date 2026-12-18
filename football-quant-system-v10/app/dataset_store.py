@@ -48,6 +48,21 @@ CREATE TABLE IF NOT EXISTS audit_events(
 """
 
 
+def _emit_event_file(database: str, event: dict[str, Any]) -> None:
+    """Persist an immutable event file for the sport-specific GitHub ledger workflow."""
+    kind = event["event_type"]
+    key = event.get("event_id") or event.get("prediction_id")
+    folder = "predictions" if kind == "prediction" else "settlements"
+    path = Path(database).parent / "events" / folder / (str(key).replace("/", "_") + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(event, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+    if path.exists():
+        if path.read_text(encoding="utf-8") != content:
+            raise ValueError("immutable event id collision; refusing to overwrite")
+        return
+    path.write_text(content, encoding="utf-8")
+
+
 def _now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -122,6 +137,54 @@ class FootballDatasetStore:
                 p.get("expected_value"),p["model_version"],p["predicted_at"],_json(p)))
             db.execute("INSERT INTO audit_events(entity_type,entity_id,action,detail_json,created_at) VALUES(?,?,?,?,?)",
                        ("prediction",p["prediction_id"],"created",_json({"snapshot_id":p["snapshot_id"]}),_now()))
+
+        _p = p
+        _sim = _p.get("simulation") or {}
+        _evaluation = _p.get("two_sided_evaluation") or _p.get("evaluation") or {}
+        _recommendations = list(_evaluation.get("sides", []))
+        _recommendations.append({
+            "market": _p.get("market"), "selection": _p.get("selection"),
+            "decision": _p.get("decision", _p.get("selection")),
+            "diagnostic_candidate": _p.get("diagnostic_candidate"),
+            "reason": _p.get("decision_reason"),
+        })
+        _runs = int(_sim.get("simulation_count", _p.get("simulation_runs", 0)) or 0)
+        _seed = _sim.get("random_seed", _p.get("random_seed"))
+        if _runs <= 0 or _seed is None:
+            raise ValueError("prediction archive requires simulation runs and deterministic seed")
+        _emit_event_file(self.database, {
+            "event_type": "prediction", "sport": "football",
+            "event_id": "prediction:" + str(_p["prediction_id"]),
+            "prediction_id": _p["prediction_id"], "snapshot_id": _p["snapshot_id"],
+            "model_version": _p["model_version"], "market": _p["market"],
+            "selection": _p["selection"], "decision": _p.get("decision", _p["selection"]),
+            "simulation": {"runs": _runs, "seed": _seed,
+                           "parameters": _p.get("score_parameters", {}),
+                           "outputs": _sim},
+            "recommendations": _recommendations, "prediction": _p,
+        })
+
+    def settle(self, prediction_id: str, status: str, home_score: int | None = None,
+               away_score: int | None = None, note: str | None = None) -> None:
+        if status not in {"win", "loss", "push", "void"}:
+            raise ValueError("invalid settlement status")
+        now = _now()
+        with self.connect() as db:
+            exists = db.execute("SELECT 1 FROM predictions WHERE prediction_id=?", (prediction_id,)).fetchone()
+            if exists is None:
+                raise ValueError("settlement references an unknown prediction")
+            db.execute("INSERT OR REPLACE INTO settlements(prediction_id,status,home_score,away_score,settled_at) VALUES(?,?,?,?,?)",
+                       (prediction_id, status, home_score, away_score, now))
+            db.execute("INSERT INTO audit_events(entity_type,entity_id,action,detail_json,created_at) VALUES(?,?,?,?,?)",
+                       ("prediction", prediction_id, "settled",
+                        _json({"status":status,"home_score":home_score,"away_score":away_score,"note":note}), now))
+        _emit_event_file(self.database, {
+            "event_type": "settlement", "sport": "football",
+            "event_id": f"settlement:{prediction_id}:{status}:{home_score}:{away_score}",
+            "prediction_id": prediction_id, "status": status,
+            "home_score": home_score, "away_score": away_score, "note": note,
+        })
+
 
     def market_observation_count(self):
         with self.connect() as db:

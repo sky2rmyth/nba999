@@ -32,7 +32,7 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
 
 def test_football_pipeline_excludes_future_games(tmp_path):
     rows=hist()
-    rows.append({"sport":"football","event_id":"future-row",
+    rows.append({"sport":"football","competition_id":"ENG_PL","event_id":"future-row",
       "event_time":"2026-12-10T12:00:00+08:00","home_team":"Arsenal","away_team":"Chelsea",
       "home_score":9,"away_score":0})
     result=run_football_prediction(page(),rows,database_path=str(tmp_path/"future.sqlite"),

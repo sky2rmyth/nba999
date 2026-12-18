@@ -1,0 +1,20 @@
+{
+  "branch": "v10/nba-independent",
+  "created_at": "2026-12-18T22:42:00+08:00",
+  "source_file": "prediction-ledger.jsonl",
+  "canonical_projection": "prediction-ledger-canonical.jsonl",
+  "source_rows": 6,
+  "unique_ledger_event_ids": 4,
+  "duplicate_rows": 2,
+  "duplicates": [
+    {
+      "ledger_event_id": "729033:spread",
+      "identical": true
+    },
+    {
+      "ledger_event_id": "729033:total",
+      "identical": true
+    }
+  ],
+  "explanation": "The append-only source ledger contains repeated identical records for NBA-00000004 spread and total after concurrent workflow/manual append timing. The source ledger is preserved unchanged. Training/metrics consumers should use the canonical projection or deduplicate by ledger_event_id."
+}

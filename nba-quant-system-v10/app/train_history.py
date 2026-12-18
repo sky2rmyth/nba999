@@ -19,7 +19,8 @@ def game_time(g):
     v=g.get("datetime") or g.get("date")
     if not v: raise ValueError(f"game {g.get('id')} has no date")
     if len(v)==10: v += "T00:00:00+00:00"
-    return datetime.fromisoformat(v.replace("Z","+00:00"))
+    parsed = datetime.fromisoformat(v.replace("Z","+00:00"))
+    return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
 
 def final(g):
     return str(g.get("status","")).strip().lower() in {"final","completed","complete","finished"} and g.get("home_team_score") is not None and g.get("visitor_team_score") is not None
@@ -135,6 +136,8 @@ def build_live_features(games, home_team, away_team, event_time):
     """Build the exact training feature vector using only completed pre-tip games."""
     target = event_time if isinstance(event_time, datetime) else datetime.fromisoformat(
         str(event_time).replace("Z", "+00:00"))
+    if target.tzinfo is None:
+        target = target.replace(tzinfo=timezone.utc)
     history = defaultdict(lambda: deque(maxlen=10))
     last = {}
     excluded_future = 0

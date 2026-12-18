@@ -27,6 +27,18 @@ class NormalizerTests(unittest.TestCase):
             direction_verified=True, phase="current"
         )
         self.assertEqual(row["home_line"], 0.75)
+    def test_invalid_handicap_phase_blocks(self):
+        with self.assertRaises(ValueError):
+            convert_handicap("Book", "半球", 1.9, 1.9, quoted_team="home", direction_verified=True, phase="live")
+
+    def test_invalid_handicap_period_blocks(self):
+        with self.assertRaises(ValueError):
+            convert_handicap("Book", "半球", 1.9, 1.9, quoted_team="home", direction_verified=True, phase="current", period="corners")
+
+    def test_invalid_quoted_side_blocks(self):
+        with self.assertRaises(ValueError):
+            convert_handicap("Book", "半球", 1.9, 1.9, quoted_team="unknown", direction_verified=True, phase="current")
+
     def test_audit_metadata(self):
         row = convert_handicap("Book", -0.75, 1.9, 1.95, quoted_team="home",
                                direction_verified=True, phase="current")

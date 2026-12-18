@@ -1,0 +1,1350 @@
+{
+  "metadata": {
+    "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
+    "trained_at": "2026-12-18T07:23:56.121150+00:00",
+    "data_source": "OpenFootball football.json, CC0 public domain",
+    "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
+    "source_files": [
+      "openfootball-results-2020-2022.csv",
+      "openfootball-results-2022-2024.csv",
+      "openfootball-results-2024-2025.csv",
+      "openfootball-results-2025-2026.csv"
+    ],
+    "total_matches": 10610,
+    "competitions": [
+      "ENG_PL",
+      "ESP_LALIGA",
+      "FRA_LIGUE_1",
+      "GER_BUNDESLIGA",
+      "ITA_SERIE_A"
+    ],
+    "train_test_protocol": "expanding chronological walk-forward; test from 2023-07-01; same-day games excluded from history",
+    "date_precision": "source provides calendar date; 00:00 UTC is a date marker, not asserted kickoff time",
+    "overall": {
+      "model": {
+        "1x2": {
+          "n": 5027,
+          "hit_rate": 0.5279490749950269,
+          "brier": 0.5843422010276368,
+          "log_loss": 0.9810064030507273
+        },
+        "over_under_2_5": {
+          "n": 5027,
+          "hit_rate": 0.5778794509647901,
+          "brier": 0.48293916936117043,
+          "log_loss": 0.6756607822199339
+        },
+        "btts": {
+          "n": 5027,
+          "hit_rate": 0.5534115774815994,
+          "brier": 0.49127942050312995,
+          "log_loss": 0.684373583189098
+        }
+      },
+      "pre_match_frequency_baseline": {
+        "1x2": {
+          "n": 5027,
+          "hit_rate": 0.43982494529540483,
+          "brier": 0.6464439893433837,
+          "log_loss": 1.0683186776024673
+        },
+        "over_under_2_5": {
+          "n": 5027,
+          "hit_rate": 0.552615874278894,
+          "brier": 0.4916264681222642,
+          "log_loss": 0.6847190321809545
+        },
+        "btts": {
+          "n": 5027,
+          "hit_rate": 0.5609707579073006,
+          "brier": 0.49315806493567854,
+          "log_loss": 0.6862740646156095
+        }
+      },
+      "external_tipsaudit_market_benchmark": {
+        "n": 9594,
+        "hit_rate": 0.5158432353554305,
+        "brier": 0.5950863320189702,
+        "log_loss": 0.9971163238929072,
+        "note": "Separate external market-probability benchmark; not the V10 model and not same-period paired evaluation"
+      }
+    },
+    "per_competition": {
+      "ENG_PL": {
+        "historical_rows": 2253,
+        "test_rows": 1113,
+        "skipped_test_rows": 15,
+        "model": {
+          "1x2": {
+            "n": 1098,
+            "hit_rate": 0.5218579234972678,
+            "brier": 0.5866650483467201,
+            "log_loss": 0.9841516667137203
+          },
+          "over_under_2_5": {
+            "n": 1098,
+            "hit_rate": 0.569216757741348,
+            "brier": 0.48732288433373855,
+            "log_loss": 0.6804234464981183
+          },
+          "btts": {
+            "n": 1098,
+            "hit_rate": 0.575591985428051,
+            "brier": 0.4871104167702576,
+            "log_loss": 0.6801030585747503
+          }
+        },
+        "pre_match_frequency_baseline": {
+          "1x2": {
+            "n": 1098,
+            "hit_rate": 0.44171220400728595,
+            "brier": 0.6436577501627043,
+            "log_loss": 1.063451988414893
+          },
+          "over_under_2_5": {
+            "n": 1098,
+            "hit_rate": 0.604735883424408,
+            "brier": 0.4853605706845608,
+            "log_loss": 0.6784697776057509
+          },
+          "btts": {
+            "n": 1098,
+            "hit_rate": 0.5983606557377049,
+            "brier": 0.49041622127775114,
+            "log_loss": 0.6835487528642668
+          }
+        }
+      },
+      "ESP_LALIGA": {
+        "historical_rows": 2265,
+        "test_rows": 1125,
+        "skipped_test_rows": 15,
+        "model": {
+          "1x2": {
+            "n": 1110,
+            "hit_rate": 0.5396396396396397,
+            "brier": 0.5764281680699449,
+            "log_loss": 0.9707126940589391
+          },
+          "over_under_2_5": {
+            "n": 1110,
+            "hit_rate": 0.5828828828828829,
+            "brier": 0.4827896881640959,
+            "log_loss": 0.6757018341307994
+          },
+          "btts": {
+            "n": 1110,
+            "hit_rate": 0.5387387387387388,
+            "brier": 0.4960316538605963,
+            "log_loss": 0.6892217077310039
+          }
+        },
+        "pre_match_frequency_baseline": {
+          "1x2": {
+            "n": 1110,
+            "hit_rate": 0.46216216216216216,
+            "brier": 0.6418472623023721,
+            "log_loss": 1.0629953217674244
+          },
+          "over_under_2_5": {
+            "n": 1110,
+            "hit_rate": 0.5063063063063064,
+            "brier": 0.502137333537871,
+            "log_loss": 0.6952931397815123
+          },
+          "btts": {
+            "n": 1110,
+            "hit_rate": 0.5423423423423424,
+            "brier": 0.498279939159293,
+            "log_loss": 0.6914265850674806
+          }
+        }
+      },
+      "FRA_LIGUE_1": {
+        "historical_rows": 2034,
+        "test_rows": 894,
+        "skipped_test_rows": 35,
+        "model": {
+          "1x2": {
+            "n": 859,
+            "hit_rate": 0.529685681024447,
+            "brier": 0.5907387454174025,
+            "log_loss": 0.9902624498523069
+          },
+          "over_under_2_5": {
+            "n": 859,
+            "hit_rate": 0.5646100116414435,
+            "brier": 0.49081612956563003,
+            "log_loss": 0.6839425598241642
+          },
+          "btts": {
+            "n": 859,
+            "hit_rate": 0.5378346915017462,
+            "brier": 0.5000537312727049,
+            "log_loss": 0.6933857208415467
+          }
+        },
+        "pre_match_frequency_baseline": {
+          "1x2": {
+            "n": 859,
+            "hit_rate": 0.4540162980209546,
+            "brier": 0.6397188841179642,
+            "log_loss": 1.0573961414916626
+          },
+          "over_under_2_5": {
+            "n": 859,
+            "hit_rate": 0.5471478463329453,
+            "brier": 0.4959373047414741,
+            "log_loss": 0.6890799667770253
+          },
+          "btts": {
+            "n": 859,
+            "hit_rate": 0.5483119906868452,
+            "brier": 0.49582107352223787,
+            "log_loss": 0.6889668703753354
+          }
+        }
+      },
+      "GER_BUNDESLIGA": {
+        "historical_rows": 1824,
+        "test_rows": 906,
+        "skipped_test_rows": 25,
+        "model": {
+          "1x2": {
+            "n": 881,
+            "hit_rate": 0.5107832009080591,
+            "brier": 0.5899708568243254,
+            "log_loss": 0.9907644409067519
+          },
+          "over_under_2_5": {
+            "n": 881,
+            "hit_rate": 0.6333711691259932,
+            "brier": 0.45518492435277896,
+            "log_loss": 0.6464004751244428
+          },
+          "btts": {
+            "n": 881,
+            "hit_rate": 0.6072644721906924,
+            "brier": 0.4725502041205895,
+            "log_loss": 0.6652853686441567
+          }
+        },
+        "pre_match_frequency_baseline": {
+          "1x2": {
+            "n": 881,
+            "hit_rate": 0.42338251986379116,
+            "brier": 0.6525812026157288,
+            "log_loss": 1.0771983107024001
+          },
+          "over_under_2_5": {
+            "n": 881,
+            "hit_rate": 0.6254256526674233,
+            "brier": 0.46990263052587944,
+            "log_loss": 0.6627775418036717
+          },
+          "btts": {
+            "n": 881,
+            "hit_rate": 0.6095346197502838,
+            "brier": 0.476462908110145,
+            "log_loss": 0.6694342186000233
+          }
+        }
+      },
+      "ITA_SERIE_A": {
+        "historical_rows": 2234,
+        "test_rows": 1094,
+        "skipped_test_rows": 15,
+        "model": {
+          "1x2": {
+            "n": 1079,
+            "hit_rate": 0.5347544022242817,
+            "brier": 0.5804317402667406,
+            "log_loss": 0.9730589905625008
+          },
+          "over_under_2_5": {
+            "n": 1079,
+            "hit_rate": 0.5468025949953661,
+            "brier": 0.49502238171115653,
+            "log_loss": 0.688069781840496
+          },
+          "btts": {
+            "n": 1079,
+            "hit_rate": 0.5143651529193698,
+            "brier": 0.49894011907019126,
+            "log_loss": 0.6921427292091892
+          }
+        },
+        "pre_match_frequency_baseline": {
+          "1x2": {
+            "n": 1079,
+            "hit_rate": 0.4170528266913809,
+            "brier": 0.6543509755635948,
+            "log_loss": 1.0801926826654833
+          },
+          "over_under_2_5": {
+            "n": 1079,
+            "hit_rate": 0.49212233549582945,
+            "brier": 0.5014954088468133,
+            "log_loss": 0.694643807242415
+          },
+          "btts": {
+            "n": 1079,
+            "hit_rate": 0.5125115848007414,
+            "brier": 0.5021906624663856,
+            "log_loss": 0.6953527289284211
+          }
+        }
+      }
+    },
+    "market_coverage": {
+      "1x2": "score-derived probabilities evaluated on results",
+      "over_under_2_5": "score-derived probabilities evaluated on results",
+      "btts": "score-derived probabilities evaluated on results",
+      "asian_handicap": "NOT_VALIDATED: no historical handicap lines in this dataset",
+      "odds_ev_roi_clv": "NOT_VALIDATED: no historical bookmaker odds in this dataset"
+    }
+  },
+  "competition_models": {
+    "ENG_PL": {
+      "league_home_goals": 1.5752330226364848,
+      "league_away_goals": 1.3475366178428763,
+      "training_match_count": 2253,
+      "as_of": "2026-05-25T00:00:00+00:00",
+      "teams": {
+        "Crystal Palace FC": {
+          "team": "Crystal Palace FC",
+          "attack_strength": 0.8630589587309405,
+          "defense_strength": 0.9894354491165426,
+          "attack_games": 222,
+          "defense_games": 222
+        },
+        "Southampton FC": {
+          "team": "Southampton FC",
+          "attack_strength": 0.6842824601366743,
+          "defense_strength": 1.32354633736962,
+          "attack_games": 152,
+          "defense_games": 152
+        },
+        "Fulham FC": {
+          "team": "Fulham FC",
+          "attack_strength": 0.8662724761304706,
+          "defense_strength": 0.9900256870062522,
+          "attack_games": 188,
+          "defense_games": 188
+        },
+        "Arsenal FC": {
+          "team": "Arsenal FC",
+          "attack_strength": 1.317092345838289,
+          "defense_strength": 0.6661156691595944,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Liverpool FC": {
+          "team": "Liverpool FC",
+          "attack_strength": 1.429120890196948,
+          "defense_strength": 0.7569496240449937,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Leeds United FC": {
+          "team": "Leeds United FC",
+          "attack_strength": 0.9293295573477806,
+          "defense_strength": 1.2344825463276488,
+          "attack_games": 148,
+          "defense_games": 148
+        },
+        "West Ham United FC": {
+          "team": "West Ham United FC",
+          "attack_strength": 0.9567843247928719,
+          "defense_strength": 1.071840667647711,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Newcastle United FC": {
+          "team": "Newcastle United FC",
+          "attack_strength": 1.1119589977220956,
+          "defense_strength": 0.9806012040351447,
+          "attack_games": 224,
+          "defense_games": 224
+        },
+        "Tottenham Hotspur FC": {
+          "team": "Tottenham Hotspur FC",
+          "attack_strength": 1.1846828494877224,
+          "defense_strength": 0.9977863185252828,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Everton FC": {
+          "team": "Everton FC",
+          "attack_strength": 0.7660330195335336,
+          "defense_strength": 0.9567843247928719,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "West Bromwich Albion FC": {
+          "team": "West Bromwich Albion FC",
+          "attack_strength": 0.6302601606521999,
+          "defense_strength": 1.3685649202733485,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Leicester City FC": {
+          "team": "Leicester City FC",
+          "attack_strength": 0.9633976741397914,
+          "defense_strength": 1.1569775806258242,
+          "attack_games": 152,
+          "defense_games": 152
+        },
+        "Brighton & Hove Albion FC": {
+          "team": "Brighton & Hove Albion FC",
+          "attack_strength": 0.9900901082508516,
+          "defense_strength": 0.938617533815792,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Chelsea FC": {
+          "team": "Chelsea FC",
+          "attack_strength": 1.1233132420827705,
+          "defense_strength": 0.8296167879533132,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Sheffield United FC": {
+          "team": "Sheffield United FC",
+          "attack_strength": 0.4952044119410143,
+          "defense_strength": 1.5036206689845342,
+          "attack_games": 76,
+          "defense_games": 76
+        },
+        "Wolverhampton Wanderers FC": {
+          "team": "Wolverhampton Wanderers FC",
+          "attack_strength": 0.714560445098474,
+          "defense_strength": 1.074868466143891,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Manchester United FC": {
+          "team": "Manchester United FC",
+          "attack_strength": 1.0791767432992485,
+          "defense_strength": 0.9224248141049441,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Burnley FC": {
+          "team": "Burnley FC",
+          "attack_strength": 0.666034927866363,
+          "defense_strength": 1.1906514806378132,
+          "attack_games": 150,
+          "defense_games": 150
+        },
+        "Aston Villa FC": {
+          "team": "Aston Villa FC",
+          "attack_strength": 1.0583568716780563,
+          "defense_strength": 0.9336654011642621,
+          "attack_games": 225,
+          "defense_games": 225
+        },
+        "Manchester City FC": {
+          "team": "Manchester City FC",
+          "attack_strength": 1.570533752119856,
+          "defense_strength": 0.6149498760699628,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Brentford FC": {
+          "team": "Brentford FC",
+          "attack_strength": 1.0411394420359077,
+          "defense_strength": 1.0153868763318392,
+          "attack_games": 186,
+          "defense_games": 186
+        },
+        "Norwich City FC": {
+          "team": "Norwich City FC",
+          "attack_strength": 0.4141709627143028,
+          "defense_strength": 1.5126243855652801,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Watford FC": {
+          "team": "Watford FC",
+          "attack_strength": 0.6122527274907086,
+          "defense_strength": 1.3865723534348398,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "AFC Bournemouth": {
+          "team": "AFC Bournemouth",
+          "attack_strength": 0.9635814234577658,
+          "defense_strength": 1.1078858878403297,
+          "attack_games": 147,
+          "defense_games": 147
+        },
+        "Nottingham Forest FC": {
+          "team": "Nottingham Forest FC",
+          "attack_strength": 0.886352448364954,
+          "defense_strength": 1.065459937930929,
+          "attack_games": 149,
+          "defense_games": 149
+        },
+        "Luton Town FC": {
+          "team": "Luton Town FC",
+          "attack_strength": 0.9363865243975543,
+          "defense_strength": 1.5306318187267713,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Ipswich Town FC": {
+          "team": "Ipswich Town FC",
+          "attack_strength": 0.6482675938136914,
+          "defense_strength": 1.4766095192422972,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Sunderland AFC": {
+          "team": "Sunderland AFC",
+          "attack_strength": 0.8452900978158918,
+          "defense_strength": 0.9660458260753049,
+          "attack_games": 34,
+          "defense_games": 34
+        }
+      }
+    },
+    "ESP_LALIGA": {
+      "league_home_goals": 1.4688741721854304,
+      "league_away_goals": 1.128476821192053,
+      "training_match_count": 2265,
+      "as_of": "2026-05-25T00:00:00+00:00",
+      "teams": {
+        "Cádiz CF": {
+          "team": "Cádiz CF",
+          "attack_strength": 0.6433680453044902,
+          "defense_strength": 1.0992981561501918,
+          "attack_games": 152,
+          "defense_games": 152
+        },
+        "CA Osasuna": {
+          "team": "CA Osasuna",
+          "attack_strength": 0.8449725397462916,
+          "defense_strength": 1.0187370539683112,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Granada CF": {
+          "team": "Granada CF",
+          "attack_strength": 0.871333100727341,
+          "defense_strength": 1.3846766329387978,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Athletic Club": {
+          "team": "Athletic Club",
+          "attack_strength": 0.9972885361464865,
+          "defense_strength": 0.831073780122072,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "SD Eibar": {
+          "team": "SD Eibar",
+          "attack_strength": 0.5876432539789045,
+          "defense_strength": 1.0537051450656219,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "RC Celta de Vigo": {
+          "team": "RC Celta de Vigo",
+          "attack_strength": 1.0187370539683112,
+          "defense_strength": 1.0732514113712979,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Deportivo Alavés": {
+          "team": "Deportivo Alavés",
+          "attack_strength": 0.7537186782469801,
+          "defense_strength": 1.1081701647739384,
+          "attack_games": 189,
+          "defense_games": 189
+        },
+        "Real Betis Balompié": {
+          "team": "Real Betis Balompié",
+          "attack_strength": 1.0971014427351045,
+          "defense_strength": 0.9335583705261449,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Real Valladolid CF": {
+          "team": "Real Valladolid CF",
+          "attack_strength": 0.6281703749429668,
+          "defense_strength": 1.418449233742183,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Real Sociedad de Fútbol": {
+          "team": "Real Sociedad de Fútbol",
+          "attack_strength": 0.9962917236998666,
+          "defense_strength": 0.8645785805666639,
+          "attack_games": 228,
+          "defense_games": 228
+        },
+        "Valencia CF": {
+          "team": "Valencia CF",
+          "attack_strength": 0.9158772270733038,
+          "defense_strength": 1.0346020528050284,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Levante UD": {
+          "team": "Levante UD",
+          "attack_strength": 0.9900196692649523,
+          "defense_strength": 1.3337764988708385,
+          "attack_games": 112,
+          "defense_games": 112
+        },
+        "Villarreal CF": {
+          "team": "Villarreal CF",
+          "attack_strength": 1.3171314313320273,
+          "defense_strength": 0.9557646027358043,
+          "attack_games": 228,
+          "defense_games": 228
+        },
+        "SD Huesca": {
+          "team": "SD Huesca",
+          "attack_strength": 0.6889610563890604,
+          "defense_strength": 1.0739687055476528,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Getafe CF": {
+          "team": "Getafe CF",
+          "attack_strength": 0.6916509095503919,
+          "defense_strength": 0.8858583077985316,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Real Madrid CF": {
+          "team": "Real Madrid CF",
+          "attack_strength": 1.573951975414863,
+          "defense_strength": 0.6580747483415591,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Elche CF": {
+          "team": "Elche CF",
+          "attack_strength": 0.7854156042835289,
+          "defense_strength": 1.1858235594084652,
+          "attack_games": 150,
+          "defense_games": 150
+        },
+        "Club Atlético de Madrid": {
+          "team": "Club Atlético de Madrid",
+          "attack_strength": 1.363639426975808,
+          "defense_strength": 0.7394860574147417,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Sevilla FC": {
+          "team": "Sevilla FC",
+          "attack_strength": 0.9760281632178356,
+          "defense_strength": 0.9658963829768199,
+          "attack_games": 228,
+          "defense_games": 228
+        },
+        "FC Barcelona": {
+          "team": "FC Barcelona",
+          "attack_strength": 1.685252780088927,
+          "defense_strength": 0.7261109172727842,
+          "attack_games": 228,
+          "defense_games": 228
+        },
+        "RCD Espanyol de Barcelona": {
+          "team": "RCD Espanyol de Barcelona",
+          "attack_strength": 0.9043803839295798,
+          "defense_strength": 1.1782784430625384,
+          "attack_games": 149,
+          "defense_games": 149
+        },
+        "RCD Mallorca": {
+          "team": "RCD Mallorca",
+          "attack_strength": 0.7659411432996338,
+          "defense_strength": 1.0226129094053622,
+          "attack_games": 189,
+          "defense_games": 189
+        },
+        "Rayo Vallecano de Madrid": {
+          "team": "Rayo Vallecano de Madrid",
+          "attack_strength": 0.8029571292612357,
+          "defense_strength": 0.9882549283215211,
+          "attack_games": 187,
+          "defense_games": 187
+        },
+        "UD Almería": {
+          "team": "UD Almería",
+          "attack_strength": 0.9321237821734346,
+          "defense_strength": 1.418449233742183,
+          "attack_games": 76,
+          "defense_games": 76
+        },
+        "Girona FC": {
+          "team": "Girona FC",
+          "attack_strength": 1.1524732279449261,
+          "defense_strength": 1.1014788373278939,
+          "attack_games": 151,
+          "defense_games": 151
+        },
+        "UD Las Palmas": {
+          "team": "UD Las Palmas",
+          "attack_strength": 0.7396199575941383,
+          "defense_strength": 1.0942322660296842,
+          "attack_games": 76,
+          "defense_games": 76
+        },
+        "CD Leganés": {
+          "team": "CD Leganés",
+          "attack_strength": 0.7902788587992163,
+          "defense_strength": 1.1347593869937465,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Real Oviedo": {
+          "team": "Real Oviedo",
+          "attack_strength": 0.606678719886267,
+          "defense_strength": 1.4000278151221548,
+          "attack_games": 33,
+          "defense_games": 33
+        }
+      }
+    },
+    "FRA_LIGUE_1": {
+      "league_home_goals": 1.5324483775811208,
+      "league_away_goals": 1.3107177974434612,
+      "training_match_count": 2034,
+      "as_of": "2026-05-18T00:00:00+00:00",
+      "teams": {
+        "Girondins Bordeaux": {
+          "team": "Girondins Bordeaux",
+          "attack_strength": 0.8700455964396553,
+          "defense_strength": 1.3606032199641418,
+          "attack_games": 76,
+          "defense_games": 76
+        },
+        "FC Nantes": {
+          "team": "FC Nantes",
+          "attack_strength": 0.7863940828518201,
+          "defense_strength": 1.0518435622954725,
+          "attack_games": 212,
+          "defense_games": 212
+        },
+        "Dijon FCO": {
+          "team": "Dijon FCO",
+          "attack_strength": 0.4627902108721571,
+          "defense_strength": 1.3513474157466987,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Angers SCO": {
+          "team": "Angers SCO",
+          "attack_strength": 0.6956251080753935,
+          "defense_strength": 1.1528618364170846,
+          "attack_games": 180,
+          "defense_games": 180
+        },
+        "Lille OSC": {
+          "team": "Lille OSC",
+          "attack_strength": 1.0946069772665936,
+          "defense_strength": 0.7297379848443957,
+          "attack_games": 214,
+          "defense_games": 214
+        },
+        "Stade Rennais": {
+          "team": "Stade Rennais",
+          "attack_strength": 1.252618837427305,
+          "defense_strength": 0.7342938012504892,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "AS Monaco": {
+          "team": "AS Monaco",
+          "attack_strength": 1.3019831265870019,
+          "defense_strength": 0.8638750602946932,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Stade de Reims": {
+          "team": "Stade de Reims",
+          "attack_strength": 0.7923375258668359,
+          "defense_strength": 0.9005592367169403,
+          "attack_games": 182,
+          "defense_games": 182
+        },
+        "FC Lorient": {
+          "team": "FC Lorient",
+          "attack_strength": 0.8861026269605234,
+          "defense_strength": 1.1698109241891121,
+          "attack_games": 181,
+          "defense_games": 181
+        },
+        "RC Strasbourg": {
+          "team": "RC Strasbourg",
+          "attack_strength": 0.987285783193935,
+          "defense_strength": 0.987285783193935,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Nîmes Olympique": {
+          "team": "Nîmes Olympique",
+          "attack_strength": 0.7404643373954513,
+          "defense_strength": 1.314324198876926,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Stade Brestois 29": {
+          "team": "Stade Brestois 29",
+          "attack_strength": 0.9565484395933296,
+          "defense_strength": 1.0683101129478765,
+          "attack_games": 214,
+          "defense_games": 214
+        },
+        "OGC Nice": {
+          "team": "OGC Nice",
+          "attack_strength": 0.9676443582818023,
+          "defense_strength": 0.8454503608195951,
+          "attack_games": 213,
+          "defense_games": 213
+        },
+        "RC Lens": {
+          "team": "RC Lens",
+          "attack_strength": 1.1415491868179874,
+          "defense_strength": 0.8083402349900344,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Olympique Lyonnais": {
+          "team": "Olympique Lyonnais",
+          "attack_strength": 1.2575669088643031,
+          "defense_strength": 0.9357094150388746,
+          "attack_games": 212,
+          "defense_games": 212
+        },
+        "Montpellier HSC": {
+          "team": "Montpellier HSC",
+          "attack_strength": 0.9276146644294665,
+          "defense_strength": 1.2058990637583062,
+          "attack_games": 182,
+          "defense_games": 182
+        },
+        "AS Saint-Étienne": {
+          "team": "AS Saint-Étienne",
+          "attack_strength": 0.786575071133259,
+          "defense_strength": 1.3301432097212833,
+          "attack_games": 110,
+          "defense_games": 110
+        },
+        "FC Metz": {
+          "team": "FC Metz",
+          "attack_strength": 0.7388662129262524,
+          "defense_strength": 1.2702425989348587,
+          "attack_games": 139,
+          "defense_games": 139
+        },
+        "Olympique Marseille": {
+          "team": "Olympique Marseille",
+          "attack_strength": 1.1353786506730252,
+          "defense_strength": 0.7713170181202619,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Paris Saint-Germain": {
+          "team": "Paris Saint-Germain",
+          "attack_strength": 1.635192078414955,
+          "defense_strength": 0.6417357590760577,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "ESTAC Troyes": {
+          "team": "ESTAC Troyes",
+          "attack_strength": 0.7589759458303376,
+          "defense_strength": 1.2402777651373809,
+          "attack_games": 76,
+          "defense_games": 76
+        },
+        "Clermont Foot 63": {
+          "team": "Clermont Foot 63",
+          "attack_strength": 0.6970462012481726,
+          "defense_strength": 1.1382956313960984,
+          "attack_games": 110,
+          "defense_games": 110
+        },
+        "AC Ajaccio": {
+          "team": "AC Ajaccio",
+          "attack_strength": 0.4257669940023845,
+          "defense_strength": 1.369859024181585,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "AJ Auxerre": {
+          "team": "AJ Auxerre",
+          "attack_strength": 0.8148773376386574,
+          "defense_strength": 1.1004326439906658,
+          "attack_games": 101,
+          "defense_games": 101
+        },
+        "Toulouse FC": {
+          "team": "Toulouse FC",
+          "attack_strength": 0.944767636326459,
+          "defense_strength": 0.9858444900797834,
+          "attack_games": 137,
+          "defense_games": 137
+        },
+        "Olympique de Marseille": {
+          "team": "Olympique de Marseille",
+          "attack_strength": 1.30343501744464,
+          "defense_strength": 0.9172320493128948,
+          "attack_games": 102,
+          "defense_games": 102
+        },
+        "Paris Saint-Germain FC": {
+          "team": "Paris Saint-Germain FC",
+          "attack_strength": 1.7034309487239474,
+          "defense_strength": 0.6689587126567729,
+          "attack_games": 102,
+          "defense_games": 102
+        },
+        "AS Monaco FC": {
+          "team": "AS Monaco FC",
+          "attack_strength": 1.3435725402040464,
+          "defense_strength": 0.9637143351201799,
+          "attack_games": 100,
+          "defense_games": 100
+        },
+        "Le Havre AC": {
+          "team": "Le Havre AC",
+          "attack_strength": 0.7687088533579581,
+          "defense_strength": 1.160315250351635,
+          "attack_games": 97,
+          "defense_games": 97
+        },
+        "RC Strasbourg Alsace": {
+          "team": "RC Strasbourg Alsace",
+          "attack_strength": 1.080030811312153,
+          "defense_strength": 1.0018706868093001,
+          "attack_games": 99,
+          "defense_games": 99
+        },
+        "Racing Club de Lens": {
+          "team": "Racing Club de Lens",
+          "attack_strength": 1.0656088261428598,
+          "defense_strength": 0.7730887562212906,
+          "attack_games": 101,
+          "defense_games": 101
+        },
+        "Stade Rennais FC 1901": {
+          "team": "Stade Rennais FC 1901",
+          "attack_strength": 1.1466090264568563,
+          "defense_strength": 1.027024035967491,
+          "attack_games": 100,
+          "defense_games": 100
+        },
+        "Paris FC": {
+          "team": "Paris FC",
+          "attack_strength": 1.10205775549023,
+          "defense_strength": 1.1724018675427978,
+          "attack_games": 30,
+          "defense_games": 30
+        }
+      }
+    },
+    "GER_BUNDESLIGA": {
+      "league_home_goals": 1.763157894736842,
+      "league_away_goals": 1.4095394736842106,
+      "training_match_count": 1824,
+      "as_of": "2026-05-17T00:00:00+00:00",
+      "teams": {
+        "FC Bayern München": {
+          "team": "FC Bayern München",
+          "attack_strength": 1.8633244899826182,
+          "defense_strength": 0.7169009646367619,
+          "attack_games": 204,
+          "defense_games": 204
+        },
+        "FC Schalke 04": {
+          "team": "FC Schalke 04",
+          "attack_strength": 0.5562162656664532,
+          "defense_strength": 1.455432561827219,
+          "attack_games": 68,
+          "defense_games": 68
+        },
+        "1. FC Köln": {
+          "team": "1. FC Köln",
+          "attack_strength": 0.7861189888085872,
+          "defense_strength": 1.0605190132040374,
+          "attack_games": 170,
+          "defense_games": 170
+        },
+        "TSG 1899 Hoffenheim": {
+          "team": "TSG 1899 Hoffenheim",
+          "attack_strength": 1.0402796824205094,
+          "defense_strength": 1.108596557086931,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "1. FC Union Berlin": {
+          "team": "1. FC Union Berlin",
+          "attack_strength": 0.8207402388761427,
+          "defense_strength": 0.9112401131248428,
+          "attack_games": 202,
+          "defense_games": 202
+        },
+        "FC Augsburg": {
+          "team": "FC Augsburg",
+          "attack_strength": 0.7670121837548233,
+          "defense_strength": 1.0713328072688828,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "Borussia Dortmund": {
+          "team": "Borussia Dortmund",
+          "attack_strength": 1.3967208448957604,
+          "defense_strength": 0.8343243984996798,
+          "attack_games": 204,
+          "defense_games": 204
+        },
+        "Borussia Mönchengladbach": {
+          "team": "Borussia Mönchengladbach",
+          "attack_strength": 1.0231770568758776,
+          "defense_strength": 1.1055380583581462,
+          "attack_games": 199,
+          "defense_games": 199
+        },
+        "Eintracht Frankfurt": {
+          "team": "Eintracht Frankfurt",
+          "attack_strength": 1.0930699946627442,
+          "defense_strength": 0.9781734327237626,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "Arminia Bielefeld": {
+          "team": "Arminia Bielefeld",
+          "attack_strength": 0.491324368005367,
+          "defense_strength": 0.9733784649162931,
+          "attack_games": 68,
+          "defense_games": 68
+        },
+        "SV Werder Bremen": {
+          "team": "SV Werder Bremen",
+          "attack_strength": 0.8429912791678553,
+          "defense_strength": 1.0891745730841316,
+          "attack_games": 169,
+          "defense_games": 169
+        },
+        "Hertha BSC": {
+          "team": "Hertha BSC",
+          "attack_strength": 0.7416216875552709,
+          "defense_strength": 1.1865947000884334,
+          "attack_games": 102,
+          "defense_games": 102
+        },
+        "VfB Stuttgart": {
+          "team": "VfB Stuttgart",
+          "attack_strength": 1.1023859321172562,
+          "defense_strength": 0.9688574952692505,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "SC Freiburg": {
+          "team": "SC Freiburg",
+          "attack_strength": 0.9549297075897325,
+          "defense_strength": 0.9674124488654153,
+          "attack_games": 202,
+          "defense_games": 202
+        },
+        "RB Leipzig": {
+          "team": "RB Leipzig",
+          "attack_strength": 1.217282494056238,
+          "defense_strength": 0.7576962463003113,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "1. FSV Mainz 05": {
+          "team": "1. FSV Mainz 05",
+          "attack_strength": 0.8725928082392929,
+          "defense_strength": 0.9409096829057144,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "VfL Wolfsburg": {
+          "team": "VfL Wolfsburg",
+          "attack_strength": 0.9409096829057144,
+          "defense_strength": 0.9874893701782747,
+          "attack_games": 203,
+          "defense_games": 203
+        },
+        "Bayer 04 Leverkusen": {
+          "team": "Bayer 04 Leverkusen",
+          "attack_strength": 1.2947478628569105,
+          "defense_strength": 0.7694325008385937,
+          "attack_games": 204,
+          "defense_games": 204
+        },
+        "SpVgg Greuther Fürth 1903": {
+          "team": "SpVgg Greuther Fürth 1903",
+          "attack_strength": 0.5191351812886896,
+          "defense_strength": 1.5203244594883054,
+          "attack_games": 34,
+          "defense_games": 34
+        },
+        "VfL Bochum 1848": {
+          "team": "VfL Bochum 1848",
+          "attack_strength": 0.7091757387247278,
+          "defense_strength": 1.2283109200134175,
+          "attack_games": 136,
+          "defense_games": 136
+        },
+        "1. FC Heidenheim 1846": {
+          "team": "1. FC Heidenheim 1846",
+          "attack_strength": 0.791063133392289,
+          "defense_strength": 1.1804145193588063,
+          "attack_games": 102,
+          "defense_games": 102
+        },
+        "SV Darmstadt 98": {
+          "team": "SV Darmstadt 98",
+          "attack_strength": 0.5562162656664532,
+          "defense_strength": 1.5944866282438324,
+          "attack_games": 34,
+          "defense_games": 34
+        },
+        "Holstein Kiel": {
+          "team": "Holstein Kiel",
+          "attack_strength": 0.9084865672552069,
+          "defense_strength": 1.4832433751105418,
+          "attack_games": 34,
+          "defense_games": 34
+        },
+        "FC St. Pauli 1910": {
+          "team": "FC St. Pauli 1910",
+          "attack_strength": 0.552793396339275,
+          "defense_strength": 0.979511105794154,
+          "attack_games": 65,
+          "defense_games": 65
+        },
+        "Hamburger SV": {
+          "team": "Hamburger SV",
+          "attack_strength": 0.840504579229307,
+          "defense_strength": 1.1346811819595646,
+          "attack_games": 30,
+          "defense_games": 30
+        }
+      }
+    },
+    "ITA_SERIE_A": {
+      "league_home_goals": 1.4574753804834377,
+      "league_away_goals": 1.2649955237242614,
+      "training_match_count": 2234,
+      "as_of": "2026-05-25T00:00:00+00:00",
+      "teams": {
+        "ACF Fiorentina": {
+          "team": "ACF Fiorentina",
+          "attack_strength": 1.0523032075153087,
+          "defense_strength": 0.9530293200138645,
+          "attack_games": 222,
+          "defense_games": 222
+        },
+        "Torino FC": {
+          "team": "Torino FC",
+          "attack_strength": 0.8466326423777876,
+          "defense_strength": 0.9652270981194232,
+          "attack_games": 223,
+          "defense_games": 223
+        },
+        "Hellas Verona FC": {
+          "team": "Hellas Verona FC",
+          "attack_strength": 0.7878124158372528,
+          "defense_strength": 1.1401673360007498,
+          "attack_games": 221,
+          "defense_games": 221
+        },
+        "AS Roma": {
+          "team": "AS Roma",
+          "attack_strength": 1.1488656496312508,
+          "defense_strength": 0.8122965579082929,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Genoa CFC": {
+          "team": "Genoa CFC",
+          "attack_strength": 0.7787846606397449,
+          "defense_strength": 1.051760727255738,
+          "attack_games": 183,
+          "defense_games": 183
+        },
+        "FC Crotone": {
+          "team": "FC Crotone",
+          "attack_strength": 0.869952750999498,
+          "defense_strength": 1.778570068710085,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Juventus FC": {
+          "team": "Juventus FC",
+          "attack_strength": 1.1806501620707475,
+          "defense_strength": 0.6755942594071498,
+          "attack_games": 224,
+          "defense_games": 224
+        },
+        "UC Sampdoria": {
+          "team": "UC Sampdoria",
+          "attack_strength": 0.7861795231254723,
+          "defense_strength": 1.2114897569474492,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Parma Calcio 1913": {
+          "team": "Parma Calcio 1913",
+          "attack_strength": 0.7414924382350861,
+          "defense_strength": 1.270149084013805,
+          "attack_games": 107,
+          "defense_games": 107
+        },
+        "SSC Napoli": {
+          "team": "SSC Napoli",
+          "attack_strength": 1.3347905998966505,
+          "defense_strength": 0.6919921783247991,
+          "attack_games": 224,
+          "defense_games": 224
+        },
+        "US Sassuolo Calcio": {
+          "team": "US Sassuolo Calcio",
+          "attack_strength": 1.0316035458660715,
+          "defense_strength": 1.2035374701770833,
+          "attack_games": 188,
+          "defense_games": 188
+        },
+        "Cagliari Calcio": {
+          "team": "Cagliari Calcio",
+          "attack_strength": 0.7859716491108966,
+          "defense_strength": 1.192781095635632,
+          "attack_games": 186,
+          "defense_games": 186
+        },
+        "AC Milan": {
+          "team": "AC Milan",
+          "attack_strength": 1.2896781029632065,
+          "defense_strength": 0.7901319010559392,
+          "attack_games": 225,
+          "defense_games": 225
+        },
+        "Bologna FC 1909": {
+          "team": "Bologna FC 1909",
+          "attack_strength": 1.0023574116701377,
+          "defense_strength": 0.9501172859804887,
+          "attack_games": 225,
+          "defense_games": 225
+        },
+        "SS Lazio": {
+          "team": "SS Lazio",
+          "attack_strength": 1.1548862246001343,
+          "defense_strength": 0.893464987512998,
+          "attack_games": 222,
+          "defense_games": 222
+        },
+        "FC Internazionale Milano": {
+          "team": "FC Internazionale Milano",
+          "attack_strength": 1.6148843920168852,
+          "defense_strength": 0.6504844945799477,
+          "attack_games": 227,
+          "defense_games": 227
+        },
+        "Atalanta BC": {
+          "team": "Atalanta BC",
+          "attack_strength": 1.3774251890825386,
+          "defense_strength": 0.8362938648001127,
+          "attack_games": 224,
+          "defense_games": 224
+        },
+        "Benevento Calcio": {
+          "team": "Benevento Calcio",
+          "attack_strength": 0.773291334221776,
+          "defense_strength": 1.44992125166583,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Udinese Calcio": {
+          "team": "Udinese Calcio",
+          "attack_strength": 0.8809020088291869,
+          "defense_strength": 1.0336783719840643,
+          "attack_games": 226,
+          "defense_games": 226
+        },
+        "Spezia Calcio": {
+          "team": "Spezia Calcio",
+          "attack_strength": 0.7990677120291686,
+          "defense_strength": 1.3210393626288675,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Empoli FC": {
+          "team": "Empoli FC",
+          "attack_strength": 0.7200315337190842,
+          "defense_strength": 1.1189679240229011,
+          "attack_games": 151,
+          "defense_games": 151
+        },
+        "US Salernitana 1919": {
+          "team": "US Salernitana 1919",
+          "attack_strength": 0.7281826730588391,
+          "defense_strength": 1.4241448738584375,
+          "attack_games": 114,
+          "defense_games": 114
+        },
+        "Venezia FC": {
+          "team": "Venezia FC",
+          "attack_strength": 0.6268815082757865,
+          "defense_strength": 1.194992875150718,
+          "attack_games": 75,
+          "defense_games": 75
+        },
+        "AC Monza": {
+          "team": "AC Monza",
+          "attack_strength": 0.7476290111834428,
+          "defense_strength": 1.1051907121842197,
+          "attack_games": 113,
+          "defense_games": 113
+        },
+        "US Lecce": {
+          "team": "US Lecce",
+          "attack_strength": 0.5987711324230944,
+          "defense_strength": 1.0465915591933077,
+          "attack_games": 146,
+          "defense_games": 146
+        },
+        "US Cremonese": {
+          "team": "US Cremonese",
+          "attack_strength": 0.7136374312960961,
+          "defense_strength": 1.3223281815192371,
+          "attack_games": 70,
+          "defense_games": 70
+        },
+        "Frosinone Calcio": {
+          "team": "Frosinone Calcio",
+          "attack_strength": 0.8506204676439537,
+          "defense_strength": 1.3339275515325637,
+          "attack_games": 38,
+          "defense_games": 38
+        },
+        "Como 1907": {
+          "team": "Como 1907",
+          "attack_strength": 1.2137311811046136,
+          "defense_strength": 0.8410944149760042,
+          "attack_games": 69,
+          "defense_games": 69
+        },
+        "AC Pisa 1909": {
+          "team": "AC Pisa 1909",
+          "attack_strength": 0.561773410449349,
+          "defense_strength": 1.5340735439193764,
+          "attack_games": 34,
+          "defense_games": 34
+        }
+      }
+    }
+  }
+}

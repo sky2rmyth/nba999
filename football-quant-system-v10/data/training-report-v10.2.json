@@ -1,0 +1,305 @@
+{
+  "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
+  "trained_at": "2026-12-18T07:23:56.121150+00:00",
+  "data_source": "OpenFootball football.json, CC0 public domain",
+  "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
+  "source_files": [
+    "openfootball-results-2020-2022.csv",
+    "openfootball-results-2022-2024.csv",
+    "openfootball-results-2024-2025.csv",
+    "openfootball-results-2025-2026.csv"
+  ],
+  "total_matches": 10610,
+  "competitions": [
+    "ENG_PL",
+    "ESP_LALIGA",
+    "FRA_LIGUE_1",
+    "GER_BUNDESLIGA",
+    "ITA_SERIE_A"
+  ],
+  "train_test_protocol": "expanding chronological walk-forward; test from 2023-07-01; same-day games excluded from history",
+  "date_precision": "source provides calendar date; 00:00 UTC is a date marker, not asserted kickoff time",
+  "overall": {
+    "model": {
+      "1x2": {
+        "n": 5027,
+        "hit_rate": 0.5279490749950269,
+        "brier": 0.5843422010276368,
+        "log_loss": 0.9810064030507273
+      },
+      "over_under_2_5": {
+        "n": 5027,
+        "hit_rate": 0.5778794509647901,
+        "brier": 0.48293916936117043,
+        "log_loss": 0.6756607822199339
+      },
+      "btts": {
+        "n": 5027,
+        "hit_rate": 0.5534115774815994,
+        "brier": 0.49127942050312995,
+        "log_loss": 0.684373583189098
+      }
+    },
+    "pre_match_frequency_baseline": {
+      "1x2": {
+        "n": 5027,
+        "hit_rate": 0.43982494529540483,
+        "brier": 0.6464439893433837,
+        "log_loss": 1.0683186776024673
+      },
+      "over_under_2_5": {
+        "n": 5027,
+        "hit_rate": 0.552615874278894,
+        "brier": 0.4916264681222642,
+        "log_loss": 0.6847190321809545
+      },
+      "btts": {
+        "n": 5027,
+        "hit_rate": 0.5609707579073006,
+        "brier": 0.49315806493567854,
+        "log_loss": 0.6862740646156095
+      }
+    },
+    "external_tipsaudit_market_benchmark": {
+      "n": 9594,
+      "hit_rate": 0.5158432353554305,
+      "brier": 0.5950863320189702,
+      "log_loss": 0.9971163238929072,
+      "note": "Separate external market-probability benchmark; not the V10 model and not same-period paired evaluation"
+    }
+  },
+  "per_competition": {
+    "ENG_PL": {
+      "historical_rows": 2253,
+      "test_rows": 1113,
+      "skipped_test_rows": 15,
+      "model": {
+        "1x2": {
+          "n": 1098,
+          "hit_rate": 0.5218579234972678,
+          "brier": 0.5866650483467201,
+          "log_loss": 0.9841516667137203
+        },
+        "over_under_2_5": {
+          "n": 1098,
+          "hit_rate": 0.569216757741348,
+          "brier": 0.48732288433373855,
+          "log_loss": 0.6804234464981183
+        },
+        "btts": {
+          "n": 1098,
+          "hit_rate": 0.575591985428051,
+          "brier": 0.4871104167702576,
+          "log_loss": 0.6801030585747503
+        }
+      },
+      "pre_match_frequency_baseline": {
+        "1x2": {
+          "n": 1098,
+          "hit_rate": 0.44171220400728595,
+          "brier": 0.6436577501627043,
+          "log_loss": 1.063451988414893
+        },
+        "over_under_2_5": {
+          "n": 1098,
+          "hit_rate": 0.604735883424408,
+          "brier": 0.4853605706845608,
+          "log_loss": 0.6784697776057509
+        },
+        "btts": {
+          "n": 1098,
+          "hit_rate": 0.5983606557377049,
+          "brier": 0.49041622127775114,
+          "log_loss": 0.6835487528642668
+        }
+      }
+    },
+    "ESP_LALIGA": {
+      "historical_rows": 2265,
+      "test_rows": 1125,
+      "skipped_test_rows": 15,
+      "model": {
+        "1x2": {
+          "n": 1110,
+          "hit_rate": 0.5396396396396397,
+          "brier": 0.5764281680699449,
+          "log_loss": 0.9707126940589391
+        },
+        "over_under_2_5": {
+          "n": 1110,
+          "hit_rate": 0.5828828828828829,
+          "brier": 0.4827896881640959,
+          "log_loss": 0.6757018341307994
+        },
+        "btts": {
+          "n": 1110,
+          "hit_rate": 0.5387387387387388,
+          "brier": 0.4960316538605963,
+          "log_loss": 0.6892217077310039
+        }
+      },
+      "pre_match_frequency_baseline": {
+        "1x2": {
+          "n": 1110,
+          "hit_rate": 0.46216216216216216,
+          "brier": 0.6418472623023721,
+          "log_loss": 1.0629953217674244
+        },
+        "over_under_2_5": {
+          "n": 1110,
+          "hit_rate": 0.5063063063063064,
+          "brier": 0.502137333537871,
+          "log_loss": 0.6952931397815123
+        },
+        "btts": {
+          "n": 1110,
+          "hit_rate": 0.5423423423423424,
+          "brier": 0.498279939159293,
+          "log_loss": 0.6914265850674806
+        }
+      }
+    },
+    "FRA_LIGUE_1": {
+      "historical_rows": 2034,
+      "test_rows": 894,
+      "skipped_test_rows": 35,
+      "model": {
+        "1x2": {
+          "n": 859,
+          "hit_rate": 0.529685681024447,
+          "brier": 0.5907387454174025,
+          "log_loss": 0.9902624498523069
+        },
+        "over_under_2_5": {
+          "n": 859,
+          "hit_rate": 0.5646100116414435,
+          "brier": 0.49081612956563003,
+          "log_loss": 0.6839425598241642
+        },
+        "btts": {
+          "n": 859,
+          "hit_rate": 0.5378346915017462,
+          "brier": 0.5000537312727049,
+          "log_loss": 0.6933857208415467
+        }
+      },
+      "pre_match_frequency_baseline": {
+        "1x2": {
+          "n": 859,
+          "hit_rate": 0.4540162980209546,
+          "brier": 0.6397188841179642,
+          "log_loss": 1.0573961414916626
+        },
+        "over_under_2_5": {
+          "n": 859,
+          "hit_rate": 0.5471478463329453,
+          "brier": 0.4959373047414741,
+          "log_loss": 0.6890799667770253
+        },
+        "btts": {
+          "n": 859,
+          "hit_rate": 0.5483119906868452,
+          "brier": 0.49582107352223787,
+          "log_loss": 0.6889668703753354
+        }
+      }
+    },
+    "GER_BUNDESLIGA": {
+      "historical_rows": 1824,
+      "test_rows": 906,
+      "skipped_test_rows": 25,
+      "model": {
+        "1x2": {
+          "n": 881,
+          "hit_rate": 0.5107832009080591,
+          "brier": 0.5899708568243254,
+          "log_loss": 0.9907644409067519
+        },
+        "over_under_2_5": {
+          "n": 881,
+          "hit_rate": 0.6333711691259932,
+          "brier": 0.45518492435277896,
+          "log_loss": 0.6464004751244428
+        },
+        "btts": {
+          "n": 881,
+          "hit_rate": 0.6072644721906924,
+          "brier": 0.4725502041205895,
+          "log_loss": 0.6652853686441567
+        }
+      },
+      "pre_match_frequency_baseline": {
+        "1x2": {
+          "n": 881,
+          "hit_rate": 0.42338251986379116,
+          "brier": 0.6525812026157288,
+          "log_loss": 1.0771983107024001
+        },
+        "over_under_2_5": {
+          "n": 881,
+          "hit_rate": 0.6254256526674233,
+          "brier": 0.46990263052587944,
+          "log_loss": 0.6627775418036717
+        },
+        "btts": {
+          "n": 881,
+          "hit_rate": 0.6095346197502838,
+          "brier": 0.476462908110145,
+          "log_loss": 0.6694342186000233
+        }
+      }
+    },
+    "ITA_SERIE_A": {
+      "historical_rows": 2234,
+      "test_rows": 1094,
+      "skipped_test_rows": 15,
+      "model": {
+        "1x2": {
+          "n": 1079,
+          "hit_rate": 0.5347544022242817,
+          "brier": 0.5804317402667406,
+          "log_loss": 0.9730589905625008
+        },
+        "over_under_2_5": {
+          "n": 1079,
+          "hit_rate": 0.5468025949953661,
+          "brier": 0.49502238171115653,
+          "log_loss": 0.688069781840496
+        },
+        "btts": {
+          "n": 1079,
+          "hit_rate": 0.5143651529193698,
+          "brier": 0.49894011907019126,
+          "log_loss": 0.6921427292091892
+        }
+      },
+      "pre_match_frequency_baseline": {
+        "1x2": {
+          "n": 1079,
+          "hit_rate": 0.4170528266913809,
+          "brier": 0.6543509755635948,
+          "log_loss": 1.0801926826654833
+        },
+        "over_under_2_5": {
+          "n": 1079,
+          "hit_rate": 0.49212233549582945,
+          "brier": 0.5014954088468133,
+          "log_loss": 0.694643807242415
+        },
+        "btts": {
+          "n": 1079,
+          "hit_rate": 0.5125115848007414,
+          "brier": 0.5021906624663856,
+          "log_loss": 0.6953527289284211
+        }
+      }
+    }
+  },
+  "market_coverage": {
+    "1x2": "score-derived probabilities evaluated on results",
+    "over_under_2_5": "score-derived probabilities evaluated on results",
+    "btts": "score-derived probabilities evaluated on results",
+    "asian_handicap": "NOT_VALIDATED: no historical handicap lines in this dataset",
+    "odds_ev_roi_clv": "NOT_VALIDATED: no historical bookmaker odds in this dataset"
+  }
+}

@@ -4,7 +4,7 @@ from app.pipeline import run_football_prediction
 def hist():
     rows=[]
     for day in range(1,9):
-        rows.append({"sport":"football","event_id":f"hist-{day}",
+        rows.append({"sport":"football","competition_id":"ENG_PL","event_id":f"hist-{day}",
           "event_time":f"2026-12-{day:02d}T12:00:00+08:00",
           "home_team":"Arsenal","away_team":"Chelsea",
           "home_score":2 if day%2 else 1,"away_score":1 if day%2 else 0})
@@ -12,7 +12,7 @@ def hist():
 
 
 def page():
-    return {"snapshot_id":"snap-foot-1","sport":"football","competition":"EPL",
+    return {"snapshot_id":"snap-foot-1","sport":"football","competition":"EPL","competition_code":"ENG_PL","season":"2026-27","stage":"league",
       "event_id":"future-game","event_time":"2026-12-09T20:00:00+08:00",
       "home_team":"Arsenal","away_team":"Chelsea","markets":[
         {"market":"1x2","odds_home":2.2,"odds_draw":3.2,"odds_away":3.4},
@@ -38,3 +38,26 @@ def test_football_pipeline_excludes_future_games(tmp_path):
     result=run_football_prediction(page(),rows,database_path=str(tmp_path/"future.sqlite"),
                                   min_team_games=5,n_simulations=10000)
     assert result["historical_fit"]["excluded_future_games"]==1
+
+
+
+def test_unknown_competition_is_archived_and_held(tmp_path):
+    payload=page()
+    payload["competition"]="Unknown Invitational"
+    payload.pop("competition_code",None)
+    result=run_football_prediction(payload,hist(),database_path=str(tmp_path/"unknown.sqlite"),
+                                  min_team_games=5,n_simulations=10000)
+    assert result["status"]=="HOLD"
+    assert result["model_route"]["status"]=="HOLD"
+    assert result["archive_counts"]["snapshots"]==1
+    assert result["archive_counts"]["predictions"]==0
+
+
+def test_pipeline_never_borrows_another_leagues_history(tmp_path):
+    rows=hist()
+    for row in rows:
+        row["competition_id"]="ESP_LALIGA"
+    result=run_football_prediction(page(),rows,database_path=str(tmp_path/"wrong-league.sqlite"),
+                                  min_team_games=5,n_simulations=10000)
+    assert result["status"]=="HOLD"
+    assert result["archive_counts"]["predictions"]==0

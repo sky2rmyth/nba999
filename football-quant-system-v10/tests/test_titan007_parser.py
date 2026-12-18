@@ -22,7 +22,7 @@ def test_real_structure_company_rows_and_market_values():
     assert p["away_team"]=="拉齐奥"
     assert p["competition"]=="意甲"
     assert p["event_time"]=="2026-12-19T01:30:00+08:00"
-    assert len(p["markets"])==6
+    assert len(p["markets"])==12
     crow=[x for x in p["markets"] if x["source_company"]=="Crow*"]
     assert crow[0]["market"]=="1x2" and crow[0]["odds_home"]==2.67
     ah=[x for x in crow if x["market"]=="asian_handicap"]

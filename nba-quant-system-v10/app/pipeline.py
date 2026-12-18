@@ -79,6 +79,8 @@ def run_nba_prediction_from_history(
     if snapshot.sport != "nba":
         raise ValueError("NBA pipeline accepts NBA snapshots only")
     event_time = datetime.fromisoformat(snapshot.event_time.replace("Z", "+00:00"))
+    if event_time.tzinfo is None:
+        event_time = event_time.replace(tzinfo=timezone.utc)
     pregame = [
         game for game in historical_games
         if final(game) and game_time(game) < event_time

@@ -20,7 +20,5 @@ jobs:
       - name: Run backfill
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: python -c "from app.review_engine import backfill_review_games; backfill_review_games()"
         working-directory: nba-quant-system

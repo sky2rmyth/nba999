@@ -1,0 +1,68 @@
+"""End-to-end Football V10 snapshot -> history fit -> simulation -> market decisions."""
+from __future__ import annotations
+from datetime import datetime,timezone
+import uuid
+from typing import Any
+from .dataset_store import FootballDatasetStore
+from .decision import evaluate_1x2,evaluate_asian_handicap,evaluate_total,evaluate_two_way
+from .history import fit_football_history
+from .market_simulation import simulate_football
+from .page_snapshot import validate_page_snapshot
+from .score_model import estimate_goal_parameters
+
+
+def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: list[dict[str,Any]],
+                            *,database_path: str,min_team_games: int=5,
+                            model_version: str="FOOTBALL-V10.1",n_simulations: int=200_000,
+                            min_edge: float=.02,min_ev: float=.01,
+                            raw_page_content: str|None=None,code_commit: str|None=None):
+    snap=validate_page_snapshot(snapshot_payload)
+    fitted=fit_football_history(historical_games,snap.event_time,min_team_games)
+    if snap.home_team not in fitted["profiles"] or snap.away_team not in fitted["profiles"]:
+        raise ValueError("home/away team missing from fitted pre-kickoff history")
+    params=estimate_goal_parameters(fitted["profiles"][snap.home_team],
+        fitted["profiles"][snap.away_team],league_home_goals=fitted["league_home_goals"],
+        league_away_goals=fitted["league_away_goals"])
+    sim=simulate_football(snap.event_id,model_version,params,n_simulations=n_simulations)
+    store=FootballDatasetStore(database_path)
+    store.save_snapshot(snap.to_dict(),raw_page_content)
+    results=[]
+    for market in snap.markets:
+        evaluation=None
+        if market.market=="1x2":
+            if None in (market.odds_home,market.odds_draw,market.odds_away):
+                results.append({"market":"1x2","status":"SKIPPED","reason":"all three 1X2 odds required"}); continue
+            evaluation=evaluate_1x2(sim,market.odds_home,market.odds_draw,market.odds_away,min_edge=min_edge,min_ev=min_ev)
+        elif market.market=="total":
+            if None in (market.odds_over,market.odds_under):
+                results.append({"market":"total","status":"SKIPPED","reason":"both total odds required"}); continue
+            evaluation=evaluate_total(sim,market.line,market.odds_over,market.odds_under,min_edge=min_edge,min_ev=min_ev)
+        elif market.market=="asian_handicap":
+            if not market.direction_verified:
+                results.append({"market":"asian_handicap","status":"SKIPPED","reason":"handicap direction unverified"}); continue
+            if None in (market.odds_home,market.odds_away):
+                results.append({"market":"asian_handicap","status":"SKIPPED","reason":"both handicap odds required"}); continue
+            evaluation=evaluate_asian_handicap(sim,market.line,market.odds_home,market.odds_away,min_edge=min_edge,min_ev=min_ev)
+        elif market.market=="btts":
+            if None in (market.odds_yes,market.odds_no):
+                results.append({"market":"btts","status":"SKIPPED","reason":"both BTTS odds required"}); continue
+            evaluation=evaluate_two_way(sim["btts_yes_probability"],sim["btts_no_probability"],
+                market.odds_yes,market.odds_no,("YES","NO"),min_edge=min_edge,min_ev=min_ev)
+        chosen=next((x for x in evaluation["sides"] if x["selection"]==evaluation["decision"]),None)
+        pred={"prediction_id":str(uuid.uuid4()),"snapshot_id":snap.snapshot_id,"sport":"football",
+              "market":market.market,"selection":evaluation["decision"],"line":market.line,
+              "odds":chosen["odds"] if chosen else None,
+              "model_probability":chosen["probability"] if chosen else None,
+              "edge":chosen["edge"] if chosen else None,"expected_value":chosen["expected_value"] if chosen else None,
+              "model_version":model_version,"predicted_at":datetime.now(timezone.utc).isoformat(),
+              "home_team":snap.home_team,"away_team":snap.away_team,"simulation":sim,
+              "evaluation":evaluation,"score_parameters":{"home_lambda":params.home_lambda,
+              "away_lambda":params.away_lambda,"rho":params.rho},
+              "source_label":market.source_label,"timing":market.timing,"code_commit":code_commit}
+        store.save_prediction(pred)
+        results.append({"market":market.market,"status":"SAVED","selection":pred["selection"],
+                        "prediction_id":pred["prediction_id"],"evaluation":evaluation})
+    return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
+            "model_version":model_version,"historical_fit":{"game_count":fitted["historical_game_count"],
+            "excluded_future_games":fitted["excluded_future_games"],"as_of":fitted["as_of"]},
+            "simulation":sim,"results":results,"archive_counts":store.counts()}

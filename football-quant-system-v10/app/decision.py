@@ -60,10 +60,22 @@ def evaluate_two_way(prob_a: float, prob_b: float, odds_a: float, odds_b: float,
             "sides":sides}
 
 
+def split_quarter_line(line: float) -> tuple[float, ...]:
+    """Split Asian .25/.75 lines into adjacent half-goal lines."""
+    doubled = round(line * 2)
+    if abs(line * 2 - doubled) < 1e-9:
+        return (float(line),)
+    quarter = round(line * 4)
+    if abs(line * 4 - quarter) > 1e-8 or quarter % 2 == 0:
+        raise ValueError("line must be an integer, half, or quarter line")
+    lower = math.floor(line * 2) / 2
+    return float(lower), float(lower + 0.5)
+
+
 def evaluate_total(sim: dict, line: float, odds_over: float, odds_under: float,
                    *, min_edge: float = .02, min_ev: float = .01) -> dict:
     matrix = sim["score_matrix"]
-    parts = [line] if abs(line*2-round(line*2)) < 1e-9 else [line-.25, line+.25]
+    parts = split_quarter_line(line)
     over = under = push = 0.0
     fraction = 1/len(parts)
     for h, row in enumerate(matrix):

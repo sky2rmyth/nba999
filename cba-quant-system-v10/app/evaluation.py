@@ -23,6 +23,9 @@ def settle_prediction(market: str, selection: str, line: float,
         raise ValueError("unsupported selection")
     if selection == "NO_BET":
         return "void"
+    allowed = {"spread": {"HOME", "AWAY"}, "total": {"OVER", "UNDER"}}
+    if selection not in allowed[market]:
+        raise ValueError("selection does not belong to the specified market")
     if market == "spread":
         home_margin_with_line = home_score + line - away_score
         if abs(home_margin_with_line) <= tolerance:

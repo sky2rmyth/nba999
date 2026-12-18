@@ -146,3 +146,24 @@ def test_real_page_fixture_archives_complete_bookmaker_and_historical_sample(tmp
     assert store.market_observation_count() >= 40
     assert store.historical_result_count() >= 8
     assert len(store.export_market_training_rows("spread", "Crow*")) >= 8
+
+
+def test_import_actual_browser_capture_json_into_cba_sqlite(tmp_path):
+    import json
+    from pathlib import Path
+    from app.archive_page import archive_cba_snapshot_payload
+    from app.dataset_store import DatasetStore
+
+    capture = (Path(__file__).parent.parent / "data" / "page-captures" /
+               "2026-12-18" / "cba-743765-110846.json")
+    payload = json.loads(capture.read_text(encoding="utf-8"))
+    db = str(tmp_path / "captured-page.sqlite")
+    result = archive_cba_snapshot_payload(payload, database_path=db)
+    store = DatasetStore(db)
+    assert result["status"] == "ARCHIVED"
+    assert result["event_id"] == "743765"
+    assert result["market_observations_saved"] == 44
+    assert result["historical_results_saved"] == 10
+    assert result["direction_verified"] is True
+    assert store.market_observation_count() == 44
+    assert store.historical_result_count() == 10

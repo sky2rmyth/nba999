@@ -21,3 +21,14 @@ High hit rate and long-run profitability are measured out-of-sample, not assumed
 6. No forced picks; missing/uncertain data results in PASS.
 
 See [AUDIT.md](AUDIT.md) for the V9 code audit and migration plan.
+
+
+## Independent append-only archive (V10)
+
+- Page captures are stored under `data/page-captures/*.json`; capture-import workflows append idempotently to `data/market-history/` (snapshots, bookmaker observations and historical result labels).
+- `DatasetStore.save_prediction` emits an immutable JSON event under `data/events/predictions/`. Each record retains the complete model output, market recommendation/decision, Monte Carlo run count and seed, simulation outputs and score parameters.
+- `DatasetStore.settle` emits a separate immutable event under `data/events/settlements/`. Corrected post-game results create a new event; the SQL settlement table is the latest-state projection while the JSONL event history remains append-only.
+- The `nba-v10-prediction-settlement-ledger.yml` workflow consumes pushed event files and appends them to `data/history/prediction-ledger.jsonl` and `data/history/settlement-ledger.jsonl`. Re-imports are idempotent; conflicting reuse of an event ID is rejected.
+- Model training is intentionally manual-dispatch only. No model upgrade is authorized merely because new captures arrive; first validate labels, settlement coverage, leakage controls, calibration and walk-forward performance.
+
+Runtime note: event JSON files must be committed/pushed to this branch for the GitHub Actions ledger workflow to run. The V10 dataset store creates those files when its prediction/settlement methods execute; it does not silently claim a GitHub commit.

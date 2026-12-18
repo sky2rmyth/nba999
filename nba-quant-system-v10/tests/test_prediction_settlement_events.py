@@ -19,3 +19,10 @@ def test_store_emits_prediction_and_settlement_events(tmp_path):
     settle=json.loads(next((tmp_path/"events/settlements").glob("*.json")).read_text())
     assert pred["simulation"]["runs"]==1000 and len(pred["recommendations"])==3
     assert settle["status"]=="win" and settle["home_score"]==112
+
+    db.settle("p1","loss",99,101,note="postgame correction")
+    events=list((tmp_path/"events/settlements").glob("*.json"))
+    assert len(events)==2
+    with db.connect() as conn:
+        latest=conn.execute("SELECT status,home_score,away_score FROM settlements WHERE prediction_id='p1'").fetchone()
+    assert tuple(latest)==("loss",99,101)

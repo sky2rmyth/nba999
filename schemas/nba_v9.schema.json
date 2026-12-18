@@ -1,0 +1,1030 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sport",
+    "schema_version",
+    "record_type",
+    "match",
+    "source",
+    "extracted_at"
+  ],
+  "properties": {
+    "sport": {
+      "type": "string",
+      "const": "NBA"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "V1.0"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "pregame_snapshot",
+        "settlement",
+        "prediction"
+      ]
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "match_id",
+        "league",
+        "home_team",
+        "away_team",
+        "match_time"
+      ],
+      "properties": {
+        "match_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "league": {
+          "type": "string"
+        },
+        "season": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "home_team": {
+          "type": "string",
+          "minLength": 1
+        },
+        "away_team": {
+          "type": "string",
+          "minLength": 1
+        },
+        "home_team_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "away_team_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "match_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "venue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "scheduled",
+            "live",
+            "finished",
+            "postponed",
+            "cancelled",
+            null
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "page_url"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "const": "Titan007"
+        },
+        "page_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_match_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_snapshot_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "extracted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "odds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "company",
+          "market",
+          "period",
+          "snapshot_type",
+          "captured_at"
+        ],
+        "properties": {
+          "company": {
+            "type": "string"
+          },
+          "company_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "spread",
+              "total",
+              "moneyline"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "full_game",
+              "first_half",
+              "first_quarter"
+            ]
+          },
+          "snapshot_type": {
+            "type": "string",
+            "enum": [
+              "opening",
+              "current",
+              "history"
+            ]
+          },
+          "home_handicap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Home-team perspective; negative means home favored/giving points."
+          },
+          "total_line": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "home_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "away_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "over_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "under_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "home_win_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "draw_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "away_win_odds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "raw_line": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "team_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team",
+          "scope"
+        ],
+        "properties": {
+          "team": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "overall",
+              "home",
+              "away",
+              "last_6",
+              "last_10",
+              "last_20",
+              "half_overall",
+              "half_home",
+              "half_away",
+              "half_last_6"
+            ]
+          },
+          "games_played": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "wins": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "losses": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "points_for_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "points_against_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "point_diff_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rank": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "win_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "streak": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "recent_games": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/game"
+      }
+    },
+    "head_to_head": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/game"
+      }
+    },
+    "quarter_stats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team",
+          "sample_scope",
+          "sample_size"
+        ],
+        "properties": {
+          "team": {
+            "type": "string"
+          },
+          "sample_scope": {
+            "type": "string",
+            "enum": [
+              "overall",
+              "home",
+              "away"
+            ]
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "q1_for": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q1_against": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q2_for": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q2_against": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q3_for": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q3_against": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q4_for": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "q4_against": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overtime_for": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "overtime_against": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "full_game_for": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "full_game_against": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "team_statistics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team",
+          "period"
+        ],
+        "properties": {
+          "team": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "regular_season",
+              "preseason",
+              "last_5",
+              "last_10",
+              "last_20"
+            ]
+          },
+          "fg_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "three_pt_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ft_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rebounds_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "offensive_rebounds_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "defensive_rebounds_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "assists_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "steals_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "blocks_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "turnovers_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fouls_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "spread_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/market_record"
+      }
+    },
+    "total_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/market_record"
+      }
+    },
+    "score_distributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "halftime_fulltime": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team",
+          "game_date"
+        ],
+        "properties": {
+          "team": {
+            "type": "string"
+          },
+          "game_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "opponent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "home_away": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "home",
+              "away",
+              null
+            ]
+          },
+          "score": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "days_from_target_match": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "rest_days_before_target": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "games_last_3_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "games_last_5_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "games_last_7_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "injuries_lineups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "team",
+          "player_name"
+        ],
+        "properties": {
+          "team": {
+            "type": "string"
+          },
+          "player_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "player_name": {
+            "type": "string"
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "injury_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "starter_status": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "last_confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "prediction": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "model_version": {
+          "type": "string"
+        },
+        "predicted_home_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "predicted_away_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "predicted_margin": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "predicted_total": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "home_cover_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "away_cover_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "over_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "under_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "simulation_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recommendation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "settlement": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "actual_home_score": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "actual_away_score": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "actual_total": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "actual_margin": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "spread_result": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "win",
+            "loss",
+            "push",
+            null
+          ]
+        },
+        "total_result": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "over",
+            "under",
+            "push",
+            null
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "game_date",
+        "home_team",
+        "away_team"
+      ],
+      "properties": {
+        "historical_match_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "game_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "league": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "home_team": {
+          "type": "string"
+        },
+        "away_team": {
+          "type": "string"
+        },
+        "home_score": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "away_score": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "halftime_home_score": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "halftime_away_score": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quarter_scores": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "integer"
+              },
+              "home": {
+                "type": "integer"
+              },
+              "away": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "actual_margin_home": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "actual_total": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "home_handicap": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "total_line": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "spread_result": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "win",
+            "loss",
+            "push",
+            null
+          ]
+        },
+        "total_result": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "over",
+            "under",
+            "push",
+            null
+          ]
+        }
+      }
+    },
+    "market_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "team",
+        "scope",
+        "sample_size"
+      ],
+      "properties": {
+        "team": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "overall",
+            "home",
+            "away",
+            "last_6",
+            "half_overall",
+            "half_home",
+            "half_away",
+            "first_quarter"
+          ]
+        },
+        "sample_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wins_or_overs": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pushes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "losses_or_unders": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "win_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "last_6_results": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "title": "NBA V9 Pre-game Record"
+}

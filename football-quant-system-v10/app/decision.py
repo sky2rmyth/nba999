@@ -1,5 +1,6 @@
 """Two-sided and three-way football market evaluation."""
 from __future__ import annotations
+import math
 
 
 def remove_vig(odds: list[float]) -> list[float]:

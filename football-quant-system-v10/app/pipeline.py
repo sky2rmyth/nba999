@@ -29,7 +29,9 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                 "competition":classification,"model_route":route,"status":"HOLD",
                 "reason":"unknown competition; archived without generating a prediction",
                 "results":[],"archive_counts":store.counts()}
-    if historical_games is None:\n        historical_games=load_history_games(database_path,classification["competition_id"],snap.event_time)\n    matching_history=[g for g in historical_games if g.get("competition_id")==classification["competition_id"]]
+    if historical_games is None:
+        historical_games=load_history_games(database_path,classification["competition_id"],snap.event_time)
+    matching_history=[g for g in historical_games if g.get("competition_id")==classification["competition_id"]]
     if not matching_history:
         return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
                 "competition":classification,"model_route":{"status":"HOLD","reason":"no historical rows for this exact competition_id"},

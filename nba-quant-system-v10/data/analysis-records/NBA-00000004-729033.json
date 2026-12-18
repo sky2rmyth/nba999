@@ -1,0 +1,121 @@
+{
+  "sport": "nba",
+  "event_type": "analysis_record",
+  "match_number": "NBA-00000004",
+  "event_id": "729033",
+  "snapshot_id": "titan007-nba-729033-20261218T223500+0800",
+  "model_name": "NBA-V10-independent",
+  "model_version": "NBA-V10.2-SCORE-BASELINE-MANUAL-DIAGNOSTIC",
+  "analyzed_at": "2026-12-18T22:35:00+08:00",
+  "source_url": "https://nba.titan007.com/analysis/729033.htm",
+  "match": {
+    "home": "孟菲斯灰熊",
+    "away": "休斯顿火箭",
+    "tipoff": "2026-12-19T09:00:00+08:00"
+  },
+  "page_extraction_summary": {
+    "live_raw_handicap": -4.5,
+    "live_home_spread": 4.5,
+    "opening_raw_spread_range": [
+      -4.5,
+      -3.5
+    ],
+    "live_total_range": [
+      221.5,
+      223.5
+    ],
+    "opening_total_range": [
+      222,
+      224
+    ],
+    "reference_total_crow": 222.5,
+    "spread_market_read": "11家公司即时均显示原始让分-4.5，按NBA V10 home_spread=-raw_handicap，灰熊主受让+4.5、火箭客让-4.5。开盘多数-3.5、部分-4.5，市场向火箭方向加深约1分。",
+    "total_market_read": "即时大小分在221.5至223.5，Crow 222.5；较开盘222至224整体下移约1至2分。",
+    "team_edge": "火箭赛季净胜分+8.3略优于灰熊+7.3；灰熊主场8-6，火箭客场6-5。灰熊近10场得失分109/104，火箭118/108。灰熊近10场篮板46.3高于火箭44.4，火箭助攻31.1明显高于灰熊25.1。",
+    "head_to_head": "页面近10次交锋灰熊3胜7负，让分胜率50%，大率90%。",
+    "injuries": "灰熊页面列出杰罗姆、卡梅伦·布泽尔、劳森·洛夫林、里奇·桑德斯、格雷戈里·杰克逊、卡里姆·洛佩兹伤停；火箭伤停表为空。页面名单并非最终官方伤病报告。",
+    "schedule": "双方最近一场均为2026-12-17，间隔2天。",
+    "caveats": [
+      "页面原始让分负数必须按NBA V10规则取反，不能把灰熊写成让分方。",
+      "总分盘口整体下移，不能仅凭交锋大率90%追大。",
+      "官方score_model.joblib未在本次运行环境中实际推理；以下是透明的人工基线情景模拟，不是生产模型输出。",
+      "NBA V10训练指标标记为TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED；无历史ATS/总分盘口标签，禁止将模拟频率当作正式校准概率或EV。"
+    ]
+  },
+  "model_release_gate": {
+    "status": "BASELINE_HOLD",
+    "monte_carlo_executed": true,
+    "monte_carlo_runs": 200000,
+    "seed": 729033,
+    "calibrated_market_probabilities_available": false,
+    "ev_available": false,
+    "reason": "A reproducible manual score-scenario Monte Carlo was executed for sample collection. It is not inference from the trained production score model and has no historical ATS/total market-label calibration; official betting recommendations remain blocked."
+  },
+  "diagnostic_analysis": {
+    "method": "50/50 blend of matchup-specific season home/away scoring-allowance baseline and each team's last-10 scoring/allowance baseline. Means: Memphis 112.225, Houston 113.075. Assumed score SDs 11.8 and 12.0 with correlation 0.10. 200,000 bivariate-normal draws, seed 729033.",
+    "expected_home_score": 112.2,
+    "expected_away_score": 113.1,
+    "expected_total": 225.3,
+    "expected_home_margin": -0.9,
+    "diagnostic_probabilities": {
+      "memphis_plus_4_5_cover": 0.589375,
+      "houston_minus_4_5_cover": 0.410625,
+      "over_221_5": 0.586325,
+      "under_221_5": 0.413675,
+      "over_222_5": 0.564145,
+      "under_222_5": 0.435855,
+      "over_223_5": 0.542,
+      "under_223_5": 0.458
+    },
+    "qualitative_lean": {
+      "spread": "灰熊 +4.5",
+      "total": "大 222.5（参考线）"
+    },
+    "warning": "These are diagnostic scenario frequencies from hand-built score assumptions, not trained-model probabilities, not calibrated market probabilities and not approved betting picks."
+  },
+  "recommendations": [
+    {
+      "market": "spread",
+      "selection": "灰熊 +4.5",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "情景模拟倾向受让方，但V10缺少历史ATS标签与样本外校准，不能将58.94%视为投注概率。"
+    },
+    {
+      "market": "total",
+      "selection": "大 222.5（Crow即时参考线）",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "情景模拟均值225.3且大222.5频率56.41%，但总分盘口历史标签和概率校准缺失，且市场总分持续下调。"
+    },
+    {
+      "market": "moneyline",
+      "selection": "不作为主推市场",
+      "status": "PASS",
+      "reason": "页面未提供完整独赢赔率及经校准胜率。"
+    }
+  ],
+  "training_model_audit": {
+    "model_version": "NBA-SCORE-V1",
+    "usable_pregame_rows": 14489,
+    "feature_count": 17,
+    "market_labels_available": false,
+    "final_holdout_samples": 2898,
+    "home_score_mae": 9.7618,
+    "away_score_mae": 9.6533,
+    "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
+    "note": "Score baseline has weak explanatory R2 and large score errors; no ATS/total market label set."
+  },
+  "settlement": {
+    "status": "pending",
+    "home_score": null,
+    "away_score": null,
+    "spread_result": null,
+    "total_result": null
+  },
+  "next_actions": [
+    "赛后补录真实比分与盘口结算",
+    "将本场原始盘口和模拟样本保留为独立训练样本",
+    "只有获得历史盘口标签并完成样本外校准后才升级为投注推荐"
+  ]
+}

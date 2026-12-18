@@ -1,0 +1,93 @@
+{
+  "sport": "nba",
+  "event_type": "analysis_record",
+  "match_number": "NBA-00000003",
+  "event_id": "729031",
+  "snapshot_id": "titan007-nba-729031-20261218T222700+0800",
+  "model_name": "NBA-V10-independent",
+  "model_version": "NBA-V10.2-SCORE-BASELINE",
+  "analyzed_at": "2026-12-18T22:27:00+08:00",
+  "source_url": "https://nba.titan007.com/analysis/729031.htm",
+  "match": {
+    "home": "明尼苏达森林狼",
+    "away": "洛杉矶湖人",
+    "tipoff": "2026-12-19T09:00:00+08:00"
+  },
+  "page_extraction_summary": {
+    "live_home_spread": -2.5,
+    "live_raw_handicap": 2.5,
+    "opening_spread_raw_by_bookmaker": {
+      "Crow*": 2,
+      "澳*": 2.5,
+      "易*": 2,
+      "36*": 2.5,
+      "伟*": -1.5,
+      "威*": -1.5,
+      "Interwet*": -1.5,
+      "立*": -1.5,
+      "12*": -1.5,
+      "利*": 1.5,
+      "BWi*": -0.5
+    },
+    "live_total_range": [
+      224.5,
+      225.5
+    ],
+    "common_live_total": 225.5,
+    "team_edge": "森林狼赛季净胜分+8.3、主场10-5；湖人赛季净胜分+5.4、客场11-3。双方近6场均4胜2负。森林狼近10场三分41.6%、篮板45.4；湖人近10场三分33.3%、篮板42.4。",
+    "head_to_head": "近10场森林狼4胜6负；最近一次交锋森林狼118-121湖人。",
+    "injuries": "森林狼页面列迪温琴佐、爱德华兹、若昂·贝兰热伤停；湖人列布朗尼·詹姆斯生病。东契奇不在页面伤停表中，先前对话称其Questionable无页面依据，予以撤销。",
+    "caveats": [
+      "开盘公司间让分方向存在分歧，不能概括为全市场统一升盘。",
+      "即时盘主队森林狼让2.5，客队湖人受让2.5；原始盘口与标准化home_spread均已保留。",
+      "官方V10蒙特卡洛未执行；不得填报模拟概率、模型概率或EV。",
+      "页面伤停不等于最终官方伤病报告。"
+    ]
+  },
+  "model_release_gate": {
+    "status": "BASELINE_HOLD",
+    "monte_carlo_executed": false,
+    "calibrated_market_probabilities_available": false,
+    "ev_available": false,
+    "reason": "No verifiable production V10 simulation or calibrated market probabilities were executed for this event. Archive the page and manual analysis, but do not fabricate a simulation or official model probability."
+  },
+  "diagnostic_analysis": {
+    "market_read": "即时主流盘口将森林狼列为主让2.5；初盘多家公司方向不一致，需保留分公司差异。",
+    "score_estimate": null,
+    "probability_estimates": null,
+    "prediction_status": "QUALITATIVE_ONLY_NO_MODEL_OUTPUT"
+  },
+  "recommendations": [
+    {
+      "market": "spread",
+      "selection": "森林狼 -2.5 / 湖人 +2.5",
+      "status": "PASS",
+      "reason": "盘口方向已核实，但无可核验V10模拟概率、校准概率及EV，不能判断正期望优势。"
+    },
+    {
+      "market": "total",
+      "selection": "225.5附近",
+      "status": "PASS",
+      "reason": "保留各公司初即时总分线；未执行正式模拟且无校准概率，不能给出大小分投注方向。"
+    },
+    {
+      "market": "moneyline",
+      "selection": "不作为主推市场",
+      "status": "PASS",
+      "reason": "无校准胜率和EV，不输出独赢推荐。"
+    }
+  ],
+  "superseded_output_audit": "此前对话中关于未实际运行的200000次模拟、未经核验概率及东契奇Questionable的陈述均不作为正式模型输出；东契奇不在当前页面伤停表。",
+  "settlement": {
+    "status": "pending",
+    "home_score": null,
+    "away_score": null,
+    "spread_result": null,
+    "total_result": null
+  },
+  "next_actions": [
+    "赛后追加真实比分与盘口结算",
+    "保留原始页面快照与盘口，不覆盖赛前记录",
+    "待正式模拟与校准流水线可核验后再产生模型概率记录"
+  ]
+}

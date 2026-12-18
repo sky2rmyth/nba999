@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "data" / "archive"
 SPORTS = {"NBA": "NBA", "CBA": "CBA", "FOOTBALL": "FB"}
 KINDS = {"match", "odds", "prediction", "simulation", "result", "training"}
+FILES = {"odds": "odds_snapshots.jsonl", "prediction": "predictions.jsonl", "simulation": "simulations.jsonl", "result": "results.jsonl", "training": "training.jsonl"}
 
 
 def now() -> str:
@@ -82,7 +83,7 @@ def main() -> int:
         raise SystemExit("Non-match records require --match-code or payload.match_code")
     row["match_code"] = match_code
     row.setdefault("recorded_at", now())
-    append_jsonl(ARCHIVE / sport.lower() / f"{args.kind}s.jsonl", row)
+    append_jsonl(ARCHIVE / sport.lower() / FILES[args.kind], row)
     print(match_code)
     return 0
 

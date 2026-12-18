@@ -8,6 +8,11 @@
 - 亚洲让球：标准化为 `home_handicap`（加到主队进球数），方向未验证时禁止推荐。
 - BTTS：双方进球/至少一方不进球。
 
+- `app/history.py`：从赛前历史赛果拟合球队攻防强度和联赛主客场进球均值。
+- `app/consensus.py`：仅对相同市场、相同盘口线、相同时间点的多家公司赔率去水后求共识，不混合不同盘口。
+- `app/pipeline.py`：历史拟合→Dixon–Coles 模拟→1X2/大小球/亚洲让球/BTTS 双边评估→SQLite 存档。
+- `app/evaluation.py`：冻结盘口结算、时间序列 walk-forward、Brier、Log Loss、ROI 和回撤。
+
 ## 模型路线
 球队攻防强度与联赛进球均值生成主客队期望进球；独立泊松比分矩阵叠加 Dixon–Coles 低比分修正；从修正后的联合比分分布进行 Monte Carlo 抽样。模型参数必须来自目标开赛时间之前的真实比赛数据。
 

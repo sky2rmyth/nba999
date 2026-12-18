@@ -134,3 +134,42 @@ def run_cba_prediction(
         "database": database_path, "results": results,
         "archive_counts": store.dataset_counts(),
     }
+
+
+def run_cba_prediction_from_history(
+    snapshot_payload: dict[str, Any],
+    historical_games: list[dict[str, Any]],
+    *,
+    database_path: str,
+    min_team_games: int = 5,
+    model_version: str = "CBA-V10.1",
+    n_simulations: int = 200_000,
+    min_edge: float = 0.02,
+    min_ev: float = 0.01,
+    raw_page_content: str | None = None,
+    code_commit: str | None = None,
+) -> dict[str, Any]:
+    """Fit only pre-event CBA history, then execute the same persisted pipeline."""
+    from .history import fit_cba_history
+
+    snapshot = validate_page_snapshot(snapshot_payload)
+    fitted = fit_cba_history(
+        historical_games, snapshot.event_time, min_team_games=min_team_games
+    )
+    result = run_cba_prediction(
+        snapshot_payload, fitted["profiles"],
+        league_pace=fitted["league_pace"],
+        league_offensive_rating=fitted["league_offensive_rating"],
+        home_court_points=fitted["home_court_points"],
+        database_path=database_path, model_version=model_version,
+        n_simulations=n_simulations, min_edge=min_edge, min_ev=min_ev,
+        raw_page_content=raw_page_content, code_commit=code_commit,
+    )
+    result["historical_fit"] = {
+        "historical_game_count": fitted["historical_game_count"],
+        "excluded_future_games": fitted["excluded_future_games"],
+        "as_of": fitted["as_of"],
+        "teams_fitted": sorted(fitted["profiles"]),
+        "min_team_games": min_team_games,
+    }
+    return result

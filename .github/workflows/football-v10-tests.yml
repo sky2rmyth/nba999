@@ -1,5 +1,8 @@
 name: Football V10 tests
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [v10/football-independent]

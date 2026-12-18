@@ -11,7 +11,7 @@ def test_domestic_leagues_are_individually_routed():
 
 
 def test_domestic_cup_and_european_club_competition_differ():
-    fa=classify_competition("FA Cup")
+    fa=classify_competition("English FA Cup")
     europa=classify_competition("UEFA Europa League")
     assert fa["tier1"]=="DOMESTIC_CUP"
     assert europa["tier1"]=="CONTINENTAL_CLUB"

@@ -32,3 +32,7 @@ See [AUDIT.md](AUDIT.md) for the V9 code audit and migration plan.
 - Model training is intentionally manual-dispatch only. No model upgrade is authorized merely because new captures arrive; first validate labels, settlement coverage, leakage controls, calibration and walk-forward performance.
 
 Runtime note: event JSON files must be committed/pushed to this branch for the GitHub Actions ledger workflow to run. The V10 dataset store creates those files when its prediction/settlement methods execute; it does not silently claim a GitHub commit.
+
+### Live-capture status
+
+The NBA market-capture importer and automatic GitHub ledger workflow have passed trigger smoke tests and idempotent importer tests. No real NBA page capture has been committed to this V10 branch yet, so its production market ledger currently has no real NBA bookmaker observations. Do not substitute the test fixtures for training rows.

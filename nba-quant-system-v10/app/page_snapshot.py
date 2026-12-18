@@ -17,6 +17,11 @@ class MarketSnapshot:
     under_odds: float | None = None
     direction_verified: bool = False
     source_label: str | None = None
+    source_company: str | None = None
+    raw_line: float | None = None
+    source_row: tuple[str, ...] = ()
+    period: str = "full_game"
+    timing: str = "live"
 
 @dataclass(frozen=True)
 class PageSnapshot:
@@ -33,6 +38,8 @@ class PageSnapshot:
     source_page_title: str | None = None
     raw_excerpt: str | None = None
     missing_fields: tuple[str, ...] = ()
+    direction_audit: dict[str, int] | None = None
+    historical_results: tuple[dict[str, Any], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)
@@ -77,7 +84,11 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             home_odds=item.get("home_odds"), away_odds=item.get("away_odds"),
             over_odds=item.get("over_odds"), under_odds=item.get("under_odds"),
             direction_verified=bool(item.get("direction_verified", False)),
-            source_label=item.get("source_label")))
+            source_label=item.get("source_label"), source_company=item.get("source_company"),
+            raw_line=None if item.get("raw_line") is None else float(item["raw_line"]),
+            source_row=tuple(item.get("source_row", ())),
+            period=str(item.get("period", "full_game")),
+            timing=str(item.get("timing", "live"))))
     return PageSnapshot(
         snapshot_id=str(payload["snapshot_id"]), sport=sport,
         competition=str(payload["competition"]), event_id=str(payload["event_id"]),
@@ -87,4 +98,6 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
         markets=tuple(markets), source_url=payload.get("source_url"),
         source_page_title=payload.get("source_page_title"),
         raw_excerpt=payload.get("raw_excerpt"),
-        missing_fields=tuple(payload.get("missing_fields", ())))
+        missing_fields=tuple(payload.get("missing_fields", ())),
+        direction_audit=payload.get("direction_audit"),
+        historical_results=tuple(payload.get("historical_results", ())))

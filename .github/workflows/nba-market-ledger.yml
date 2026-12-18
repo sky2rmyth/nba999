@@ -29,7 +29,7 @@ jobs:
           if [ -d data/page-captures ]; then
             while IFS= read -r -d '' file; do
               python scripts/import_capture_to_ledger.py "$file"
-            done < <(find data/page-captures -type f -name '*.json' -print0 | sort -z)
+            done < <(find data/page-captures -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
           fi
       - name: Commit ledger changes
         run: |

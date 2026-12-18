@@ -167,7 +167,7 @@
           ]
         },
         "direction_verified": {
-          "type": "boolean"
+          "const": true
         },
         "verification_notes": {
           "type": [

@@ -1,6 +1,6 @@
 {
   "sport": "nba",
-  "event_id": "728433",
+  "event_id": "728433:spread",
   "match_number": "NBA-00000001",
   "snapshot_id": "titan007-nba-728433-20261218T222200+0800",
   "model_name": "NBA-V10-independent",

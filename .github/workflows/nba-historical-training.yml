@@ -43,11 +43,13 @@ jobs:
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           BALLDONTLIE_CBA_API_KEY: ${{ secrets.BALLDONTLIE_CBA_API_KEY }}
+          FIRST_SEASON: ${{ inputs.first_season || '2015' }}
+          LAST_SEASON: ${{ inputs.last_season || '2026' }}
         run: >
           python -m app.train_history
           --sport nba
-          --first-season "${{ inputs.first_season }}"
-          --last-season "${{ inputs.last_season }}"
+          --first-season "$FIRST_SEASON"
+          --last-season "$LAST_SEASON"
           --request-delay 1.0
         working-directory: nba-quant-system-v10
       - name: Commit dataset, model and metrics

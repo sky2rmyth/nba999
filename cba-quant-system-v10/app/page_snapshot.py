@@ -42,6 +42,7 @@ class PageSnapshot:
     raw_excerpt: str | None = None
     missing_fields: tuple[str, ...] = ()
     direction_audit: dict[str, int] | None = None
+    historical_results: tuple[dict[str, Any], ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)
@@ -109,4 +110,5 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
         source_page_title=payload.get("source_page_title"),
         raw_excerpt=payload.get("raw_excerpt"),
         missing_fields=tuple(payload.get("missing_fields", ())),
-        direction_audit=payload.get("direction_audit"))
+        direction_audit=payload.get("direction_audit"),
+        historical_results=tuple(payload.get("historical_results", ())))

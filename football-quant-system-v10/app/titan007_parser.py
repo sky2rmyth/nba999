@@ -42,8 +42,9 @@ def _quarter(line):
 def _home_line(raw):
     value=_quarter(raw)
     if value is None: return None
-    # Titan007's leading * on the AH label marks the home side as giving the handicap.
-    return -value if "*" in str(raw) else value
+    # On this Titan007 page, a leading * marks the listed home team as receiving the handicap.
+    # Positive values therefore mean home +handicap; negative values mean home -handicap.
+    return value if "*" in str(raw) else -value
 
 def _parse_date(text):
     m=re.search(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\s+(\d{1,2}):(\d{2})",text)

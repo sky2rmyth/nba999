@@ -161,22 +161,26 @@ def parse_titan007_cba_analysis(
         under_odds = _number(values[5])
         if None in (home_odds, raw_spread, away_odds, over_odds, raw_total, under_odds):
             continue
+        # Titan007 basketball pages display Hong Kong odds (e.g. 0.90).
+        # Convert to decimal odds for the EV engine; raw values remain in source_row.
+        home_decimal, away_decimal = home_odds + 1.0, away_odds + 1.0
+        over_decimal, under_decimal = over_odds + 1.0, under_odds + 1.0
         common = {
             "source_company": pending_company,
-            "source_label": f"Titan007:{pending_company}",
+            "source_label": f"Titan007:{pending_company}:HK_ODDS",
             "timing": timing,
             "period": "full_game",
             "direction_verified": direction_verified,
         }
         markets.append({
             **common, "market": "spread", "line": -raw_spread,
-            "raw_line": raw_spread, "home_odds": home_odds,
-            "away_odds": away_odds, "source_row": tuple(row),
+            "raw_line": raw_spread, "home_odds": home_decimal,
+            "away_odds": away_decimal, "source_row": tuple(row),
         })
         markets.append({
             **common, "market": "total", "line": raw_total,
-            "raw_line": raw_total, "over_odds": over_odds,
-            "under_odds": under_odds, "source_row": tuple(row),
+            "raw_line": raw_total, "over_odds": over_decimal,
+            "under_odds": under_decimal, "source_row": tuple(row),
         })
         if timing == "live":
             pending_company = None

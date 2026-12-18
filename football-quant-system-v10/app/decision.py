@@ -63,13 +63,16 @@ def evaluate_two_way(prob_a: float, prob_b: float, odds_a: float, odds_b: float,
 def evaluate_total(sim: dict, line: float, odds_over: float, odds_under: float,
                    *, min_edge: float = .02, min_ev: float = .01) -> dict:
     matrix = sim["score_matrix"]
+    parts = [line] if abs(line*2-round(line*2)) < 1e-9 else [line-.25, line+.25]
     over = under = push = 0.0
+    fraction = 1/len(parts)
     for h, row in enumerate(matrix):
-        for a, value in enumerate(row):
+        for a, mass in enumerate(row):
             total = h+a
-            if total > line: over += value
-            elif total < line: under += value
-            else: push += value
+            for part in parts:
+                if total > part: over += mass*fraction
+                elif total < part: under += mass*fraction
+                else: push += mass*fraction
     return evaluate_two_way(over, under, odds_over, odds_under, ("OVER","UNDER"),
                             push=push, min_edge=min_edge, min_ev=min_ev)
 

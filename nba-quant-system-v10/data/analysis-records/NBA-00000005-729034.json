@@ -1,0 +1,126 @@
+{
+  "sport": "nba",
+  "event_type": "analysis_record",
+  "match_number": "NBA-00000005",
+  "event_id": "729034",
+  "snapshot_id": "titan007-nba-729034-20261218T200008+0800",
+  "model_name": "NBA-V10-independent",
+  "model_version": "NBA-V10.2-SCORE-BASELINE-MANUAL-DIAGNOSTIC",
+  "analyzed_at": "2026-12-18T20:00:08+08:00",
+  "source_url": "https://nba.titan007.com/analysis/729034.htm",
+  "match": {
+    "home": "圣安东尼奥马刺",
+    "away": "芝加哥公牛",
+    "tipoff": "2026-12-19T09:00:00+08:00"
+  },
+  "page_extraction_summary": {
+    "live_raw_handicap": 12.5,
+    "live_home_spread": -12.5,
+    "opening_raw_spread_range": [
+      12.5,
+      14.5
+    ],
+    "live_raw_spread_range": [
+      12.5,
+      13
+    ],
+    "opening_total_range": [
+      225,
+      226.5
+    ],
+    "live_total_range": [
+      223.5,
+      225
+    ],
+    "reference_total_crow": 223.5,
+    "spread_market_read": "11家公司初盘主让12.5至14.5分，即时主让12.5至13分；多数从13/13.5回落到12.5。NBA V10规则home_spread=-raw_handicap，马刺主让12.5，公牛客受让12.5。",
+    "total_market_read": "初盘225至226.5，即时223.5至225，主流下移约2分。",
+    "team_edge": "马刺23-5，场均116.8得106.5，净胜+10.3；主场11-3。公牛11-15，场均115.1得119.0，净胜-3.9；客场5-6。",
+    "recent_form": "马刺近6场6胜0负；公牛近6场3胜3负，最近131-96胜爵士。",
+    "head_to_head": "页面近10场马刺4胜6负，大率70%；本季首次交锋马刺124-119胜。",
+    "injuries": "页面列马刺福克斯、凯尔登·约翰逊、奎因坦斯伤停；公牛凯莱布·威尔逊伤停。官方NBA 12/18 08:00 ET报告另列公牛埃森格Probable，马刺哈里斯与科内特Day-to-Day。",
+    "schedule": "马刺最近比赛12月17日，公牛最近比赛12月17日；双方均休息约2天，公牛随后有背靠背赛程。",
+    "caveats": [
+      "raw handicap正数按NBA V10标准化为home_spread负数；马刺主让，不得反写公牛让分。",
+      "页面提取是文本快照，未保存原始HTML。",
+      "最终官方伤病报告和赛前首发可能继续变化。",
+      "Production score model未在本轮执行；模拟是人工设定情景分布。",
+      "V10 score baseline仍未完成ATS/总分市场标签及样本外概率校准。"
+    ]
+  },
+  "model_release_gate": {
+    "status": "BASELINE_HOLD",
+    "monte_carlo_executed": true,
+    "monte_carlo_runs": 200000,
+    "seed": 729034,
+    "calibrated_market_probabilities_available": false,
+    "ev_available": false,
+    "reason": "Scenario Monte Carlo is sample-only and is not production model inference; ATS/total calibration unavailable."
+  },
+  "diagnostic_analysis": {
+    "method": "Season matchup means: Spurs home offense 114.7 vs Bulls away defense 120.5; Bulls away offense 111.6 vs Spurs home defense 104.4. Blended 50/50 with last-10 points-for/against. Bivariate normal draws, assumed SD 11.8/12.0 and correlation 0.10.",
+    "runs": 200000,
+    "seed": 729034,
+    "expected_home_score": 115.05,
+    "expected_away_score": 109.25,
+    "expected_total": 224.3,
+    "expected_home_margin": 5.8,
+    "standard_deviation_home": 11.8,
+    "standard_deviation_away": 12,
+    "correlation": 0.1,
+    "scenario_weighting": "50% season home/away matchup baseline; 50% last-10 scoring/allowance baseline; assumed blend, not learned model weighting",
+    "diagnostic_probabilities": {
+      "spurs_minus_12_5_cover": 0.337685,
+      "bulls_plus_12_5_cover": 0.662315,
+      "over_221_5": 0.563955,
+      "over_222_5": 0.541635,
+      "over_223_5": 0.51916,
+      "over_224_5": 0.49611
+    },
+    "source": "manual_score_scenario_monte_carlo_not_pipeline_output",
+    "note": "Actual reproducible 200,000-draw bivariate-normal scenario simulation executed for sample collection; not production V10 inference and not calibrated betting probability.",
+    "qualitative_lean": {
+      "spread": "公牛 +12.5",
+      "total": "大 223.5附近仅轻微倾向，强度不足"
+    },
+    "warning": "Actual reproducible 200,000-draw bivariate-normal scenario simulation executed for sample collection; not production V10 inference and not calibrated betting probability."
+  },
+  "recommendations": [
+    {
+      "market": "spread",
+      "selection": "公牛 +12.5",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "场景模拟覆盖频率约66.23%，但主让深盘存在马刺主场优势和公牛近期状态变量；未完成ATS校准，不作为正式投注概率。"
+    },
+    {
+      "market": "total",
+      "selection": "大 223.5（仅诊断倾向）",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "情景均值224.3，大223.5频率约51.92%，优势极薄且盘口已下调；不构成投注优势。"
+    },
+    {
+      "market": "moneyline",
+      "selection": "不作为主推市场",
+      "status": "PASS",
+      "reason": "V10不主推独赢，且无校准独赢概率。"
+    }
+  ],
+  "training_model_audit": {
+    "model_version": "NBA-SCORE-V1",
+    "usable_pregame_rows": 14489,
+    "feature_count": 17,
+    "final_holdout_samples": 2898,
+    "home_score_mae": 9.7618,
+    "away_score_mae": 9.6533,
+    "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+  },
+  "settlement": {
+    "status": "pending",
+    "home_score": null,
+    "away_score": null,
+    "spread_result": null,
+    "total_result": null
+  }
+}

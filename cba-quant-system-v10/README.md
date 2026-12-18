@@ -31,3 +31,7 @@
 - Model training is intentionally manual-dispatch only. No model upgrade is authorized merely because new captures arrive; first validate labels, settlement coverage, leakage controls, calibration and walk-forward performance.
 
 Runtime note: event JSON files must be committed/pushed to this branch for the GitHub Actions ledger workflow to run. The V10 dataset store creates those files when its prediction/settlement methods execute; it does not silently claim a GitHub commit.
+
+### Verified live-capture status (2026-12-18)
+
+The real Titan007 CBA capture for event `743765` is committed under `data/page-captures/2026-12-18/`. The append-only ledger contains 1 snapshot, 44 bookmaker market observations, and 10 page-reported historical result rows. The historical spread-direction audit passed 10/10 checks for this capture.

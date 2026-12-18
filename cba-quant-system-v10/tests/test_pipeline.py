@@ -60,3 +60,26 @@ def test_unverified_handicap_is_skipped_not_guessed(tmp_path):
     assert spread["status"] == "SKIPPED"
     assert "not verified" in spread["reason"]
     assert result["archive_counts"]["predictions"] == 1
+
+
+def test_pipeline_can_fit_only_pre_event_history(tmp_path):
+    from app.pipeline import run_cba_prediction_from_history
+
+    games = []
+    for day in range(1, 8):
+        games.append({
+            "sport": "cba", "event_id": f"history-{day}",
+            "event_time": f"2026-12-{day:02d}T12:00:00+08:00",
+            "home_team": "广东", "away_team": "浙江",
+            "home_score": 100 + day, "away_score": 95,
+            "home_possessions": 90, "away_possessions": 92,
+        })
+    data = snapshot()
+    data["event_time"] = "2026-12-07T19:35:00+08:00"
+    result = run_cba_prediction_from_history(
+        data, games, database_path=str(tmp_path / "history-cba.sqlite"),
+        min_team_games=5, n_simulations=10_000,
+    )
+    assert result["historical_fit"]["historical_game_count"] == 6
+    assert result["historical_fit"]["excluded_future_games"] == 1
+    assert result["historical_fit"]["teams_fitted"] == ["广东", "浙江"]

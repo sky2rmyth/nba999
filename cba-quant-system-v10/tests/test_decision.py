@@ -17,7 +17,7 @@ def test_push_probability_uses_conditional_edge_but_unconditional_ev():
     r=evaluate_two_sides(.46,.46,1.91,1.91,push_probability=.08)
     assert r["decision"]=="NO_BET"
     assert r["sides"][0]["conditional_probability"]==pytest.approx(.5)
-    assert r["sides"][0]["expected_value"]==pytest.approx(.4186)
+    assert r["sides"][0]["expected_value"]==pytest.approx(-.0414)
 
 
 def test_spread_and_total_evaluate_both_directions():

@@ -1,4 +1,5 @@
 name: V9 engine tests
+# Includes independent football conversion and archive-schema safety gates.
 on:
   push:
     branches: [v9-three-engine-rollout]

@@ -47,3 +47,8 @@ def test_metrics_include_roi_calibration_drawdown_and_only_comparable_clv():
     assert result["log_loss"] is not None
     assert result["clv_sample_count"] == 2  # comparable closing line supplied for win and push only? push excluded from bet CLV
     assert result["max_drawdown"] > 0
+
+
+def test_settlement_rejects_selection_from_another_market():
+    with pytest.raises(ValueError, match="does not belong"):
+        settle_prediction("spread", "OVER", -4.5, 110, 105)

@@ -26,3 +26,5 @@ def test_store_emits_prediction_and_settlement_events(tmp_path):
     with db.connect() as conn:
         latest=conn.execute("SELECT status,home_score,away_score FROM settlements WHERE prediction_id='p1'").fetchone()
     assert tuple(latest)==("loss",99,101)
+
+# CI rerun after NBA settlement projection correction.

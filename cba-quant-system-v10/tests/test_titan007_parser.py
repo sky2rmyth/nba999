@@ -123,3 +123,26 @@ def test_historical_market_labels_can_be_exported_without_claiming_odds(tmp_path
     assert all(x["result"] in {"over", "under", "push"} for x in total_rows)
     assert all(x["line"] is not None for x in spread_rows + total_rows)
     assert "odds" not in spread_rows[0]  # result labels/lines only, not ROI-ready prices
+
+
+def test_real_page_fixture_archives_complete_bookmaker_and_historical_sample(tmp_path):
+    from pathlib import Path
+    from app.archive_page import archive_titan007_cba_page
+    from app.dataset_store import DatasetStore
+
+    fixture = Path(__file__).parent / "fixtures" / "titan007_cba_743765_20261218.html"
+    raw = fixture.read_text(encoding="utf-8")
+    db = str(tmp_path / "real-capture.sqlite")
+    result = archive_titan007_cba_page(
+        raw, event_id="743765",
+        source_url="https://nba.titan007.com/analysis/743765.htm",
+        database_path=db, captured_at="2026-12-18T10:20:26Z",
+    )
+    store = DatasetStore(db)
+    assert result["status"] == "ARCHIVED"
+    assert result["direction_verified"] is True
+    assert result["market_observations_saved"] >= 40
+    assert result["historical_results_saved"] >= 8
+    assert store.market_observation_count() >= 40
+    assert store.historical_result_count() >= 8
+    assert len(store.export_market_training_rows("spread", "Crow*")) >= 8

@@ -18,6 +18,9 @@ class MarketSnapshot:
     over_odds: float | None = None
     under_odds: float | None = None
     source_label: str | None = None
+    source_company: str | None = None
+    raw_line: float | None = None
+    source_row: tuple[str, ...] = ()
     period: str = "full_game"
     timing: str = "live"
     direction_verified: bool = False
@@ -90,6 +93,9 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             home_odds=item.get("home_odds"), away_odds=item.get("away_odds"),
             over_odds=item.get("over_odds"), under_odds=item.get("under_odds"),
             source_label=item.get("source_label"),
+            source_company=item.get("source_company"),
+            raw_line=None if item.get("raw_line") is None else float(item["raw_line"]),
+            source_row=tuple(item.get("source_row", ())),
             period=str(item.get("period", "full_game")), timing=timing,
             direction_verified=verified))
     return PageSnapshot(

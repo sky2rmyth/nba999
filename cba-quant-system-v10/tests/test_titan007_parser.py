@@ -5,7 +5,7 @@ from app.titan007_parser import parse_titan007_cba_analysis
 PAGE = """
 <title>山西汾酒 VS 吉林长白山恩都里</title>
 <img alt="山西汾酒"><img alt="吉林长白山恩都里">
-<div>CBA 2026-12-18 星期五 19:35</div>
+<div>CBA 2026-12-18 星期五 19:35</div><select><option value="3" selected="true">Crow*</option></select>
 <table>
 <tr><td>公司</td><td></td><td>主队</td><td>让分</td><td>客队</td><td>大分</td><td>总分</td><td>小分</td><td>变化</td></tr>
 <tr><td>Crow*</td><td>初</td><td>0.90</td><td>11.5</td><td>0.90</td><td>0.88</td><td>193.5</td><td>0.88</td><td></td></tr>
@@ -15,9 +15,9 @@ PAGE = """
 </table>
 <table>
 <tr><td>赛事</td><td>比赛时间</td><td>主队</td><td>比分</td><td>客队</td><td>胜负</td><td>分差</td><td>让分盘</td><td>盘路</td><td>总分</td><td>总分盘</td><td>盘路</td></tr>
-<tr><td>CBA</td><td>2026-12-16</td><td>山西汾酒</td><td>105-113 [52-58]</td><td>天津先行者</td><td>负</td><td>-8</td><td>14.5</td><td>输</td><td>218</td><td>196.5</td><td>大</td></tr>
-<tr><td>CBA</td><td>2026-12-13</td><td>山西汾酒</td><td>92-83 [42-50]</td><td>青岛</td><td>胜</td><td>9</td><td>8.5</td><td>赢</td><td>175</td><td>185.5</td><td>小</td></tr>
-<tr><td>CBA</td><td>2026-12-11</td><td>南京</td><td>91-103 [43-44]</td><td>山西汾酒</td><td>胜</td><td>-12</td><td>-8.5</td><td>赢</td><td>194</td><td>197.5</td><td>小</td></tr>
+<tr><td>CBA</td><td>2026-12-16</td><td>山西汾酒</td><td><a href="TechTxtLive.aspx?matchid=743753">105-113 [52-58]</a></td><td>天津先行者</td><td>负</td><td>-8</td><td>14.5</td><td>输</td><td>218</td><td>196.5</td><td>大</td></tr>
+<tr><td>CBA</td><td>2026-12-13</td><td>山西汾酒</td><td><a href="TechTxtLive.aspx?matchid=743740">92-83 [42-50]</a></td><td>青岛</td><td>胜</td><td>9</td><td>8.5</td><td>赢</td><td>175</td><td>185.5</td><td>小</td></tr>
+<tr><td>CBA</td><td>2026-12-11</td><td>南京</td><td><a href="TechTxtLive.aspx?matchid=743731">91-103 [43-44]</a></td><td>山西汾酒</td><td>胜</td><td>-12</td><td>-8.5</td><td>赢</td><td>194</td><td>197.5</td><td>小</td></tr>
 </table>
 """
 
@@ -42,6 +42,8 @@ def test_titan007_extracts_open_and_live_lines_for_each_book():
     assert crow_live["line"] == -15.5
     assert crow_live["home_odds"] == 1.90
     assert crow_live["source_label"].endswith("HK_ODDS")
+    assert len(payload["historical_results"]) == 3
+    assert payload["historical_results"][0]["source_company"] == "Crow*"
     assert crow_live["direction_verified"] is True
 
 
@@ -52,6 +54,7 @@ def test_snapshot_validator_preserves_source_and_raw_line():
     snap = validate_page_snapshot(payload)
     assert snap.markets[0].source_company == "Crow*"
     assert snap.markets[0].raw_line == 11.5
+    assert len(snap.historical_results) == 3
     assert snap.markets[0].source_row
 
 
@@ -75,3 +78,7 @@ def test_archive_page_persists_raw_snapshot_and_each_bookmaker_market(tmp_path):
     assert {x["source_company"] for x in rows} == {"Crow*", "澳*"}
     assert all(x["direction_verified"] == 1 for x in rows)
     assert store.dataset_counts()["snapshots"] == 1
+    assert store.historical_result_count() == 3
+    labels = store.export_historical_results()
+    assert labels[0]["home_cover_result"] in {"win", "loss", "push"}
+    assert labels[0]["total_result"] in {"over", "under", "push"}

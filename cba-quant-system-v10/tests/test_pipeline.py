@@ -18,9 +18,9 @@ def snapshot():
         "event_time": "2026-12-20T19:35:00+08:00",
         "home_team": "广东", "away_team": "浙江",
         "markets": [
-            {"market": "spread", "line": -4.5, "direction_verified": True,
+            {"market": "spread", "line": -4.75, "direction_verified": True,
              "home_odds": 1.91, "away_odds": 1.91, "timing": "live"},
-            {"market": "total", "line": 190.5, "over_odds": 1.90,
+            {"market": "total", "line": 190.25, "over_odds": 1.90,
              "under_odds": 1.92, "timing": "live"},
         ],
     }
@@ -35,6 +35,8 @@ def test_pipeline_archives_snapshot_and_both_market_evaluations(tmp_path):
     assert result["archive_counts"] == {"snapshots": 1, "predictions": 2, "settlements": 0}
     assert [x["market"] for x in result["results"]] == ["spread", "total"]
     assert all(x["status"] == "SAVED" for x in result["results"])
+    assert result["results"][0]["simulation"]["spread_line_parts"] == [-5.0, -4.5]
+    assert result["results"][1]["simulation"]["total_line_parts"] == [190.0, 190.5]
     assert all(x["selection"] in {"HOME", "AWAY", "OVER", "UNDER", "NO_BET"}
                for x in result["results"])
 

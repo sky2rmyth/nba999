@@ -29,7 +29,7 @@ jobs:
           mkdir -p data/events
           while IFS= read -r -d '' file; do
             python scripts/ledger_event_writer.py "$file"
-          done < <(find data/events -type f -name '*.json' -print0 | sort -z)
+          done < <(find data/events -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
       - name: Commit durable ledger
         run: |
           set -euo pipefail

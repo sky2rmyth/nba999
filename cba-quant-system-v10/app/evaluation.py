@@ -93,6 +93,10 @@ def evaluate_records(records: Iterable[dict[str, Any]]) -> dict[str, Any]:
             y = 1.0 if won else 0.0
             brier.append((p-y)**2)
             logloss.append(-(y*math.log(p)+(1-y)*math.log(1-p)))
+    # CLV is independent of match outcome, so include pushes as well as wins/losses.
+    for r in settled:
+        if r.get("selection") not in {"HOME", "AWAY", "OVER", "UNDER"}:
+            continue
         close = r.get("closing_line")
         if close is not None:
             market, selection, entry = r["market"], r["selection"], float(r["line"])

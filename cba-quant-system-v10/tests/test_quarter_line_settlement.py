@@ -18,9 +18,9 @@ def test_over_quarter_line_half_win_and_half_push():
 
 
 def test_under_quarter_line_half_loss_and_half_push():
-    # Total 101 against U101.25: half stake pushes at 101, half loses at 101.5.
-    win, push, loss = _settlement_fractions(np.array([101.0]), 101.25, over=False)
-    assert (win, push, loss) == (0.5, 0.5, 0.0)  # Under wins at both split lines.
+    # Total 101 against U100.75: half stake loses at 100.5, half pushes at 101.
+    win, push, loss = _settlement_fractions(np.array([101.0]), 100.75, over=False)
+    assert (win, push, loss) == (0.0, 0.5, 0.5)
 
 
 def test_quarter_line_expected_value_uses_stake_weighted_probabilities():

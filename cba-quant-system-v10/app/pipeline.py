@@ -83,8 +83,15 @@ def run_cba_prediction(
             side_map = {"A": "OVER", "B": "UNDER"}
 
         selected_key = evaluation["decision"]
-        selected = next((s for s in evaluation["sides"] if s["selection"] == selected_key), None)
-        selection = side_map.get(selected_key, "NO_BET")
+        candidate = next((s for s in evaluation["sides"] if s["selection"] == selected_key), None)
+        # Historical CBA odds/market labels are not yet available for calibration.
+        # Archive the score-baseline candidate, but do not issue a betting pick.
+        selection = "NO_BET"
+        selected = candidate
+        decision_reason = (
+            "BASELINE_HOLD: CBA score baseline has no historical spread/total odds labels "
+            "or out-of-sample betting calibration; diagnostic candidate=" + selected_key
+        )
         prediction_id = str(uuid.uuid4())
         now = datetime.now(timezone.utc).isoformat()
         prediction = {
@@ -103,7 +110,8 @@ def run_cba_prediction(
             "edge": selected["edge"] if selected else None,
             "expected_value": selected["expected_value"] if selected else None,
             "decision": selection,
-            "decision_reason": evaluation["reason"],
+            "decision_reason": decision_reason,
+            "diagnostic_candidate": selected_key,
             "simulation_runs": sim["simulation_count"],
             "random_seed": sim["random_seed"],
             "predicted_at": now,
@@ -123,8 +131,9 @@ def run_cba_prediction(
             "market_timing": market.timing,
         }
         store.save_prediction(prediction)
-        results.append({"market": market.market, "status": "SAVED",
+        results.append({"market": market.market, "status": "BASELINE_HOLD",
                         "prediction_id": prediction_id, "selection": selection,
+                        "diagnostic_candidate": selected_key, "reason": decision_reason,
                         "line": market.line, "simulation": sim,
                         "evaluation": evaluation})
 
@@ -132,6 +141,7 @@ def run_cba_prediction(
         "sport": "cba", "event_id": snapshot.event_id,
         "snapshot_id": snapshot.snapshot_id, "model_version": model_version,
         "database": database_path, "results": results,
+        "model_status": "SCORE_BASELINE_NOT_BETTING_CALIBRATED",
         "archive_counts": store.dataset_counts(),
     }
 

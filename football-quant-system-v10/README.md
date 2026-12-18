@@ -46,3 +46,14 @@
 **重要限制：** 上述命中率是比分概率分类回测，不是实际投注命中率或 ROI。当前 CC0 赛果集没有历史亚洲让球/大小球盘口，也没有可配对的赔率，因此 AH、EV、ROI、CLV 尚未训练/验证。模型目前是可复现的联赛级基线，不应标为已达到实战盈利标准。日期来源只有比赛日而非精确开球时刻，故回测采取同日全排除的保守防泄漏处理。
 
 训练脚本：`app/train_model.py`。训练输出：`data/trained-model-v10.2.json` 与 `data/training-report-v10.2.json`。
+
+
+## Independent append-only archive (V10)
+
+- Page captures are stored under `data/page-captures/*.json`; capture-import workflows append idempotently to `data/market-history/` (snapshots, bookmaker observations and historical result labels).
+- `DatasetStore.save_prediction` emits an immutable JSON event under `data/events/predictions/`. Each record retains the complete model output, market recommendation/decision, Monte Carlo run count and seed, simulation outputs and score parameters.
+- `DatasetStore.settle` emits a separate immutable event under `data/events/settlements/`. Corrected post-game results create a new event; the SQL settlement table is the latest-state projection while the JSONL event history remains append-only.
+- The `football-v10-prediction-settlement-ledger.yml` workflow consumes pushed event files and appends them to `data/history/prediction-ledger.jsonl` and `data/history/settlement-ledger.jsonl`. Re-imports are idempotent; conflicting reuse of an event ID is rejected.
+- Model training is intentionally manual-dispatch only. No model upgrade is authorized merely because new captures arrive; first validate labels, settlement coverage, leakage controls, calibration and walk-forward performance.
+
+Runtime note: event JSON files must be committed/pushed to this branch for the GitHub Actions ledger workflow to run. The V10 dataset store creates those files when its prediction/settlement methods execute; it does not silently claim a GitHub commit.

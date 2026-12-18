@@ -1,0 +1,82 @@
+{
+  "sport": "nba",
+  "event_type": "analysis_record",
+  "match_number": "NBA-00000002",
+  "event_id": "728435",
+  "snapshot_id": "titan007-nba-728435-20261218T222700+0800",
+  "model_name": "NBA-V10-independent",
+  "model_version": "NBA-V10.2-SCORE-BASELINE",
+  "analyzed_at": "2026-12-18T22:27:00+08:00",
+  "source_url": "https://nba.titan007.com/analysis/728435.htm",
+  "match": {
+    "home": "波士顿凯尔特人",
+    "away": "犹他爵士",
+    "tipoff": "2026-12-19T08:30:00+08:00"
+  },
+  "page_extraction_summary": {
+    "home_spread_opening": -13,
+    "home_spread_live": -12.5,
+    "total_opening_crow": 224,
+    "total_live_crow": 223.5,
+    "other_live_totals": {
+      "澳*": 222.5,
+      "易*": 223.5
+    },
+    "team_edge": "Boston strong season and defensive profile; Utah poor season and weak defense.",
+    "caveats": [
+      "Official final injury report not verified.",
+      "Market movement is not a calibrated probability.",
+      "No historical ATS label audit available."
+    ]
+  },
+  "model_release_gate": {
+    "status": "BASELINE_HOLD",
+    "monte_carlo_executed": false,
+    "calibrated_market_probabilities_available": false,
+    "ev_available": false,
+    "reason": "The branch's V10 release contract requires real historical market labels, verified home-spread sign contract and out-of-sample calibration before ATS/total probabilities or official picks are emitted. This manual page-only review is not a production pipeline simulation."
+  },
+  "diagnostic_analysis": {
+    "qualitative_winner_lean": "波士顿凯尔特人",
+    "qualitative_spread_lean": "犹他爵士 +12.5",
+    "qualitative_total_lean": "小分方向（参考线223.5）",
+    "score_estimate": "凯尔特人115-106爵士",
+    "warning": "以上为人工页面诊断倾向，不是已执行蒙特卡洛的输出，不是校准概率，不得当作V10正式投注推荐或模型命中率。"
+  },
+  "recommendations": [
+    {
+      "market": "spread",
+      "selection": "爵士 +12.5",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "倾向受让方，但缺少经过核验的历史ATS标签和样本外校准。"
+    },
+    {
+      "market": "total",
+      "selection": "小 223.5",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "倾向小分，但缺少历史总分盘标签及样本外概率校准。"
+    },
+    {
+      "market": "moneyline",
+      "selection": "凯尔特人胜",
+      "status": "PASS",
+      "diagnostic_candidate": true,
+      "reason": "仅记录实力方向；不作为主要投注市场。"
+    }
+  ],
+  "superseded_output_audit": "此前对话中出现的200000次模拟、39.45%/60.55%、44.46%/55.54%及75.45%/24.55%没有可核验的实际模拟执行记录，不得写入正式概率字段，视为未验证陈述并在本归档中作废。",
+  "settlement": {
+    "status": "pending",
+    "home_score": null,
+    "away_score": null,
+    "spread_result": null,
+    "total_result": null
+  },
+  "next_actions": [
+    "赛后追加真实比分与盘口结算",
+    "记录各市场win/loss/push",
+    "按V10流程更新训练标签，不覆盖本次赛前快照"
+  ]
+}

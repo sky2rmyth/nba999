@@ -57,3 +57,9 @@
 - Model training is intentionally manual-dispatch only. No model upgrade is authorized merely because new captures arrive; first validate labels, settlement coverage, leakage controls, calibration and walk-forward performance.
 
 Runtime note: event JSON files must be committed/pushed to this branch for the GitHub Actions ledger workflow to run. The V10 dataset store creates those files when its prediction/settlement methods execute; it does not silently claim a GitHub commit.
+
+### Verified live-page parser status (2026-12-18)
+
+The Titan007 football parser was exercised against a browser-captured table from event `2993909` (弗洛西诺尼 vs 拉齐奥). It recognizes 15 bookmaker rows across opening/live timing and normalizes 90 observations: 30 1X2, 30 Asian-handicap, and 30 totals. The archived observation ledger contains these 90 rows.
+
+Important safety gates: the parser preserves each raw bookmaker row; Asian-handicap side direction remains `direction_verified=false` until corroborated against historical handicap outcomes. Historical results are not yet extracted by this parser and are explicitly marked missing. Do not issue AH picks from this capture.

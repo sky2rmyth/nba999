@@ -1,0 +1,33 @@
+{
+  "snapshot_id": "nba-example-game-20261218T120000+08:00",
+  "sport": "nba",
+  "competition": "NBA",
+  "event_id": "example-game-001",
+  "event_time": "2026-12-18T19:30:00+08:00",
+  "captured_at": "2026-12-18T12:00:00+08:00",
+  "home_team": "Home Team",
+  "away_team": "Away Team",
+  "source_url": "https://example.invalid/match-page",
+  "source_page_title": "Example match page",
+  "markets": [
+    {
+      "market": "spread",
+      "line": -4.5,
+      "home_odds": 1.91,
+      "away_odds": 1.91,
+      "source_label": "Home Team -4.5 / Away Team +4.5"
+    },
+    {
+      "market": "total",
+      "line": 221.5,
+      "over_odds": 1.9,
+      "under_odds": 1.92,
+      "source_label": "Over 221.5 / Under 221.5"
+    }
+  ],
+  "missing_fields": [
+    "opening_spread",
+    "opening_total",
+    "injury_report"
+  ]
+}

@@ -15,6 +15,7 @@ class MarketSnapshot:
     away_odds: float | None = None
     over_odds: float | None = None
     under_odds: float | None = None
+    direction_verified: bool = False
     source_label: str | None = None
 
 @dataclass(frozen=True)
@@ -75,6 +76,7 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             market=market, line=float(item["line"]),
             home_odds=item.get("home_odds"), away_odds=item.get("away_odds"),
             over_odds=item.get("over_odds"), under_odds=item.get("under_odds"),
+            direction_verified=bool(item.get("direction_verified", False)),
             source_label=item.get("source_label")))
     return PageSnapshot(
         snapshot_id=str(payload["snapshot_id"]), sport=sport,

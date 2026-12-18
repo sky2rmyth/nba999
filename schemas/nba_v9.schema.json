@@ -188,7 +188,7 @@
               "number",
               "null"
             ],
-            "description": "Home-team perspective; negative means home favored/giving points."
+            "description": "Normalized home-team handicap (not the raw Titan007 line): positive means home receives points; negative means home gives points. For Titan007 NBA basketball, normalized home_handicap = -raw Titan007 handicap."
           },
           "total_line": {
             "type": [

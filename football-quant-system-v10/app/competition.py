@@ -52,13 +52,13 @@ COMPETITIONS = [
 ]
 
 ALIASES = {
- "england premier league":"ENG_PL","english premier league":"ENG_PL","epl":"ENG_PL","premier league":"ENG_PL",
+ "england premier league":"ENG_PL","english premier league":"ENG_PL","epl":"ENG_PL",
  "la liga":"ESP_LALIGA","laliga":"ESP_LALIGA","spanish la liga":"ESP_LALIGA",
- "bundesliga":"GER_BUNDESLIGA","german bundesliga":"GER_BUNDESLIGA",
- "serie a":"ITA_SERIE_A","italian serie a":"ITA_SERIE_A","ligue 1":"FRA_LIGUE_1","french ligue 1":"FRA_LIGUE_1",
- "championship":"ENG_CHAMPIONSHIP","english championship":"ENG_CHAMPIONSHIP","efl championship":"ENG_CHAMPIONSHIP",
- "fa cup":"ENG_FA_CUP","the fa cup":"ENG_FA_CUP","copa del rey":"ESP_COPA_DEL_REY","dfb pokal":"GER_DFB_POKAL","german cup":"GER_DFB_POKAL",
- "uefa champions league":"UEFA_UCL","champions league":"UEFA_UCL","ucl":"UEFA_UCL",
+ "german bundesliga":"GER_BUNDESLIGA",
+ "italian serie a":"ITA_SERIE_A","serie a italy":"ITA_SERIE_A","ligue 1":"FRA_LIGUE_1","french ligue 1":"FRA_LIGUE_1",
+ "english championship":"ENG_CHAMPIONSHIP","efl championship":"ENG_CHAMPIONSHIP",
+ "english fa cup":"ENG_FA_CUP","the football association challenge cup":"ENG_FA_CUP","copa del rey":"ESP_COPA_DEL_REY","dfb pokal":"GER_DFB_POKAL","german cup":"GER_DFB_POKAL",
+ "uefa champions league":"UEFA_UCL","ucl":"UEFA_UCL",
  "uefa europa league":"UEFA_UEL","europa league":"UEFA_UEL","uel":"UEFA_UEL",
  "uefa conference league":"UEFA_UECL","conference league":"UEFA_UECL","uecl":"UEFA_UECL",
  "afc champions league elite":"AFC_ELITE","afc champions league":"AFC_ELITE","acl elite":"AFC_ELITE",

@@ -40,8 +40,6 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         fitted["profiles"][snap.away_team],league_home_goals=fitted["league_home_goals"],
         league_away_goals=fitted["league_away_goals"])
     sim=simulate_football(snap.event_id,model_version,params,n_simulations=n_simulations)
-    store=FootballDatasetStore(database_path)
-    store.save_snapshot(snap.to_dict(),raw_page_content)
     results=[]
     for market in snap.markets:
         evaluation=None

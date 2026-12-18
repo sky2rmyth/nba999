@@ -1,0 +1,564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Football V9 pre-match snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "sport",
+    "source",
+    "match",
+    "capture",
+    "markets",
+    "teams",
+    "features",
+    "prediction"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "football-v9.1"
+    },
+    "record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sport": {
+      "const": "football"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "provider",
+        "match_id",
+        "url",
+        "raw_snapshot_available"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "match_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_snapshot_available": {
+          "type": "boolean"
+        },
+        "raw_snapshot_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_page_text_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_fields": {
+          "type": "object"
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "required": [
+        "competition",
+        "season",
+        "round",
+        "kickoff_utc",
+        "timezone",
+        "home_team",
+        "away_team"
+      ],
+      "properties": {
+        "competition": {
+          "type": "string"
+        },
+        "competition_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "season": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "round": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "kickoff_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kickoff_source_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "home_team": {
+          "$ref": "#/$defs/team"
+        },
+        "away_team": {
+          "$ref": "#/$defs/team"
+        },
+        "venue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weather": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "required": [
+        "captured_at_utc",
+        "purpose",
+        "source_updated_at",
+        "direction_verified"
+      ],
+      "properties": {
+        "captured_at_utc": {
+          "type": "string"
+        },
+        "source_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "purpose": {
+          "enum": [
+            "pre_match_prediction",
+            "extraction_test",
+            "historical_backfill"
+          ]
+        },
+        "direction_verified": {
+          "type": "boolean"
+        },
+        "verification_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extractor_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "markets": {
+      "type": "object",
+      "required": [
+        "one_x_two",
+        "asian_handicap",
+        "goals_total",
+        "half_time",
+        "corners",
+        "cards",
+        "other"
+      ],
+      "properties": {
+        "one_x_two": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/three_way"
+          }
+        },
+        "asian_handicap": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/handicap"
+          }
+        },
+        "goals_total": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/total"
+          }
+        },
+        "half_time": {
+          "type": "object"
+        },
+        "corners": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/total"
+          }
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/total"
+          }
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "teams": {
+      "type": "object",
+      "required": [
+        "home",
+        "away"
+      ],
+      "properties": {
+        "home": {
+          "type": "object"
+        },
+        "away": {
+          "type": "object"
+        },
+        "head_to_head": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "recent_form": {
+          "type": "object"
+        },
+        "standings": {
+          "type": "object"
+        },
+        "scoring_patterns": {
+          "type": "object"
+        },
+        "schedule_rest": {
+          "type": "object"
+        },
+        "injuries_lineups": {
+          "type": "object"
+        },
+        "weather_pitch": {
+          "type": "object"
+        },
+        "source_editorial_tip_excluded": {
+          "const": true
+        }
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "required": [
+        "model_version",
+        "status"
+      ],
+      "properties": {
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_run",
+            "ready",
+            "blocked",
+            "completed"
+          ]
+        },
+        "home_win_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "draw_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "away_win_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "simulation_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "decision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blocked_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "team": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "team_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "short_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "three_way": {
+      "type": "object",
+      "required": [
+        "bookmaker",
+        "period",
+        "phase",
+        "home",
+        "draw",
+        "away"
+      ],
+      "properties": {
+        "bookmaker": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "full_time",
+            "first_half"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "opening",
+            "current",
+            "historical"
+          ]
+        },
+        "home": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "draw": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "away": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source_row": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "handicap": {
+      "type": "object",
+      "required": [
+        "bookmaker",
+        "period",
+        "phase",
+        "home_line",
+        "home_price",
+        "away_price",
+        "source_line",
+        "direction_verified"
+      ],
+      "properties": {
+        "bookmaker": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "full_time",
+            "first_half"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "opening",
+            "current",
+            "historical"
+          ]
+        },
+        "home_line": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "home_price": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "away_price": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source_line": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_favorite_side": {
+          "enum": [
+            "home",
+            "away",
+            "level",
+            "unknown"
+          ]
+        },
+        "direction_verified": {
+          "type": "boolean"
+        },
+        "source_row": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "total": {
+      "type": "object",
+      "required": [
+        "bookmaker",
+        "period",
+        "phase",
+        "line",
+        "over_price",
+        "under_price",
+        "source_line"
+      ],
+      "properties": {
+        "bookmaker": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "full_time",
+            "first_half",
+            "corners",
+            "cards"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "opening",
+            "current",
+            "historical"
+          ]
+        },
+        "line": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "over_price": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "under_price": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source_line": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_row": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

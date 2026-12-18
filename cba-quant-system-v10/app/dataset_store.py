@@ -28,6 +28,18 @@ CREATE TABLE IF NOT EXISTS market_observations (
  PRIMARY KEY(snapshot_id,source_company,market,period,timing)
 );
 CREATE INDEX IF NOT EXISTS idx_cba_market_history ON market_observations(market,timing,source_company);
+CREATE TABLE IF NOT EXISTS historical_results (
+ snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
+ historical_event_id TEXT NOT NULL, competition TEXT, match_date TEXT,
+ home_team TEXT NOT NULL, away_team TEXT NOT NULL, home_score REAL NOT NULL,
+ away_score REAL NOT NULL, total_points REAL NOT NULL, raw_spread REAL NOT NULL,
+ normalized_home_spread REAL NOT NULL, home_cover_result TEXT NOT NULL,
+ source_reported_ats TEXT, total_line REAL NOT NULL, total_result TEXT NOT NULL,
+ source_reported_total TEXT, source_company TEXT NOT NULL, source_row_json TEXT NOT NULL,
+ PRIMARY KEY(snapshot_id,historical_event_id,source_company)
+);
+CREATE INDEX IF NOT EXISTS idx_cba_historical_market_labels
+ ON historical_results(competition,match_date,home_cover_result,total_result);
 CREATE TABLE IF NOT EXISTS predictions (
  prediction_id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES page_snapshots(snapshot_id),
  sport TEXT NOT NULL CHECK(sport='cba'), model_name TEXT NOT NULL, model_version TEXT NOT NULL,
@@ -100,9 +112,27 @@ class DatasetStore:
                     market.get("over_odds"), market.get("under_odds"),
                     int(bool(market.get("direction_verified", False))),
                     market.get("source_label"), canonical_json(market.get("source_row", []))))
+            for result in snapshot.get("historical_results", []):
+                db.execute("""INSERT OR IGNORE INTO historical_results
+                (snapshot_id,historical_event_id,competition,match_date,home_team,away_team,
+                 home_score,away_score,total_points,raw_spread,normalized_home_spread,
+                 home_cover_result,source_reported_ats,total_line,total_result,
+                 source_reported_total,source_company,source_row_json)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+                    snapshot["snapshot_id"], str(result["historical_event_id"]),
+                    result.get("competition"), result.get("match_date"),
+                    result["home_team"], result["away_team"], float(result["home_score"]),
+                    float(result["away_score"]), float(result["total_points"]),
+                    float(result["raw_spread"]), float(result["normalized_home_spread"]),
+                    result["home_cover_result"], result.get("source_reported_ats"),
+                    float(result["total_line"]), result["total_result"],
+                    result.get("source_reported_total"), result.get("source_company") or "unknown",
+                    canonical_json(result.get("source_row", []))))
             db.execute("INSERT INTO audit_events(entity_type,entity_id,action,detail_json,created_at) VALUES(?,?,?,?,?)",
                        ("snapshot", snapshot["snapshot_id"], "created",
-                        canonical_json({"raw_sha256": digest}), now))
+                        canonical_json({"raw_sha256": digest,
+                                        "market_observations": len(snapshot.get("markets", [])),
+                                        "historical_results": len(snapshot.get("historical_results", []))}), now))
         return digest or ""
 
     def save_prediction(self, p: dict[str, Any]) -> None:
@@ -154,6 +184,16 @@ class DatasetStore:
     def market_observation_count(self) -> int:
         with self.connect() as db:
             return int(db.execute("SELECT COUNT(*) FROM market_observations").fetchone()[0])
+
+    def historical_result_count(self) -> int:
+        with self.connect() as db:
+            return int(db.execute("SELECT COUNT(*) FROM historical_results").fetchone()[0])
+
+    def export_historical_results(self) -> list[dict[str, Any]]:
+        with self.connect() as db:
+            rows = db.execute("""SELECT * FROM historical_results
+                ORDER BY match_date,historical_event_id""").fetchall()
+            return [dict(row) for row in rows]
 
     def export_market_observations(self) -> list[dict[str, Any]]:
         with self.connect() as db:

@@ -195,6 +195,31 @@ class DatasetStore:
                 ORDER BY match_date,historical_event_id""").fetchall()
             return [dict(row) for row in rows]
 
+    def export_market_training_rows(
+        self, market: str, source_company: str | None = None
+    ) -> list[dict[str, Any]]:
+        """Return latest deduplicated historical result labels, never bookmaker odds."""
+        if market not in {"spread", "total"}:
+            raise ValueError("market must be spread or total")
+        with self.connect() as db:
+            rows = db.execute("""WITH ranked AS (
+                SELECT h.*, s.captured_at,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY h.historical_event_id,h.source_company
+                        ORDER BY s.captured_at DESC,h.snapshot_id DESC
+                    ) AS rn
+                FROM historical_results h
+                JOIN page_snapshots s ON s.snapshot_id=h.snapshot_id
+                WHERE (? IS NULL OR h.source_company=?)
+            )
+            SELECT historical_event_id,competition,match_date,home_team,away_team,
+                   home_score,away_score,source_company,captured_at,
+                   CASE WHEN ?='spread' THEN normalized_home_spread ELSE total_line END AS line,
+                   CASE WHEN ?='spread' THEN home_cover_result ELSE total_result END AS result
+            FROM ranked WHERE rn=1 ORDER BY match_date,historical_event_id""",
+            (source_company, source_company, market, market)).fetchall()
+            return [dict(row) for row in rows]
+
     def export_market_observations(self) -> list[dict[str, Any]]:
         with self.connect() as db:
             rows = db.execute("""SELECT * FROM market_observations

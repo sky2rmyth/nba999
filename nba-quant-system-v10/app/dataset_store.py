@@ -94,6 +94,21 @@ CREATE TABLE IF NOT EXISTS audit_events (
 """
 
 
+def _emit_event_file(database: str, event: dict[str, Any]) -> None:
+    """Persist an immutable event file for the sport-specific GitHub ledger workflow."""
+    kind = event["event_type"]
+    key = event.get("event_id") or event.get("prediction_id")
+    folder = "predictions" if kind == "prediction" else "settlements"
+    path = Path(database).parent / "events" / folder / (str(key).replace("/", "_") + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(event, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+    if path.exists():
+        if path.read_text(encoding="utf-8") != content:
+            raise ValueError("immutable event id collision; refusing to overwrite")
+        return
+    path.write_text(content, encoding="utf-8")
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -217,6 +232,32 @@ class DatasetStore:
                  canonical_json({"snapshot_id": prediction["snapshot_id"]}), now),
             )
 
+        _p = prediction
+        _sim = _p.get("simulation") or {}
+        _evaluation = _p.get("two_sided_evaluation") or _p.get("evaluation") or {}
+        _recommendations = list(_evaluation.get("sides", []))
+        _recommendations.append({
+            "market": _p.get("market"), "selection": _p.get("selection"),
+            "decision": _p.get("decision", _p.get("selection")),
+            "diagnostic_candidate": _p.get("diagnostic_candidate"),
+            "reason": _p.get("decision_reason"),
+        })
+        _runs = int(_sim.get("simulation_count", _p.get("simulation_runs", 0)) or 0)
+        _seed = _sim.get("random_seed", _p.get("random_seed"))
+        if _runs <= 0 or _seed is None:
+            raise ValueError("prediction archive requires simulation runs and deterministic seed")
+        _emit_event_file(self.database, {
+            "event_type": "prediction", "sport": "nba",
+            "event_id": "prediction:" + str(_p["prediction_id"]),
+            "prediction_id": _p["prediction_id"], "snapshot_id": _p["snapshot_id"],
+            "model_version": _p["model_version"], "market": _p["market"],
+            "selection": _p["selection"], "decision": _p.get("decision", _p["selection"]),
+            "simulation": {"runs": _runs, "seed": _seed,
+                           "parameters": _p.get("score_parameters", {}),
+                           "outputs": _sim},
+            "recommendations": _recommendations, "prediction": _p,
+        })
+
     def settle(self, prediction_id: str, status: str, home_score: float | None = None,
                away_score: float | None = None, note: str | None = None) -> None:
         if status not in {"pending", "win", "loss", "push", "void"}:
@@ -233,6 +274,13 @@ class DatasetStore:
                  canonical_json({"status": status, "home_score": home_score,
                                  "away_score": away_score, "note": note}), now),
             )
+
+        _emit_event_file(self.database, {
+            "event_type": "settlement", "sport": "nba",
+            "event_id": f"settlement:{prediction_id}:{status}:{home_score}:{away_score}",
+            "prediction_id": prediction_id, "status": status,
+            "home_score": home_score, "away_score": away_score, "note": note,
+        })
 
     def dataset_counts(self) -> dict[str, int]:
         with self.connect() as db:

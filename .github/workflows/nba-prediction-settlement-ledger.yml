@@ -35,6 +35,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p nba-quant-system-v10/data/history
           git add nba-quant-system-v10/data/history
           if git diff --cached --quiet; then echo "No new events."; exit 0; fi
           git commit -m "Append nba prediction and settlement events"

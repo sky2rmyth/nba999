@@ -15,7 +15,7 @@ NBA and CBA records must be written to separate JSONL paths and must use indepen
 
 ## Normalization
 - Timestamps: ISO-8601 UTC; preserve source timestamp/timezone text.
-- Handicap: home-team perspective; negative = home favored/giving points, positive = home underdog/receiving points. If source orientation is ambiguous, keep raw line and set normalized value to null until cross-checked.
+- Handicap normalization is sport/provider-specific. For Titan007 CBA basketball, preserve `raw_handicap` exactly and normalize as `home_handicap = -raw_handicap`: raw negative = home receives points (e.g. -6.5 => home +6.5, away gives 6.5); raw positive = home gives points (e.g. +6.5 => home -6.5, away receives 6.5). Cross-check with historical score margin and the source win/loss/push settlement. If orientation is not verified, normalized value must be null. The CBA engine accepts only normalized home-team handicap: positive = home receives; negative = home gives.
 - Odds: keep bookmaker, opening/current/history, market, and period as separate dimensions.
 - Missing values: null, never guessed.
 - Page recommendation text is not a model feature or training label.

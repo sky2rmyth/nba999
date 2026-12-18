@@ -7,7 +7,7 @@ class MarketCoreTests(unittest.TestCase):
     def test_spread_push(self): self.assertEqual(settle_spread(100,95,-5),"push")
     def test_spread_quarter_half_win(self): self.assertEqual(settle_spread(100,95,-4.75),"half_win")
     def test_total_over(self): self.assertEqual(settle_total(110,100,205.5,"OVER"),"win")
-    def test_total_under(self): self.assertEqual(settle_total(90,95,190.25,"UNDER"),"half_win")
+    def test_total_under(self): self.assertEqual(settle_total(95,95,190.25,"UNDER"),"half_win")
     def test_no_vig_sums_to_one(self):
         p=no_vig_pair_probability(1.9,1.9); self.assertAlmostEqual(sum(p),1)
     def test_simulation_reproducible(self):

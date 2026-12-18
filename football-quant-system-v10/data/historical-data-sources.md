@@ -1,0 +1,45 @@
+# Football V10 — 历史数据来源与授权登记
+
+**网页可访问不等于允许自动抓取或机器学习。** 本项目只导入已合法取得、且授权范围覆盖个人研究/机器学习的文件。禁止绕过登录、付费墙、验证码或访问限制；禁止将供应商数据再分发。
+
+## 来源初筛（2026-12-18）
+
+| 来源 | 页面披露的覆盖 | 盘口价值 | 授权/限制 | V10 状态 |
+|---|---|---|---|---|
+| Football-Data | 32 赛季赛果、27 赛季赔率和统计 | 赛果、赛前/收盘赔率 | 官方说明免费数据仅供个人使用，不允许自动 bot/scraper/AI 数据训练产品 | **禁止自动采集及训练**，除非取得书面许可 |
+| Footiqo Premium | 2015/16 起 15 万+ 场、60+ 联赛；部分比赛有开盘/收盘赔率、xG 等 | 1X2、亚洲让球、大小球等，覆盖依比赛/市场变化 | 官方许可页面明确允许购买数据用于个人研究、回测和机器学习；禁止再分发及未经许可的自动抓取 | **优先候选**；购买前核验具体赛事/赛季/盘口覆盖和许可 |
+| Football-Charts Odds Archive | 2020/21–2025/26，98 联赛；开盘/收盘 1X2、亚洲让球、大小球等 | 每家公司开/收盘价，赔率阶梯 | 页面标注个人/学术/建模用途；商业应用需对应商业 API/许可 | **优先候选**；核验目标联赛覆盖和再利用边界 |
+| VigArchive Europe | 页面披露 840,290 场、403 项赛事；亚洲让球、大小球、1X2 的逐次赔率更新 | 盘口时间序列丰富 | 购买前必须审阅 Standard License 的机器学习、存储及使用范围 | **待许可核验**，不自动下载 |
+| VigArchive Asia/Oceania | 页面披露 198,361 场、275 项赛事，2007–2026 赔率变动 | 亚洲盘口覆盖价值高 | 同上 | **待许可核验** |
+| iSports API | 文档提供完赛比赛历史初盘/终盘亚洲让球、大小球、1X2 等字段 | 结构化 API，字段说明盘口正负方向 | API 商业条款和训练权需单独确认 | **待许可核验** |
+
+## 页面链接
+- Football-Data: https://football-data.co.uk/data
+- Footiqo: https://footiqo.com/premium/premium-football-database/
+- Footiqo historical odds: https://footiqo.com/premium/historical-football-odds/
+- Football-Charts: https://www.football-charts.com/closing-odds
+- VigArchive Europe: https://vigarchive.com/datasets/football-odds-europe/
+- VigArchive Asia/Oceania: https://vigarchive.com/datasets/football-odds-asia-oceania/
+- iSports historical odds docs: https://www.isportsapi.com/docs.html?id=62
+
+## 导入规范
+将获得授权的数据转换成项目 canonical CSV：
+- matches.csv：source_id, competition_id, event_id, event_time, home_team, away_team, home_score, away_score；可选 season, half_home_score, half_away_score, neutral_venue, stage。
+- odds.csv：source_id, competition_id, event_id, bookmaker, market, selection, odds_decimal, quote_time, phase；可选 line, event_time。
+- 所有时间必须带时区；赔率统一十进制且 >1；phase 仅允许 opening/pre_match/closing。滚球数据拒绝进入赛前训练集。
+- 盘口 line 必须先转换到内部约定：足球亚洲让球 home_handicap 加到主队进球数，主队让球为负、客队让球为正；来源原始 line、原始字段和值须留在 raw payload。
+- competition_id 必须来自 competition.py 的明确注册映射；不明赛事先 HOLD，不模糊猜测。
+- 赛果与盘口通过供应商稳定 event_id 关联；禁止仅靠球队名/日期模糊拼接。
+- 每次导入记录 SHA-256、文件名、来源、行数、拒绝数及授权确认；重复导入按内容哈希幂等去重。
+
+## 训练防泄漏
+- 任何 odds quote_time 必须早于 kickoff；滚球/赛后价格拒绝。
+- 球队特征只能使用 kickoff 前可用的比赛。
+- 按时间做 walk-forward；禁止随机拆分。
+- 训练、验证、测试按赛季/时间段隔离；同一场比赛不得跨集合。
+- 缺少盘口的比赛可以训练赛果/进球模型，但不能进入盘口 EV/CLV 训练与评估。
+- 没有可比 closing quote 不计算 CLV；不补造 opening/closing。
+- 初始基准按 competition_id 隔离；跨赛事模型需单独验证后才可引入层级先验。
+
+## 状态
+当前是数据接入器和来源审计，不代表任何历史文件已经下载、导入或模型已经训练。不会擅自购买付费数据。

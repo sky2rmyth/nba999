@@ -54,3 +54,39 @@ def archive_titan007_cba_page(
         "missing_fields": list(snapshot.missing_fields),
         "dataset_counts": store.dataset_counts(),
     }
+
+def archive_cba_snapshot_payload(
+    snapshot_payload: dict[str, Any],
+    *,
+    database_path: str,
+    raw_page_content: str | None = None,
+) -> dict[str, Any]:
+    """Import an already-extracted, validated CBA snapshot JSON into SQLite."""
+    snapshot = validate_page_snapshot(snapshot_payload)
+    normalized = snapshot.to_dict()
+    store = DatasetStore(database_path)
+    digest = store.save_snapshot(
+        normalized, raw_page_content or snapshot_payload.get("raw_excerpt")
+    )
+    observations = store.export_market_observations()
+    historical = store.export_historical_results()
+    return {
+        "status": "ARCHIVED",
+        "sport": "cba",
+        "event_id": snapshot.event_id,
+        "snapshot_id": snapshot.snapshot_id,
+        "raw_sha256": digest,
+        "market_observations_saved": sum(
+            1 for row in observations if row["snapshot_id"] == snapshot.snapshot_id
+        ),
+        "historical_results_saved": sum(
+            1 for row in historical if row["snapshot_id"] == snapshot.snapshot_id
+        ),
+        "direction_verified": all(
+            m.direction_verified for m in snapshot.markets if m.market == "spread"
+        ),
+        "direction_audit": snapshot.direction_audit or {},
+        "missing_fields": list(snapshot.missing_fields),
+        "dataset_counts": store.dataset_counts(),
+    }
+

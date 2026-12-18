@@ -27,6 +27,11 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
     assert result["historical_fit"]["game_count"]==8
     assert result["historical_fit"]["excluded_future_games"]==0
     assert result["archive_counts"]=={"snapshots":1,"predictions":2,"settlements":0}
+    assert result["results"][0]["status"]=="BASELINE_HOLD"
+    assert result["results"][1]["status"]=="BASELINE_HOLD"
+    assert result["results"][0]["selection"]=="NO_BET"
+    assert result["results"][1]["selection"]=="NO_BET"
+    assert result["status"]=="BASELINE_HOLD_NOT_CALIBRATED"
     assert result["results"][2]["status"]=="SKIPPED"
 
 

@@ -66,7 +66,7 @@ def _emit_event_file(database: str, event: dict[str, Any]) -> None:
     kind = event["event_type"]
     key = event.get("event_id") or event.get("prediction_id")
     folder = "predictions" if kind == "prediction" else "settlements"
-    path = Path(database).parent / "events" / folder / (str(key).replace("/", "_") + ".json")
+    path = Path(database).parent / "events" / folder / ("".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in str(key)) + ".json")
     path.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps(event, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
     if path.exists():

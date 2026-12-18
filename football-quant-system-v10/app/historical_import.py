@@ -110,3 +110,14 @@ def dataset_counts(database: str) -> dict:
     with sqlite3.connect(database) as db:
         return {t:db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
                 for t in ("historical_matches","historical_odds","import_audit")}
+
+
+def load_history_games(database: str, competition_id: str, before: str) -> list[dict]:
+    """Load only same-competition results strictly before kickoff for the V10 fitter."""
+    cutoff=_utc(before).isoformat()
+    with sqlite3.connect(database) as db:
+        db.row_factory=sqlite3.Row
+        rows=db.execute("""SELECT event_id,event_time,home_team,away_team,home_score,away_score
+          FROM historical_matches WHERE competition_id=? AND event_time<? ORDER BY event_time""",
+          (competition_id,cutoff)).fetchall()
+    return [{"sport":"football","competition_id":competition_id,**dict(r)} for r in rows]

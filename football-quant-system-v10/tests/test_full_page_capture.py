@@ -14,4 +14,9 @@ def test_full_browser_captured_football_table_extracts_all_bookmakers():
     assert sum(m["market"] == "asian_handicap" for m in p["markets"]) == 30
     assert sum(m["market"] == "total" for m in p["markets"]) == 30
     assert all(m["direction_verified"] is False for m in p["markets"] if m["market"] == "asian_handicap")
+    # Titan007 leading-star convention on this page: home team receives the handicap.
+    starred = [m for m in p["markets"] if m["market"] == "asian_handicap" and m["raw_line"].startswith("*")]
+    assert starred and all(m["line"] > 0 for m in starred)
+    unstarred = [m for m in p["markets"] if m["market"] == "asian_handicap" and not m["raw_line"].startswith("*")]
+    assert unstarred and all(m["line"] == 0 for m in unstarred if m["raw_line"] == "平手")
     assert "historical_results_not_extracted" in p["missing_fields"]

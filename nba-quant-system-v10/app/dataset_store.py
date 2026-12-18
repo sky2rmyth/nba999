@@ -265,7 +265,7 @@ class DatasetStore:
         now = utc_now()
         with self.connect() as db:
             db.execute(
-                "INSERT INTO settlements(prediction_id,status,home_score,away_score,settled_at,settlement_note) VALUES(?,?,?,?,?,?)",
+                "INSERT OR REPLACE INTO settlements(prediction_id,status,home_score,away_score,settled_at,settlement_note) VALUES(?,?,?,?,?,?)",
                 (prediction_id, status, home_score, away_score, now, note),
             )
             db.execute(

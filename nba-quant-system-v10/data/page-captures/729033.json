@@ -1,0 +1,1077 @@
+{
+  "snapshot_id": "titan007-nba-729033-20261218T223500+0800",
+  "sport": "nba",
+  "competition": "NBA",
+  "event_id": "729033",
+  "event_time": "2026-12-19T09:00:00+08:00",
+  "captured_at": "2026-12-18T22:35:00+08:00",
+  "home_team": "孟菲斯灰熊",
+  "away_team": "休斯顿火箭",
+  "source_url": "https://nba.titan007.com/analysis/729033.htm",
+  "source_page_title": "孟菲斯灰熊 VS 休斯顿火箭(2026-2027赛季NBA)-数据分析-新球体育-球探体育",
+  "page_updated_at": "2026-12-18 20:00:08",
+  "direction_audit": {
+    "convention": "home_spread added to home score; negative means home team gives points",
+    "page_header": "公司 / 主队 / 让分 / 客队",
+    "live_raw_handicap": -4.5,
+    "live_home_spread": 4.5,
+    "verified_home_underdog": "孟菲斯灰熊",
+    "verified_away_favorite": "休斯顿火箭",
+    "note": "All 11 listed bookmakers show raw -4.5 live. NBA V10 standardization home_spread=-raw_handicap gives Memphis +4.5; Houston is away -4.5. Opening raw lines range -3.5 to -4.5."
+  },
+  "markets": [
+    {
+      "market": "spread",
+      "line": 4,
+      "raw_line": -4,
+      "home_odds": 1.9300000000000002,
+      "away_odds": 1.9300000000000002,
+      "direction_verified": true,
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*:HK_ODDS",
+      "source_row": [
+        "Crow*",
+        "初",
+        "0.93",
+        "-4",
+        "0.93",
+        "0.90",
+        "224",
+        "0.94"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 224,
+      "raw_line": 224,
+      "over_odds": 1.9,
+      "under_odds": 1.94,
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*:HK_ODDS",
+      "source_row": [
+        "Crow*",
+        "初",
+        "0.93",
+        "-4",
+        "0.93",
+        "0.90",
+        "224",
+        "0.94"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.9300000000000002,
+      "away_odds": 1.9300000000000002,
+      "direction_verified": true,
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*:HK_ODDS",
+      "source_row": [
+        "Crow*",
+        "即时",
+        "0.93",
+        "-4.5",
+        "0.93",
+        "0.96",
+        "222.5",
+        "0.88"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.96,
+      "under_odds": 1.88,
+      "source_company": "Crow*",
+      "source_label": "Titan007:Crow*:HK_ODDS",
+      "source_row": [
+        "Crow*",
+        "即时",
+        "0.93",
+        "-4.5",
+        "0.93",
+        "0.96",
+        "222.5",
+        "0.88"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.78,
+      "away_odds": 1.94,
+      "direction_verified": true,
+      "source_company": "澳*",
+      "source_label": "Titan007:澳*:HK_ODDS",
+      "source_row": [
+        "澳*",
+        "初",
+        "0.78",
+        "-4.5",
+        "0.94",
+        "0.85",
+        "223.5",
+        "0.87"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.85,
+      "under_odds": 1.87,
+      "source_company": "澳*",
+      "source_label": "Titan007:澳*:HK_ODDS",
+      "source_row": [
+        "澳*",
+        "初",
+        "0.78",
+        "-4.5",
+        "0.94",
+        "0.85",
+        "223.5",
+        "0.87"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.8399999999999999,
+      "away_odds": 1.88,
+      "direction_verified": true,
+      "source_company": "澳*",
+      "source_label": "Titan007:澳*:HK_ODDS",
+      "source_row": [
+        "澳*",
+        "即时",
+        "0.84",
+        "-4.5",
+        "0.88",
+        "0.88",
+        "221.5",
+        "0.84"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 221.5,
+      "raw_line": 221.5,
+      "over_odds": 1.88,
+      "under_odds": 1.8399999999999999,
+      "source_company": "澳*",
+      "source_label": "Titan007:澳*:HK_ODDS",
+      "source_row": [
+        "澳*",
+        "即时",
+        "0.84",
+        "-4.5",
+        "0.88",
+        "0.88",
+        "221.5",
+        "0.84"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9300000000000002,
+      "away_odds": 1.94,
+      "direction_verified": true,
+      "source_company": "易*",
+      "source_label": "Titan007:易*:HK_ODDS",
+      "source_row": [
+        "易*",
+        "初",
+        "0.93",
+        "-3.5",
+        "0.94",
+        "0.93",
+        "223.5",
+        "0.93"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.9300000000000002,
+      "under_odds": 1.9300000000000002,
+      "source_company": "易*",
+      "source_label": "Titan007:易*:HK_ODDS",
+      "source_row": [
+        "易*",
+        "初",
+        "0.93",
+        "-3.5",
+        "0.94",
+        "0.93",
+        "223.5",
+        "0.93"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.97,
+      "away_odds": 1.95,
+      "direction_verified": true,
+      "source_company": "易*",
+      "source_label": "Titan007:易*:HK_ODDS",
+      "source_row": [
+        "易*",
+        "即时",
+        "0.97",
+        "-4.5",
+        "0.95",
+        "1.03",
+        "223.5",
+        "0.87"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 2.0300000000000002,
+      "under_odds": 1.87,
+      "source_company": "易*",
+      "source_label": "Titan007:易*:HK_ODDS",
+      "source_row": [
+        "易*",
+        "即时",
+        "0.97",
+        "-4.5",
+        "0.95",
+        "1.03",
+        "223.5",
+        "0.87"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9,
+      "away_odds": 1.92,
+      "direction_verified": true,
+      "source_company": "36*",
+      "source_label": "Titan007:36*:HK_ODDS",
+      "source_row": [
+        "36*",
+        "初",
+        "0.90",
+        "-3.5",
+        "0.92",
+        "0.94",
+        "222.5",
+        "0.89"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.94,
+      "under_odds": 1.8900000000000001,
+      "source_company": "36*",
+      "source_label": "Titan007:36*:HK_ODDS",
+      "source_row": [
+        "36*",
+        "初",
+        "0.90",
+        "-3.5",
+        "0.92",
+        "0.94",
+        "222.5",
+        "0.89"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.92,
+      "away_odds": 1.9,
+      "direction_verified": true,
+      "source_company": "36*",
+      "source_label": "Titan007:36*:HK_ODDS",
+      "source_row": [
+        "36*",
+        "即时",
+        "0.92",
+        "-4.5",
+        "0.90",
+        "0.89",
+        "221.5",
+        "0.93"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 221.5,
+      "raw_line": 221.5,
+      "over_odds": 1.8900000000000001,
+      "under_odds": 1.9300000000000002,
+      "source_company": "36*",
+      "source_label": "Titan007:36*:HK_ODDS",
+      "source_row": [
+        "36*",
+        "即时",
+        "0.92",
+        "-4.5",
+        "0.90",
+        "0.89",
+        "221.5",
+        "0.93"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.95,
+      "away_odds": 1.8,
+      "direction_verified": true,
+      "source_company": "伟*",
+      "source_label": "Titan007:伟*:HK_ODDS",
+      "source_row": [
+        "伟*",
+        "初",
+        "0.95",
+        "-3.5",
+        "0.80",
+        "0.90",
+        "223.5",
+        "0.90"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.9,
+      "under_odds": 1.9,
+      "source_company": "伟*",
+      "source_label": "Titan007:伟*:HK_ODDS",
+      "source_row": [
+        "伟*",
+        "初",
+        "0.95",
+        "-3.5",
+        "0.80",
+        "0.90",
+        "223.5",
+        "0.90"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.9,
+      "away_odds": 1.9,
+      "direction_verified": true,
+      "source_company": "伟*",
+      "source_label": "Titan007:伟*:HK_ODDS",
+      "source_row": [
+        "伟*",
+        "即时",
+        "0.90",
+        "-4.5",
+        "0.90",
+        "0.90",
+        "223.5",
+        "0.90"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.9,
+      "under_odds": 1.9,
+      "source_company": "伟*",
+      "source_label": "Titan007:伟*:HK_ODDS",
+      "source_row": [
+        "伟*",
+        "即时",
+        "0.90",
+        "-4.5",
+        "0.90",
+        "0.90",
+        "223.5",
+        "0.90"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9100000000000001,
+      "away_odds": 1.9100000000000001,
+      "direction_verified": true,
+      "source_company": "威*",
+      "source_label": "Titan007:威*:HK_ODDS",
+      "source_row": [
+        "威*",
+        "初",
+        "0.91",
+        "-3.5",
+        "0.91",
+        "0.91",
+        "223.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.9100000000000001,
+      "under_odds": 1.9100000000000001,
+      "source_company": "威*",
+      "source_label": "Titan007:威*:HK_ODDS",
+      "source_row": [
+        "威*",
+        "初",
+        "0.91",
+        "-3.5",
+        "0.91",
+        "0.91",
+        "223.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.9100000000000001,
+      "away_odds": 1.9100000000000001,
+      "direction_verified": true,
+      "source_company": "威*",
+      "source_label": "Titan007:威*:HK_ODDS",
+      "source_row": [
+        "威*",
+        "即时",
+        "0.91",
+        "-4.5",
+        "0.91",
+        "0.91",
+        "222.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.9100000000000001,
+      "under_odds": 1.9100000000000001,
+      "source_company": "威*",
+      "source_label": "Titan007:威*:HK_ODDS",
+      "source_row": [
+        "威*",
+        "即时",
+        "0.91",
+        "-4.5",
+        "0.91",
+        "0.91",
+        "222.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9,
+      "away_odds": 1.8,
+      "direction_verified": true,
+      "source_company": "Interwet*",
+      "source_label": "Titan007:Interwet*:HK_ODDS",
+      "source_row": [
+        "Interwet*",
+        "初",
+        "0.90",
+        "-3.5",
+        "0.80",
+        "0.85",
+        "223.5",
+        "0.85"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.85,
+      "under_odds": 1.85,
+      "source_company": "Interwet*",
+      "source_label": "Titan007:Interwet*:HK_ODDS",
+      "source_row": [
+        "Interwet*",
+        "初",
+        "0.90",
+        "-3.5",
+        "0.80",
+        "0.85",
+        "223.5",
+        "0.85"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.95,
+      "away_odds": 1.85,
+      "direction_verified": true,
+      "source_company": "Interwet*",
+      "source_label": "Titan007:Interwet*:HK_ODDS",
+      "source_row": [
+        "Interwet*",
+        "即时",
+        "0.95",
+        "-4.5",
+        "0.85",
+        "0.90",
+        "222.5",
+        "0.90"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.9,
+      "under_odds": 1.9,
+      "source_company": "Interwet*",
+      "source_label": "Titan007:Interwet*:HK_ODDS",
+      "source_row": [
+        "Interwet*",
+        "即时",
+        "0.95",
+        "-4.5",
+        "0.85",
+        "0.90",
+        "222.5",
+        "0.90"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9100000000000001,
+      "away_odds": 1.85,
+      "direction_verified": true,
+      "source_company": "立*",
+      "source_label": "Titan007:立*:HK_ODDS",
+      "source_row": [
+        "立*",
+        "初",
+        "0.91",
+        "-3.5",
+        "0.85",
+        "0.85",
+        "222.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.85,
+      "under_odds": 1.9100000000000001,
+      "source_company": "立*",
+      "source_label": "Titan007:立*:HK_ODDS",
+      "source_row": [
+        "立*",
+        "初",
+        "0.91",
+        "-3.5",
+        "0.85",
+        "0.85",
+        "222.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.9100000000000001,
+      "away_odds": 1.85,
+      "direction_verified": true,
+      "source_company": "立*",
+      "source_label": "Titan007:立*:HK_ODDS",
+      "source_row": [
+        "立*",
+        "即时",
+        "0.91",
+        "-4.5",
+        "0.85",
+        "0.85",
+        "221.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 221.5,
+      "raw_line": 221.5,
+      "over_odds": 1.85,
+      "under_odds": 1.9100000000000001,
+      "source_company": "立*",
+      "source_label": "Titan007:立*:HK_ODDS",
+      "source_row": [
+        "立*",
+        "即时",
+        "0.91",
+        "-4.5",
+        "0.85",
+        "0.85",
+        "221.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.8599999999999999,
+      "away_odds": 1.96,
+      "direction_verified": true,
+      "source_company": "12*",
+      "source_label": "Titan007:12*:HK_ODDS",
+      "source_row": [
+        "12*",
+        "初",
+        "0.86",
+        "-4.5",
+        "0.96",
+        "0.88",
+        "223.5",
+        "0.92"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.88,
+      "under_odds": 1.92,
+      "source_company": "12*",
+      "source_label": "Titan007:12*:HK_ODDS",
+      "source_row": [
+        "12*",
+        "初",
+        "0.86",
+        "-4.5",
+        "0.96",
+        "0.88",
+        "223.5",
+        "0.92"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.95,
+      "away_odds": 1.9300000000000002,
+      "direction_verified": true,
+      "source_company": "12*",
+      "source_label": "Titan007:12*:HK_ODDS",
+      "source_row": [
+        "12*",
+        "即时",
+        "0.95",
+        "-4.5",
+        "0.93",
+        "0.95",
+        "222.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.95,
+      "under_odds": 1.9100000000000001,
+      "source_company": "12*",
+      "source_label": "Titan007:12*:HK_ODDS",
+      "source_row": [
+        "12*",
+        "即时",
+        "0.95",
+        "-4.5",
+        "0.93",
+        "0.95",
+        "222.5",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9300000000000002,
+      "away_odds": 1.9300000000000002,
+      "direction_verified": true,
+      "source_company": "利*",
+      "source_label": "Titan007:利*:HK_ODDS",
+      "source_row": [
+        "利*",
+        "初",
+        "0.93",
+        "-3.5",
+        "0.93",
+        "0.92",
+        "223.5",
+        "0.92"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.92,
+      "under_odds": 1.92,
+      "source_company": "利*",
+      "source_label": "Titan007:利*:HK_ODDS",
+      "source_row": [
+        "利*",
+        "初",
+        "0.93",
+        "-3.5",
+        "0.93",
+        "0.92",
+        "223.5",
+        "0.92"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.95,
+      "away_odds": 1.9300000000000002,
+      "direction_verified": true,
+      "source_company": "利*",
+      "source_label": "Titan007:利*:HK_ODDS",
+      "source_row": [
+        "利*",
+        "即时",
+        "0.95",
+        "-4.5",
+        "0.93",
+        "0.95",
+        "223",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 223,
+      "raw_line": 223,
+      "over_odds": 1.95,
+      "under_odds": 1.9100000000000001,
+      "source_company": "利*",
+      "source_label": "Titan007:利*:HK_ODDS",
+      "source_row": [
+        "利*",
+        "即时",
+        "0.95",
+        "-4.5",
+        "0.93",
+        "0.95",
+        "223",
+        "0.91"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": 3.5,
+      "raw_line": -3.5,
+      "home_odds": 1.9300000000000002,
+      "away_odds": 1.9,
+      "direction_verified": true,
+      "source_company": "BWi*",
+      "source_label": "Titan007:BWi*:HK_ODDS",
+      "source_row": [
+        "BWi*",
+        "初",
+        "0.93",
+        "-3.5",
+        "0.90",
+        "0.88",
+        "222.5",
+        "0.95"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.88,
+      "under_odds": 1.95,
+      "source_company": "BWi*",
+      "source_label": "Titan007:BWi*:HK_ODDS",
+      "source_row": [
+        "BWi*",
+        "初",
+        "0.93",
+        "-3.5",
+        "0.90",
+        "0.88",
+        "222.5",
+        "0.95"
+      ],
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": 4.5,
+      "raw_line": -4.5,
+      "home_odds": 1.9300000000000002,
+      "away_odds": 1.9,
+      "direction_verified": true,
+      "source_company": "BWi*",
+      "source_label": "Titan007:BWi*:HK_ODDS",
+      "source_row": [
+        "BWi*",
+        "即时",
+        "0.93",
+        "-4.5",
+        "0.90",
+        "0.90",
+        "221.5",
+        "0.93"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 221.5,
+      "raw_line": 221.5,
+      "over_odds": 1.9,
+      "under_odds": 1.9300000000000002,
+      "source_company": "BWi*",
+      "source_label": "Titan007:BWi*:HK_ODDS",
+      "source_row": [
+        "BWi*",
+        "即时",
+        "0.93",
+        "-4.5",
+        "0.90",
+        "0.90",
+        "221.5",
+        "0.93"
+      ],
+      "period": "full_game",
+      "timing": "live"
+    }
+  ],
+  "team_context": {
+    "grizzlies": {
+      "record": "19-9",
+      "ppg": 116.2,
+      "oppg": 108.9,
+      "net": 7.3,
+      "rank": "西5",
+      "home_record": "8-6",
+      "home_ppg": 117.9,
+      "home_oppg": 111.1,
+      "last6": "4-2",
+      "last6_ppg": 111,
+      "last6_oppg": 105.3,
+      "last10_ppg": 109,
+      "last10_oppg": 104,
+      "last10_three_point_pct": 33.9,
+      "last10_rebounds": 46.3,
+      "last10_assists": 25.1,
+      "last10_turnovers": 13.9
+    },
+    "rockets": {
+      "record": "20-7",
+      "ppg": 118,
+      "oppg": 109.7,
+      "net": 8.3,
+      "rank": "西3",
+      "home_record": "14-2",
+      "away_record": "6-5",
+      "away_ppg": 119.2,
+      "away_oppg": 114,
+      "last6": "4-2",
+      "last6_ppg": 117.2,
+      "last6_oppg": 112.7,
+      "last10_ppg": 118,
+      "last10_oppg": 108,
+      "last10_three_point_pct": 35,
+      "last10_rebounds": 44.4,
+      "last10_assists": 31.1,
+      "last10_turnovers": 13.4
+    }
+  },
+  "head_to_head_page_summary": "近10场灰熊3胜7负；让分胜率50%，大率90%。",
+  "recent_results": {
+    "grizzlies": [
+      "2026-12-17 vs Miami 113-106 W",
+      "2026-12-15 vs Golden State 135-129 W",
+      "2026-12-13 vs Milwaukee 136-103 W"
+    ],
+    "rockets": [
+      "2026-12-17 vs Milwaukee 122-111 W",
+      "2026-12-15 vs New York 107-113 L",
+      "2026-12-14 at Chicago 107-115 L"
+    ]
+  },
+  "injuries_page_listed": {
+    "grizzlies": [
+      {
+        "player": "杰罗姆",
+        "reason": "腿筋受伤",
+        "date": "2026-12-10",
+        "status_note": "短期伤停"
+      },
+      {
+        "player": "卡梅伦·布泽尔",
+        "reason": "脚踝受伤",
+        "date": "2026-11-23",
+        "status_note": "短期伤停"
+      },
+      {
+        "player": "劳森·洛夫林",
+        "reason": "脚趾受伤",
+        "date": "2026-12-15",
+        "status_note": "缺阵1周"
+      },
+      {
+        "player": "里奇·桑德斯",
+        "reason": "右膝手术",
+        "date": "2026-11-07",
+        "status_note": "长期缺阵"
+      },
+      {
+        "player": "格雷戈里·杰克逊",
+        "reason": "脚伤",
+        "date": "2026-11-17",
+        "status_note": "长期缺阵"
+      },
+      {
+        "player": "卡里姆·洛佩兹",
+        "reason": "腿筋受伤",
+        "date": "2026-12-15",
+        "status_note": "缺阵1周"
+      }
+    ],
+    "rockets": []
+  },
+  "schedule_context": {
+    "both_last_played": "2026-12-17",
+    "days_since_last_game": 2
+  },
+  "missing_fields": [
+    "raw_html_not_available_browser_text_capture_only",
+    "official_final_injury_report_not_independently_verified",
+    "historical_ATS_and_total_market_labels_not_available_for_calibration",
+    "production_score_model_inference_not_executed",
+    "no_calibrated_market_probabilities_or_EV"
+  ],
+  "raw_excerpt": "Titan007 browser page 729033. Memphis Grizzlies home vs Houston Rockets away, tipoff 2026-12-19 09:00 +08. All 11 bookmakers raw live spread -4.5; V10 normalized home spread +4.5, so Memphis receives 4.5 and Houston gives 4.5. Opening raw spread mostly -3.5 with some -4.5. Live totals 221.5–223.5, down from opening 222–224. Memphis 19-9, 116.2 scored/108.9 allowed, home 8-6; Houston 20-7, 118/109.7, away 6-5. Memphis last 10 109/104, Houston last 10 118/108. Page lists six Memphis injuries and no Houston injuries. H2H page summary Memphis 3-7 in last 10, over rate 90%. Page updated 2026-12-18 20:00:08."
+}

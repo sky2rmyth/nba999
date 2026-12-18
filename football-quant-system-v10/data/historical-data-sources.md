@@ -50,3 +50,15 @@
 Additional links:
 - OpenFootball data map: https://github.com/withqwerty/open-football
 - TipsAudit CC BY 4.0 dataset: https://github.com/tipsaudit/track-record-public
+
+
+## 已实际纳入的公开数据（2026-12-18）
+
+| 数据集 | 实际纳入量 | 用途 | 限制 |
+|---|---:|---|---|
+| OpenFootball football.json CC0 | 10,610 场完赛赛果，英超/西甲/德甲/意甲/法甲，2020/21–2025/26 | 滚动拟合进球强度、1X2/OU2.5/BTTS 比分概率回测 | 2025/26 源文件不完整；只有比赛日期，无精确开球时间；无历史赔率 |
+| TipsAudit public track record CC BY 4.0 | 9,594 场有效 1X2 概率记录（过滤 void、队伍顺序被更正的记录） | 独立市场概率基准 | 不是本模型训练标签；期间与 OpenFootball 测试期不同；不含完整 AH/OU 盘口档案 |
+
+TipsAudit 署名要求：链接至 https://tipsaudit.com 。其数据许可为 CC BY 4.0；原始数据文件保存在 `tipsaudit-1x2-public-ccby.csv`。
+
+训练产物和 walk-forward 指标由 `app/train_model.py` 可重复生成；报告明确区分模型与频率基线，并将 AH、赔率 EV/ROI/CLV 标记为未验证。

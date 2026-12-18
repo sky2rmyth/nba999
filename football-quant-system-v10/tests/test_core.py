@@ -69,7 +69,7 @@ def test_simulation_minimum_count_enforced():
 
 def test_asian_quarter_total_splits_push_and_win_stakes():
     from app.decision import evaluate_two_way
-    sim={"score_matrix":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,1.0]]}
+    sim={"score_matrix":[[0.0,0.0,0.0],[0.0,0.0,0.0],[1.0,0.0,0.0]]}
     result=evaluate_total(sim,2.25,1.9,1.9)
     over=next(x for x in result["sides"] if x["selection"]=="OVER")
     under=next(x for x in result["sides"] if x["selection"]=="UNDER")

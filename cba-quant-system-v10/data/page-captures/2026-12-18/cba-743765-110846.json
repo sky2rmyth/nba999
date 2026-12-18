@@ -1307,5 +1307,6 @@
     "historical_ats_checks": 10,
     "historical_ats_matches": 10
   },
-  "capture_type": "browser_page_capture_structured"
+  "capture_type": "browser_page_capture_structured",
+  "capture_revision": "market-ledger-trigger-v1"
 }

@@ -114,6 +114,7 @@ def dataset_counts(database: str) -> dict:
 
 def load_history_games(database: str, competition_id: str, before: str) -> list[dict]:
     """Load only same-competition results strictly before kickoff for the V10 fitter."""
+    init_db(database)
     cutoff=_utc(before).isoformat()
     with sqlite3.connect(database) as db:
         db.row_factory=sqlite3.Row

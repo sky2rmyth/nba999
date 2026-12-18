@@ -4,6 +4,7 @@ from datetime import datetime,timezone
 import uuid
 from typing import Any
 from .dataset_store import FootballDatasetStore
+from .historical_import import load_history_games
 from .consensus import aggregate_market_consensus
 from .competition import model_route
 from .decision import evaluate_1x2,evaluate_asian_handicap,evaluate_total,evaluate_two_way
@@ -13,7 +14,7 @@ from .page_snapshot import validate_page_snapshot
 from .score_model import estimate_goal_parameters
 
 
-def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: list[dict[str,Any]],
+def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: list[dict[str,Any]]|None,
                             *,database_path: str,min_team_games: int=5,
                             model_version: str="FOOTBALL-V10.1",n_simulations: int=200_000,
                             min_edge: float=.02,min_ev: float=.01,
@@ -28,7 +29,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                 "competition":classification,"model_route":route,"status":"HOLD",
                 "reason":"unknown competition; archived without generating a prediction",
                 "results":[],"archive_counts":store.counts()}
-    matching_history=[g for g in historical_games if g.get("competition_id")==classification["competition_id"]]
+    if historical_games is None:\n        historical_games=load_history_games(database_path,classification["competition_id"],snap.event_time)\n    matching_history=[g for g in historical_games if g.get("competition_id")==classification["competition_id"]]
     if not matching_history:
         return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
                 "competition":classification,"model_route":{"status":"HOLD","reason":"no historical rows for this exact competition_id"},

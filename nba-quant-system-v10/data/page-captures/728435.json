@@ -1,0 +1,215 @@
+{
+  "snapshot_id": "titan007-nba-728435-20261218T222700+0800",
+  "sport": "nba",
+  "competition": "NBA",
+  "event_id": "728435",
+  "event_time": "2026-12-19T08:30:00+08:00",
+  "captured_at": "2026-12-18T22:27:00+08:00",
+  "home_team": "波士顿凯尔特人",
+  "away_team": "犹他爵士",
+  "source_url": "https://nba.titan007.com/analysis/728435.htm",
+  "source_page_title": "波士顿凯尔特人 VS 犹他爵士(2026-2027赛季NBA)-数据分析-新球体育-球探体育",
+  "missing_fields": [
+    "官方最终伤病报告",
+    "经核验的球员出场状态",
+    "独赢市场完整赔率",
+    "经校验的历史ATS标签",
+    "经校准的V10市场概率和EV"
+  ],
+  "direction_audit": {
+    "convention": "home_spread added to home score; negative means home team gives points",
+    "page_header": "主队 / 让分 / 客队",
+    "verified_home_favorite": "波士顿凯尔特人",
+    "verified_away_underdog": "犹他爵士",
+    "note": "Page explicitly lists Boston as home team and spread in home/handicap/away columns."
+  },
+  "markets": [
+    {
+      "market": "spread",
+      "line": -13,
+      "raw_line": 13,
+      "home_odds": 1.96,
+      "away_odds": 1.9,
+      "direction_verified": true,
+      "source_company": "Crow*",
+      "source_label": "Titan007 Crow* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": -12.5,
+      "raw_line": 12.5,
+      "home_odds": 1.93,
+      "away_odds": 1.93,
+      "direction_verified": true,
+      "source_company": "Crow*",
+      "source_label": "Titan007 Crow* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 224,
+      "raw_line": 224,
+      "over_odds": 1.94,
+      "under_odds": 1.9,
+      "source_company": "Crow*",
+      "source_label": "Titan007 Crow* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.95,
+      "under_odds": 1.89,
+      "source_company": "Crow*",
+      "source_label": "Titan007 Crow* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": -12.5,
+      "raw_line": 12.5,
+      "home_odds": 1.81,
+      "away_odds": 1.91,
+      "direction_verified": true,
+      "source_company": "澳*",
+      "source_label": "Titan007 澳* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": -12.5,
+      "raw_line": 12.5,
+      "home_odds": 1.84,
+      "away_odds": 1.88,
+      "direction_verified": true,
+      "source_company": "澳*",
+      "source_label": "Titan007 澳* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 1.85,
+      "under_odds": 1.87,
+      "source_company": "澳*",
+      "source_label": "Titan007 澳* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 222.5,
+      "raw_line": 222.5,
+      "over_odds": 1.89,
+      "under_odds": 1.83,
+      "source_company": "澳*",
+      "source_label": "Titan007 澳* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "spread",
+      "line": -12.5,
+      "raw_line": 12.5,
+      "home_odds": 1.93,
+      "away_odds": 1.93,
+      "direction_verified": true,
+      "source_company": "易*",
+      "source_label": "Titan007 易* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "spread",
+      "line": -12.5,
+      "raw_line": 12.5,
+      "home_odds": 1.93,
+      "away_odds": 1.98,
+      "direction_verified": true,
+      "source_company": "易*",
+      "source_label": "Titan007 易* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "live"
+    },
+    {
+      "market": "total",
+      "line": 221.5,
+      "raw_line": 221.5,
+      "over_odds": 1.93,
+      "under_odds": 1.93,
+      "source_company": "易*",
+      "source_label": "Titan007 易* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "opening"
+    },
+    {
+      "market": "total",
+      "line": 223.5,
+      "raw_line": 223.5,
+      "over_odds": 2.02,
+      "under_odds": 1.89,
+      "source_company": "易*",
+      "source_label": "Titan007 易* HK odds converted to decimal",
+      "period": "full_game",
+      "timing": "live"
+    }
+  ],
+  "team_context": {
+    "celtics": {
+      "record": "19-8",
+      "ppg": 112.6,
+      "oppg": 103.2,
+      "net": 9.4,
+      "home_record": "9-2",
+      "last6": "6-0",
+      "last6_ppg": 116.8,
+      "last6_oppg": 103.5,
+      "last10_ppg": 115,
+      "last10_oppg": 105,
+      "three_point_pct_last10": 38.7
+    },
+    "jazz": {
+      "record": "7-21",
+      "ppg": 110,
+      "oppg": 116.4,
+      "net": -6.4,
+      "away_record": "4-9",
+      "last6": "2-4",
+      "last6_ppg": 116.5,
+      "last6_oppg": 122.2,
+      "last10_ppg": 113,
+      "last10_oppg": 118,
+      "last10_three_point_pct": 35.4
+    }
+  },
+  "head_to_head_page_summary": "近10场凯尔特人7胜3负；页面显示让分胜率60%、大率50%。",
+  "injuries_page_listed": {
+    "celtics": [],
+    "jazz": [
+      {
+        "player": "约什-格林",
+        "reason": "脚踝受伤",
+        "date": "2026-12-05"
+      },
+      {
+        "player": "达林·彼得森",
+        "reason": "腹股沟受伤",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  "schedule_context": {
+    "celtics_last_game": "2026-12-17 vs Washington, W 119-114",
+    "jazz_last_game": "2026-12-17 at Chicago, L 96-131"
+  },
+  "raw_excerpt": "Page extraction: Boston Celtics home vs Utah Jazz away. Header columns are 主队 / 让分 / 客队. Crow opening spread Boston -13, live -12.5; total 224 to 223.5. 澳* opening spread -12.5, live -12.5; total 223.5 to 222.5. 易* opening spread -12.5, live -12.5; total 221.5 to 223.5. Celtics season 19-8, 112.6 scored/103.2 allowed; Jazz 7-21, 110.0 scored/116.4 allowed. Celtics last six 6-0; Jazz last six 2-4. Official final injury status not independently verified."
+}

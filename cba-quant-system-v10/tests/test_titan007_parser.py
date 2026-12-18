@@ -52,3 +52,25 @@ def test_snapshot_validator_preserves_source_and_raw_line():
     assert snap.markets[0].source_company == "Crow*"
     assert snap.markets[0].raw_line == 11.5
     assert snap.markets[0].source_row
+
+
+def test_archive_page_persists_raw_snapshot_and_each_bookmaker_market(tmp_path):
+    from app.archive_page import archive_titan007_cba_page
+    from app.dataset_store import DatasetStore
+
+    db = str(tmp_path / "cba-odds.sqlite")
+    result = archive_titan007_cba_page(
+        PAGE, event_id="743765",
+        source_url="https://nba.titan007.com/analysis/743765.htm",
+        database_path=db, captured_at="2026-12-18T10:00:00Z",
+    )
+    assert result["status"] == "ARCHIVED"
+    assert result["market_observations_saved"] == 8
+    assert result["direction_verified"] is True
+    store = DatasetStore(db)
+    rows = store.export_market_observations()
+    assert len(rows) == 8
+    assert {x["timing"] for x in rows} == {"opening", "live"}
+    assert {x["source_company"] for x in rows} == {"Crow*", "澳*"}
+    assert all(x["direction_verified"] == 1 for x in rows)
+    assert store.dataset_counts()["snapshots"] == 1

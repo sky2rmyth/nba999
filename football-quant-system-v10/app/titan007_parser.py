@@ -116,6 +116,7 @@ def parse_titan007_football_analysis(page_html: str, *, event_id: str,
     if not any(m["market"]=="asian_handicap" for m in markets): missing.append("asian_handicap_odds")
     if not any(m["market"]=="total" for m in markets): missing.append("total_odds")
     if not any(m["market"]=="1x2" for m in markets): missing.append("1x2_odds")
+    missing.append("historical_results_not_extracted")
     return {"snapshot_id":snapshot_id or f"titan007-football-{event_id}-{(captured_at or datetime.now(timezone.utc).isoformat()).replace(':','').replace('-','')}",
       "sport":"football","competition":competition,"event_id":str(event_id),"event_time":event_time or "unknown",
       "captured_at":captured_at or datetime.now(timezone.utc).isoformat(),"home_team":home,"away_team":away,

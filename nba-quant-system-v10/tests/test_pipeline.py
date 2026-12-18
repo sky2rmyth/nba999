@@ -28,9 +28,9 @@ def snapshot():
         "event_time": "2026-10-01T19:30:00+00:00",
         "home_team": "Boston Celtics", "away_team": "Miami Heat",
         "markets": [
-            {"market": "spread", "line": -4.5, "direction_verified": True,
+            {"market": "spread", "line": -4.75, "direction_verified": True,
              "home_odds": 1.91, "away_odds": 1.91},
-            {"market": "total", "line": 220.5, "over_odds": 1.90,
+            {"market": "total", "line": 220.25, "over_odds": 1.90,
              "under_odds": 1.92},
         ],
     }
@@ -53,6 +53,8 @@ def test_nba_pipeline_simulates_both_markets_and_archives_as_hold(tmp_path):
     assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
     assert all(x["selection"] == "NO_BET" for x in result["results"])
     assert all(x["simulation"]["simulation_count"] == 10_000 for x in result["results"])
+    assert result["results"][0]["simulation"]["spread_line_parts"] == [-5.0, -4.5]
+    assert result["results"][1]["simulation"]["total_line_parts"] == [220.0, 220.5]
 
 
 def test_nba_pipeline_refuses_unverified_handicap(tmp_path):

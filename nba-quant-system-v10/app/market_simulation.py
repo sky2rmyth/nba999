@@ -58,7 +58,7 @@ def simulate_markets(
     spread_parts = split_quarter_line(home_spread)
     total_parts = split_quarter_line(total_line)
     seed_text = f"{event_id}|{model_version}".encode("utf-8")
-    seed = int.from_bytes(hashlib.sha256(seed_text).digest()[:8], "big")
+    seed = int.from_bytes(hashlib.sha256(seed_text).digest()[:4], "big")
     cov = [
         [home_score_std ** 2, correlation * home_score_std * away_score_std],
         [correlation * home_score_std * away_score_std, away_score_std ** 2],

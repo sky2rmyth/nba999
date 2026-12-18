@@ -1,9 +1,4 @@
-"""Reproducible expanding-window training and backtest for Football V10.
-
-Uses only completed CC0 OpenFootball results. Date-only source records are stored at
-00:00 UTC as a date marker; all matches on the same calendar date are excluded from
-one another's pre-match history to prevent within-day leakage.
-"""
+"""Expanding-window training and walk-forward evaluation for Football V10."""
 from __future__ import annotations
 import csv, glob, hashlib, json, math
 from collections import defaultdict
@@ -29,142 +24,161 @@ def load_results():
                     continue
                 if not r.get("home_score") or not r.get("away_score"):
                     continue
-                event_id=r["event_id"]
-                if event_id in seen:
+                if r["event_id"] in seen:
                     continue
-                seen.add(event_id)
-                r["home_score"],r["away_score"]=int(r["home_score"]),int(r["away_score"])
-                r["sport"]="football"
+                seen.add(r["event_id"])
+                r["home_score"], r["away_score"] = int(r["home_score"]), int(r["away_score"])
+                r["sport"] = "football"
                 rows.append(r)
-    return sorted(rows,key=lambda x:(x["event_time"],x["competition_id"],x["event_id"]))
+    return sorted(rows, key=lambda x: (x["event_time"], x["competition_id"], x["event_id"]))
 
 
 def probabilities(matrix):
-    n=matrix.shape[0]
-    home=sum(matrix[i,j] for i in range(n) for j in range(n) if i>j)
-    draw=sum(matrix[i,i] for i in range(n))
-    away=sum(matrix[i,j] for i in range(n) for j in range(n) if i<j)
-    over=sum(matrix[i,j] for i in range(n) for j in range(n) if i+j>2.5)
-    under=1.0-over
-    btts=sum(matrix[i,j] for i in range(1,n) for j in range(1,n))
-    return [float(home),float(draw),float(away)],float(over),float(under),float(btts)
+    n = matrix.shape[0]
+    home = sum(matrix[i,j] for i in range(n) for j in range(n) if i > j)
+    draw = sum(matrix[i,i] for i in range(n))
+    away = sum(matrix[i,j] for i in range(n) for j in range(n) if i < j)
+    over = sum(matrix[i,j] for i in range(n) for j in range(n) if i+j > 2.5)
+    btts = sum(matrix[i,j] for i in range(1,n) for j in range(1,n))
+    return [float(home),float(draw),float(away)],float(over),float(1-over),float(btts)
 
 
 def score_bucket(records):
     if not records:
         return {"n":0,"hit_rate":None,"brier":None,"log_loss":None}
-    n=len(records)
-    hit=sum(x["hit"] for x in records)/n
-    brier=sum(x["brier"] for x in records)/n
-    ll=sum(x["log_loss"] for x in records)/n
-    return {"n":n,"hit_rate":hit,"brier":brier,"log_loss":ll}
+    n = len(records)
+    return {"n":n,"hit_rate":sum(x["hit"] for x in records)/n,
+            "brier":sum(x["brier"] for x in records)/n,
+            "log_loss":sum(x["log_loss"] for x in records)/n}
+
+
+def metric_record(probs, actual, multiclass=False):
+    if multiclass:
+        p = [max(min(x,1-1e-15),1e-15) for x in probs]
+        return {"hit":int(max(range(len(p)),key=lambda i:p[i])==actual),
+                "brier":sum((p[i]-int(i==actual))**2 for i in range(len(p))),
+                "log_loss":-math.log(p[actual])}
+    p = max(min(float(probs),1-1e-15),1e-15)
+    return {"hit":int((p>=.5)==bool(actual)),
+            "brier":(p-actual)**2+(1-p-(1-actual))**2,
+            "log_loss":-math.log(p if actual else 1-p)}
 
 
 def external_market_benchmark():
-    path=DATA_DIR/"tipsaudit-1x2-public-ccby.csv"
+    path = DATA_DIR / "tipsaudit-1x2-public-ccby.csv"
     if not path.exists():
         return {"n":0,"note":"TipsAudit dataset unavailable"}
-    records=[]
+    records = []
     with path.open(newline="",encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             if r.get("void_reason") or r.get("result") not in {"1","X","2"}:
                 continue
-            if r.get("teams_reversed_after_logging")=="1":
+            if r.get("teams_reversed_after_logging") == "1":
                 continue
             try:
-                p=[float(r["fair_prob_home"]),float(r["fair_prob_draw"]),float(r["fair_prob_away"])]
+                p = [float(r["fair_prob_home"]),float(r["fair_prob_draw"]),float(r["fair_prob_away"])]
                 if any(x<=0 or x>=1 for x in p) or abs(sum(p)-1)>.005:
                     continue
-                actual={"1":0,"X":1,"2":2}[r["result"]]
-                records.append({"hit":int(max(range(3),key=lambda i:p[i])==actual),
-                    "brier":sum((p[i]-int(i==actual))**2 for i in range(3)),
-                    "log_loss":-math.log(max(min(p[actual],1-1e-15),1e-15))})
+                actual = {"1":0,"X":1,"2":2}[r["result"]]
+                records.append(metric_record(p,actual,multiclass=True))
             except (KeyError,ValueError):
                 continue
-    result=score_bucket(records)
-    result["note"]="Separate external market-probability benchmark; not the V10 model and not same-period paired evaluation"
+    result = score_bucket(records)
+    result["note"] = "Separate external market-probability benchmark; not the V10 model and not same-period paired evaluation"
     return result
 
 
 def run_training():
-    rows=load_results()
+    rows = load_results()
     if not rows:
         raise RuntimeError("No OpenFootball result rows found")
-    by_comp=defaultdict(list)
-    for r in rows: by_comp[r["competition_id"]].append(r)
-    per_comp={}
-    all_1x2=[]; all_total=[]; all_btts=[]\n    all_base_1x2=[]; all_base_total=[]; all_base_btts=[]
-    skipped={}
-    for comp, games in sorted(by_comp.items()):
+    by_comp = defaultdict(list)
+    for r in rows:
+        by_comp[r["competition_id"]].append(r)
+    per_comp = {}
+    all_model = {"1x2":[],"total":[],"btts":[]}
+    all_base = {"1x2":[],"total":[],"btts":[]}
+    for comp,games in sorted(by_comp.items()):
         games.sort(key=lambda x:x["event_time"])
-        test=[g for g in games if g["event_time"]>=TEST_START]
-        hist=[]; one=[]; totals=[]; btts_rows=[]\n        base_one=[]; base_totals=[]; base_btts=[]; skip=0
+        test = [g for g in games if g["event_time"]>=TEST_START]
+        hist = []
+        model = {"1x2":[],"total":[],"btts":[]}
+        base = {"1x2":[],"total":[],"btts":[]}
+        skipped = 0
         for game in games:
-            if game["event_time"]<TEST_START:
-                hist.append(game); continue
+            if game["event_time"] < TEST_START:
+                hist.append(game)
+                continue
+            # Conservative date-only rule: exclude every match on the same date.
+            pre = [h for h in hist if h["event_time"] < game["event_time"]]
             try:
-                fitted=fit_football_history(hist,game["event_time"],min_team_games=5)
+                fitted = fit_football_history(hist,game["event_time"],min_team_games=5)
                 if game["home_team"] not in fitted["profiles"] or game["away_team"] not in fitted["profiles"]:
                     raise ValueError("team profile not ready")
-                params=estimate_goal_parameters(
+                params = estimate_goal_parameters(
                     fitted["profiles"][game["home_team"]],fitted["profiles"][game["away_team"]],
                     league_home_goals=fitted["league_home_goals"],
                     league_away_goals=fitted["league_away_goals"],home_advantage=1.0)
-                p1x2,p_over,p_under,p_btts=probabilities(score_matrix(params))
-                actual=0 if game["home_score"]>game["away_score"] else 1 if game["home_score"]==game["away_score"] else 2
-                p_actual=max(min(p1x2[actual],1-1e-15),1e-15)
-                one.append({"hit":int(max(range(3),key=lambda i:p1x2[i])==actual),
-                    "brier":sum((p1x2[i]-int(i==actual))**2 for i in range(3)),
-                    "log_loss":-math.log(p_actual)})
-                actual_over=int(game["home_score"]+game["away_score"]>2.5)\n                if pre:\n                    base_totals.append({"hit":int((bo>=.5)==bool(actual_over)),\n                        "brier":(bo-actual_over)**2+(1-bo-(1-actual_over))**2,\n                        "log_loss":-math.log(max(min(bo if actual_over else 1-bo,1-1e-15),1e-15))})
-                po=p_over if actual_over else p_under
-                totals.append({"hit":int((p_over>=.5)==bool(actual_over)),
-                    "brier":(p_over-actual_over)**2+(p_under-(1-actual_over))**2,
-                    "log_loss":-math.log(max(min(po,1-1e-15),1e-15))})
-                actual_btts=int(game["home_score"]>0 and game["away_score"]>0)\n                if pre:\n                    base_btts.append({"hit":int((bb>=.5)==bool(actual_btts)),\n                        "brier":(bb-actual_btts)**2+(1-bb-(1-actual_btts))**2,\n                        "log_loss":-math.log(max(min(bb if actual_btts else 1-bb,1-1e-15),1e-15))})
-                pb=p_btts if actual_btts else 1-p_btts
-                btts_rows.append({"hit":int((p_btts>=.5)==bool(actual_btts)),
-                    "brier":(p_btts-actual_btts)**2+(1-p_btts-(1-actual_btts))**2,
-                    "log_loss":-math.log(max(min(pb,1-1e-15),1e-15))})
+                p1x2,p_over,p_under,p_btts = probabilities(score_matrix(params))
+                actual_1x2 = 0 if game["home_score"]>game["away_score"] else 1 if game["home_score"]==game["away_score"] else 2
+                actual_total = int(game["home_score"]+game["away_score"]>2.5)
+                actual_btts = int(game["home_score"]>0 and game["away_score"]>0)
+                model["1x2"].append(metric_record(p1x2,actual_1x2,multiclass=True))
+                model["total"].append(metric_record(p_over,actual_total))
+                model["btts"].append(metric_record(p_btts,actual_btts))
+                if pre:
+                    n = len(pre)
+                    bh = sum(x["home_score"]>x["away_score"] for x in pre)/n
+                    bd = sum(x["home_score"]==x["away_score"] for x in pre)/n
+                    ba = 1-bh-bd
+                    bo = sum(x["home_score"]+x["away_score"]>2.5 for x in pre)/n
+                    bb = sum(x["home_score"]>0 and x["away_score"]>0 for x in pre)/n
+                    base["1x2"].append(metric_record([bh,bd,ba],actual_1x2,multiclass=True))
+                    base["total"].append(metric_record(bo,actual_total))
+                    base["btts"].append(metric_record(bb,actual_btts))
             except (ValueError,KeyError):
-                skip+=1
+                skipped += 1
             hist.append(game)
-        per_comp[comp]={"historical_rows":len(games),"test_rows":len(test),
-            "skipped_test_rows":skip,"1x2":score_bucket(one),
-            "over_under_2_5":score_bucket(totals),"btts":score_bucket(btts_rows)}
-        all_1x2.extend(one); all_total.extend(totals); all_btts.extend(btts_rows)
-    artifacts={}
+        per_comp[comp] = {
+            "historical_rows":len(games),"test_rows":len(test),"skipped_test_rows":skipped,
+            "model":{"1x2":score_bucket(model["1x2"]),"over_under_2_5":score_bucket(model["total"]),"btts":score_bucket(model["btts"])},
+            "pre_match_frequency_baseline":{"1x2":score_bucket(base["1x2"]),"over_under_2_5":score_bucket(base["total"]),"btts":score_bucket(base["btts"])}}
+        for key in all_model:
+            all_model[key].extend(model[key])
+            all_base[key].extend(base[key])
+    artifacts = {}
     for comp,games in sorted(by_comp.items()):
-        last=datetime.fromisoformat(games[-1]["event_time"].replace("Z","+00:00"))+timedelta(days=1)
-        fitted=fit_football_history(games,last.isoformat(),min_team_games=5)
-        artifacts[comp]={"league_home_goals":fitted["league_home_goals"],
+        last = datetime.fromisoformat(games[-1]["event_time"].replace("Z","+00:00"))+timedelta(days=1)
+        fitted = fit_football_history(games,last.isoformat(),min_team_games=5)
+        artifacts[comp] = {"league_home_goals":fitted["league_home_goals"],
             "league_away_goals":fitted["league_away_goals"],
-            "training_match_count":fitted["historical_game_count"],
-            "as_of":fitted["as_of"],
+            "training_match_count":fitted["historical_game_count"],"as_of":fitted["as_of"],
             "teams":{name:profile.__dict__ for name,profile in fitted["profiles"].items()}}
-    source_files=sorted(Path(DATA_DIR).glob("openfootball-results-*.csv"))
-    digest=hashlib.sha256()
-    for p in source_files: digest.update(p.read_bytes())
-    report={"model_version":MODEL_VERSION,"trained_at":datetime.now(timezone.utc).isoformat(),
+    source_files = sorted(Path(DATA_DIR).glob("openfootball-results-*.csv"))
+    digest = hashlib.sha256()
+    for p in source_files:
+        digest.update(p.read_bytes())
+    report = {
+        "model_version":MODEL_VERSION,"trained_at":datetime.now(timezone.utc).isoformat(),
         "data_source":"OpenFootball football.json, CC0 public domain",
         "data_sha256":digest.hexdigest(),"source_files":[p.name for p in source_files],
         "total_matches":len(rows),"competitions":sorted(by_comp),
         "train_test_protocol":"expanding chronological walk-forward; test from 2023-07-01; same-day games excluded from history",
         "date_precision":"source provides calendar date; 00:00 UTC is a date marker, not asserted kickoff time",
-        "overall":{"1x2":score_bucket(all_1x2),"over_under_2_5":score_bucket(all_total),
-                   "btts":score_bucket(all_btts)},
+        "overall":{"model":{"1x2":score_bucket(all_model["1x2"]),"over_under_2_5":score_bucket(all_model["total"]),"btts":score_bucket(all_model["btts"])},
+            "pre_match_frequency_baseline":{"1x2":score_bucket(all_base["1x2"]),"over_under_2_5":score_bucket(all_base["total"]),"btts":score_bucket(all_base["btts"])},
+            "external_tipsaudit_market_benchmark":external_market_benchmark()},
         "per_competition":per_comp,
         "market_coverage":{"1x2":"score-derived probabilities evaluated on results",
             "over_under_2_5":"score-derived probabilities evaluated on results",
             "btts":"score-derived probabilities evaluated on results",
             "asian_handicap":"NOT_VALIDATED: no historical handicap lines in this dataset",
             "odds_ev_roi_clv":"NOT_VALIDATED: no historical bookmaker odds in this dataset"}}
-    out=DATA_DIR/"trained-model-v10.2.json"
-    out.write_text(json.dumps({"metadata":report,"competition_models":artifacts},ensure_ascii=False,indent=2),encoding="utf-8")
+    (DATA_DIR/"trained-model-v10.2.json").write_text(json.dumps({"metadata":report,"competition_models":artifacts},ensure_ascii=False,indent=2),encoding="utf-8")
     (DATA_DIR/"training-report-v10.2.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return report
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     run_training()

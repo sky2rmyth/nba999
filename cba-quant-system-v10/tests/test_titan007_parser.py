@@ -1,0 +1,54 @@
+from app.page_snapshot import validate_page_snapshot
+from app.titan007_parser import parse_titan007_cba_analysis
+
+
+PAGE = """
+<title>山西汾酒 VS 吉林长白山恩都里</title>
+<img alt="山西汾酒"><img alt="吉林长白山恩都里">
+<div>CBA 2026-12-18 星期五 19:35</div>
+<table>
+<tr><td>公司</td><td></td><td>主队</td><td>让分</td><td>客队</td><td>大分</td><td>总分</td><td>小分</td><td>变化</td></tr>
+<tr><td>Crow*</td><td>初</td><td>0.90</td><td>11.5</td><td>0.90</td><td>0.88</td><td>193.5</td><td>0.88</td><td></td></tr>
+<tr><td>即时</td><td>0.90</td><td>15.5</td><td>0.90</td><td>0.88</td><td>194.5</td><td>0.88</td></tr>
+<tr><td>澳*</td><td>初</td><td>0.82</td><td>12.5</td><td>0.84</td><td>0.89</td><td>195.5</td><td>0.77</td><td></td></tr>
+<tr><td>即时</td><td>0.91</td><td>15.5</td><td>0.75</td><td>0.90</td><td>195.5</td><td>0.76</td></tr>
+</table>
+<table>
+<tr><td>赛事</td><td>比赛时间</td><td>主队</td><td>比分</td><td>客队</td><td>胜负</td><td>分差</td><td>让分盘</td><td>盘路</td><td>总分</td><td>总分盘</td><td>盘路</td></tr>
+<tr><td>CBA</td><td>2026-12-16</td><td>山西汾酒</td><td>105-113 [52-58]</td><td>天津先行者</td><td>负</td><td>-8</td><td>14.5</td><td>输</td><td>218</td><td>196.5</td><td>大</td></tr>
+<tr><td>CBA</td><td>2026-12-13</td><td>山西汾酒</td><td>92-83 [42-50]</td><td>青岛</td><td>胜</td><td>9</td><td>8.5</td><td>赢</td><td>175</td><td>185.5</td><td>小</td></tr>
+<tr><td>CBA</td><td>2026-12-11</td><td>南京</td><td>91-103 [43-44]</td><td>山西汾酒</td><td>胜</td><td>-12</td><td>-8.5</td><td>赢</td><td>194</td><td>197.5</td><td>小</td></tr>
+</table>
+"""
+
+
+def test_titan007_extracts_open_and_live_lines_for_each_book():
+    payload = parse_titan007_cba_analysis(
+        PAGE, event_id="743765", source_url="https://nba.titan007.com/analysis/743765.htm",
+        captured_at="2026-12-18T10:00:00Z",
+    )
+    assert payload["home_team"] == "山西汾酒"
+    assert payload["away_team"] == "吉林长白山恩都里"
+    assert payload["event_time"] == "2026-12-18T19:35:00+08:00"
+    assert len(payload["markets"]) == 8
+    crow_open = next(x for x in payload["markets"]
+                     if x["source_company"] == "Crow*" and x["market"] == "spread"
+                     and x["timing"] == "opening")
+    crow_live = next(x for x in payload["markets"]
+                     if x["source_company"] == "Crow*" and x["market"] == "spread"
+                     and x["timing"] == "live")
+    assert crow_open["raw_line"] == 11.5
+    assert crow_open["line"] == -11.5
+    assert crow_live["line"] == -15.5
+    assert crow_live["home_odds"] == 0.90
+    assert crow_live["direction_verified"] is True
+
+
+def test_snapshot_validator_preserves_source_and_raw_line():
+    payload = parse_titan007_cba_analysis(
+        PAGE, event_id="743765", source_url="https://nba.titan007.com/analysis/743765.htm"
+    )
+    snap = validate_page_snapshot(payload)
+    assert snap.markets[0].source_company == "Crow*"
+    assert snap.markets[0].raw_line == 11.5
+    assert snap.markets[0].source_row

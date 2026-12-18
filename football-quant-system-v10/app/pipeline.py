@@ -4,6 +4,7 @@ from datetime import datetime,timezone
 import uuid
 from typing import Any
 from .dataset_store import FootballDatasetStore
+from .consensus import aggregate_market_consensus
 from .decision import evaluate_1x2,evaluate_asian_handicap,evaluate_total,evaluate_two_way
 from .history import fit_football_history
 from .market_simulation import simulate_football
@@ -65,4 +66,5 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
     return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
             "model_version":model_version,"historical_fit":{"game_count":fitted["historical_game_count"],
             "excluded_future_games":fitted["excluded_future_games"],"as_of":fitted["as_of"]},
-            "simulation":sim,"results":results,"archive_counts":store.counts()}
+            "simulation":sim,"cross_book_consensus":aggregate_market_consensus([m.__dict__ for m in snap.markets]),
+            "results":results,"archive_counts":store.counts()}

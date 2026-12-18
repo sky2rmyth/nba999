@@ -2,7 +2,7 @@ from app.competition import classify_competition, model_route
 
 
 def test_domestic_leagues_are_individually_routed():
-    epl=classify_competition("Premier League")
+    epl=classify_competition("English Premier League")
     laliga=classify_competition("La Liga")
     assert epl["tier1"]=="LEAGUE"
     assert epl["model_key"]=="league:ENG_PL"
@@ -47,3 +47,11 @@ def test_official_code_overrides_free_text():
     result=classify_competition("some translated label",competition_code="UEFA_UEL")
     assert result["competition_id"]=="UEFA_UEL"
     assert result["classification_status"]=="VERIFIED_CODE"
+
+
+
+def test_ambiguous_generic_competition_names_are_not_guessed():
+    for label in ("Premier League","Champions League","FA Cup","Serie A","Bundesliga"):
+        result=classify_competition(label)
+        assert result["classification_status"]=="UNRESOLVED"
+        assert model_route(result)["status"]=="HOLD"

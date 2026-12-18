@@ -65,12 +65,12 @@ def simulate_markets(event_id: str, model_version: str, params: ScoreParameters,
         covariance, size=n_simulations)
     scores = np.maximum(np.rint(sampled), 0)
     home, away = scores[:, 0], scores[:, 1]
-    adjusted_margin = home + home_spread - away
+    margin = home - away
     total = home + away
 
-    # For each side, these are fractions of the original stake, not event counts.
-    home_win, spread_push, home_loss = _settlement_fractions(adjusted_margin, 0.0, over=True)
-    away_win, away_push, away_loss = _settlement_fractions(-adjusted_margin, 0.0, over=True)
+    # Compare the raw margin with the signed handicap; quarter lines split 50/50.
+    home_win, spread_push, home_loss = _settlement_fractions(margin, -home_spread, over=True)
+    away_win, away_push, away_loss = _settlement_fractions(-margin, home_spread, over=True)
     over_win, total_push, over_loss = _settlement_fractions(total, total_line, over=True)
     under_win, under_push, under_loss = _settlement_fractions(total, total_line, over=False)
     # Quarter-line splits can produce a half-push plus a half-win/loss.

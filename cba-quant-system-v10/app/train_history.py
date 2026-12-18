@@ -45,8 +45,8 @@ def fetch_games(sport, first, last, delay):
             for g in data.get("data",[]):
                 if final(g): games[str(g["id"])]=g
             cursor=(data.get("meta") or {}).get("next_cursor")
-            if not cursor: break
             time.sleep(max(0,delay))
+            if not cursor: break
         print(f"{sport.upper()} season {season}: unique completed games={len(games)}")
     return sorted(games.values(),key=game_time)
 

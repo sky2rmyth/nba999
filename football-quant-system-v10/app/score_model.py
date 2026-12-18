@@ -26,7 +26,7 @@ class GoalParameters:
 def estimate_goal_parameters(
     home: TeamProfile, away: TeamProfile, *,
     league_home_goals: float, league_away_goals: float,
-    home_advantage: float = 1.08, shrinkage_games: float = 8.0,
+    home_advantage: float = 1.0, shrinkage_games: float = 8.0,
     rho: float = -0.08, max_goals: int = 12,
 ) -> GoalParameters:
     """Attack/defence strengths are ratios around 1.0, fitted from pre-match data."""

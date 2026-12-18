@@ -25,6 +25,6 @@ def test_under_quarter_line_half_loss_and_half_push():
 
 def test_quarter_line_expected_value_uses_stake_weighted_probabilities():
     # One outcome: half win, half push. EV at 2.00 is +0.5 units per unit staked.
-    result = evaluate_two_sides(0.5, 0.0, 2.0, 2.0, min_edge=0, min_ev=0)
+    result = evaluate_two_sides(0.5, 0.0, 2.0, 2.0, min_edge=0, min_ev=0, push_probability=0.5)
     home = result["sides"][0]
     assert home["expected_value"] == pytest.approx(0.5)

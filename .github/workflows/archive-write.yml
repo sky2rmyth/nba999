@@ -60,6 +60,10 @@ jobs:
           echo "match_code=$CODE" >> "$GITHUB_OUTPUT"
           echo "Archived $KIND record for $SPORT: $CODE"
       - name: Commit archive
+        env:
+          SPORT: ${{ inputs.sport }}
+          KIND: ${{ inputs.kind }}
+          COMMIT_CODE: ${{ steps.write.outputs.match_code }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,6 +71,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No archive changes to commit."
           else
-            git commit -m "archive: ${{ inputs.sport }} ${{ inputs.kind }} ${{ steps.write.outputs.match_code }}"
+            git commit -m "archive: $SPORT $KIND $COMMIT_CODE"
             git push
           fi

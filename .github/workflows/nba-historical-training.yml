@@ -1,0 +1,62 @@
+name: NBA Historical Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      first_season:
+        description: First season start year
+        required: true
+        default: "2015"
+        type: string
+      last_season:
+        description: Last season start year
+        required: true
+        default: "2026"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-historical-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install training dependencies
+        run: pip install -r requirements.txt
+        working-directory: nba-quant-system-v10
+      - name: Download completed games and train score baseline
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          BALLDONTLIE_CBA_API_KEY: ${{ secrets.BALLDONTLIE_CBA_API_KEY }}
+        run: >
+          python -m app.train_history
+          --sport nba
+          --first-season "${{ inputs.first_season }}"
+          --last-season "${{ inputs.last_season }}"
+          --request-delay 1.0
+        working-directory: nba-quant-system-v10
+      - name: Commit dataset, model and metrics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nba-quant-system-v10/data/training nba-quant-system-v10/models
+          git commit -m "train: NBA historical score baseline" || echo "No new training output"
+          git push
+      - name: Upload model artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nba-score-model
+          path: |
+            nba-quant-system-v10/models/score_model.joblib
+            nba-quant-system-v10/models/training_metrics.json
+          retention-days: 90

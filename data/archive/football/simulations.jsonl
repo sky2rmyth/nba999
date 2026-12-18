@@ -1,0 +1,1 @@
+{"match_code":"FB-00000001","sport":"FOOTBALL","model_version":"FOOTBALL-V9-baseline","simulation_status":"NOT_EXECUTED","method":"Poisson scoreline baseline calculations","runs":0,"parameters":{"home_lambda":1.75,"away_lambda":0.85,"total_line":2.75,"asian_home_line":-0.75},"note":"此前对话曾出现20万次模拟的表述，但本场没有可核验的实际模拟执行记录，因此归档时明确记为未执行；上述概率属于理论基线估算。"}

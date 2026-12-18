@@ -5,6 +5,7 @@ import uuid
 from typing import Any
 from .dataset_store import FootballDatasetStore
 from .consensus import aggregate_market_consensus
+from .competition import model_route
 from .decision import evaluate_1x2,evaluate_asian_handicap,evaluate_total,evaluate_two_way
 from .history import fit_football_history
 from .market_simulation import simulate_football
@@ -18,7 +19,21 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                             min_edge: float=.02,min_ev: float=.01,
                             raw_page_content: str|None=None,code_commit: str|None=None):
     snap=validate_page_snapshot(snapshot_payload)
-    fitted=fit_football_history(historical_games,snap.event_time,min_team_games)
+    classification=snap.competition_classification
+    route=model_route(classification,season=snap.season,stage=snap.stage,leg=snap.leg)
+    store=FootballDatasetStore(database_path)
+    store.save_snapshot(snap.to_dict(),raw_page_content)
+    if route["status"]=="HOLD":
+        return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
+                "competition":classification,"model_route":route,"status":"HOLD",
+                "reason":"unknown competition; archived without generating a prediction",
+                "results":[],"archive_counts":store.counts()}
+    matching_history=[g for g in historical_games if g.get("competition_id")==classification["competition_id"]]
+    if not matching_history:
+        return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
+                "competition":classification,"model_route":{"status":"HOLD","reason":"no historical rows for this exact competition_id"},
+                "status":"HOLD","results":[],"archive_counts":store.counts()}
+    fitted=fit_football_history(matching_history,snap.event_time,min_team_games)
     if snap.home_team not in fitted["profiles"] or snap.away_team not in fitted["profiles"]:
         raise ValueError("home/away team missing from fitted pre-kickoff history")
     params=estimate_goal_parameters(fitted["profiles"][snap.home_team],
@@ -64,7 +79,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         results.append({"market":market.market,"status":"SAVED","selection":pred["selection"],
                         "prediction_id":pred["prediction_id"],"evaluation":evaluation})
     return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
-            "model_version":model_version,"historical_fit":{"game_count":fitted["historical_game_count"],
+            "model_version":model_version,"competition":classification,"model_route":route,"status":"READY_BASELINE","historical_fit":{"game_count":fitted["historical_game_count"],
             "excluded_future_games":fitted["excluded_future_games"],"as_of":fitted["as_of"]},
             "simulation":sim,"cross_book_consensus":aggregate_market_consensus([m.__dict__ for m in snap.markets]),
             "results":results,"archive_counts":store.counts()}

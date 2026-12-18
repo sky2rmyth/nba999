@@ -38,7 +38,19 @@ def fetch_games(sport, first, last, delay):
         while True:
             params=[("per_page",100),("seasons[]",season)]
             if cursor is not None: params.append(("cursor",cursor))
-            r=s.get(API[sport],params=params,timeout=45)
+            r=None
+            for attempt in range(8):
+                candidate=s.get(API[sport],params=params,timeout=45)
+                if candidate.status_code == 429:
+                    retry_after=candidate.headers.get("Retry-After")
+                    wait=float(retry_after) if retry_after and retry_after.replace(".","",1).isdigit() else max(delay, 15.0*(attempt+1))
+                    print(f"Rate limited on {sport.upper()} season {season}; waiting {wait:.1f}s")
+                    time.sleep(wait)
+                    continue
+                r=candidate
+                break
+            if r is None:
+                raise RuntimeError(f"{sport.upper()} API remained rate-limited after 8 retries")
             if r.status_code in (401,403):
                 raise RuntimeError(f"{sport.upper()} API access denied (HTTP {r.status_code}); check key/league plan")
             r.raise_for_status(); data=r.json()

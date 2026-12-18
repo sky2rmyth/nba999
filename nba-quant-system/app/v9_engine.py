@@ -8,7 +8,7 @@ class NBAInput:
     expected_home_points: float
     expected_away_points: float
     total_line: float
-    home_spread: float  # market handicap attached to HOME team; home -5.5 => -5.5
+    home_spread: float  # NORMALIZED home handicap; +5.5 means home receives 5.5, -5.5 means home gives 5.5. Convert Titan007 raw NBA line by negating it.
     runs: int = 100_000
     seed: int = 9
 
@@ -29,6 +29,7 @@ def simulate(data: NBAInput) -> dict:
         total, margin = h + a, h - a
         totals.append(total); margins.append(margin)
         over += total > data.total_line
+        # Positive normalized home handicap means the home team receives points.
         home_cover += margin + data.home_spread > 0
         home_win += margin > 0
     p_over = over / data.runs

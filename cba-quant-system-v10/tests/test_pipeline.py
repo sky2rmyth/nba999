@@ -75,7 +75,7 @@ def test_pipeline_can_fit_only_pre_event_history(tmp_path):
             "home_possessions": 90, "away_possessions": 92,
         })
     data = snapshot()
-    data["event_time"] = "2026-12-07T19:35:00+08:00"
+    data["event_time"] = "2026-12-07T11:00:00+08:00"
     result = run_cba_prediction_from_history(
         data, games, database_path=str(tmp_path / "history-cba.sqlite"),
         min_team_games=5, n_simulations=10_000,

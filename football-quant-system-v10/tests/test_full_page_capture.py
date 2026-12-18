@@ -1,0 +1,17 @@
+from pathlib import Path
+from app.titan007_parser import parse_titan007_football_analysis
+
+def test_full_browser_captured_football_table_extracts_all_bookmakers():
+    page = (Path(__file__).parent / "fixtures" / "titan007_2993909_odds_table.html").read_text(encoding="utf-8")
+    p = parse_titan007_football_analysis(page, event_id="2993909",
+        source_url="https://zq.titan007.com/analysis/2993909sb.htm",
+        captured_at="2026-12-18T16:47:00+08:00",
+        snapshot_id="titan007-football-2993909-full-table-test")
+    companies = {m["source_company"] for m in p["markets"]}
+    assert len(companies) == 15
+    assert len(p["markets"]) == 90
+    assert sum(m["market"] == "1x2" for m in p["markets"]) == 30
+    assert sum(m["market"] == "asian_handicap" for m in p["markets"]) == 30
+    assert sum(m["market"] == "total" for m in p["markets"]) == 30
+    assert all(m["direction_verified"] is False for m in p["markets"] if m["market"] == "asian_handicap")
+    assert "historical_results_not_extracted" in p["missing_fields"]

@@ -15,6 +15,18 @@ class NormalizerTests(unittest.TestCase):
         self.assertEqual(parse_asian_handicap_line("一/球半"), 1.25)
     def test_split_total(self):
         self.assertEqual(normalize_total_line("2.5/3"), (2.75, "2.5/3"))
+    def test_convert_chinese_home_handicap(self):
+        row = convert_handicap(
+            "TestBook", "半/一", 0.90, 1.00, quoted_team="home",
+            direction_verified=True, phase="current"
+        )
+        self.assertEqual(row["home_line"], -0.75)
+    def test_away_quoted_side_inverts(self):
+        row = convert_handicap(
+            "TestBook", "半/一", 0.90, 1.00, quoted_team="away",
+            direction_verified=True, phase="current"
+        )
+        self.assertEqual(row["home_line"], 0.75)
     def test_audit_metadata(self):
         row = convert_handicap("Book", -0.75, 1.9, 1.95, quoted_team="home",
                                direction_verified=True, phase="current")

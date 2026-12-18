@@ -20,6 +20,7 @@ class MarketSnapshot:
     source_label: str | None = None
     period: str = "full_game"
     timing: str = "live"
+    direction_verified: bool = False
 
 
 @dataclass(frozen=True)
@@ -81,12 +82,16 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
         timing = str(item.get("timing", "live")).lower()
         if timing not in {"opening", "live", "closing"}:
             raise SnapshotError("timing must be opening, live or closing")
+        verified = item.get("direction_verified", False)
+        if not isinstance(verified, bool):
+            raise SnapshotError("direction_verified must be a boolean")
         markets.append(MarketSnapshot(
             market=market, line=float(item["line"]),
             home_odds=item.get("home_odds"), away_odds=item.get("away_odds"),
             over_odds=item.get("over_odds"), under_odds=item.get("under_odds"),
             source_label=item.get("source_label"),
-            period=str(item.get("period", "full_game")), timing=timing))
+            period=str(item.get("period", "full_game")), timing=timing,
+            direction_verified=verified))
     return PageSnapshot(
         snapshot_id=str(payload["snapshot_id"]), sport="cba",
         competition=str(payload["competition"]), event_id=str(payload["event_id"]),

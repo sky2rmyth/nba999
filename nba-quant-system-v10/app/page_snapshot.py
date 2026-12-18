@@ -79,16 +79,22 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             odd = item.get(key)
             if odd is not None and float(odd) <= 1.0:
                 raise SnapshotError("decimal odds must be greater than 1.0")
+        timing = str(item.get("timing", "live")).lower()
+        if timing not in {"opening", "live", "closing"}:
+            raise SnapshotError("timing must be opening, live or closing")
+        verified = item.get("direction_verified", False)
+        if not isinstance(verified, bool):
+            raise SnapshotError("direction_verified must be a boolean")
         markets.append(MarketSnapshot(
             market=market, line=float(item["line"]),
             home_odds=item.get("home_odds"), away_odds=item.get("away_odds"),
             over_odds=item.get("over_odds"), under_odds=item.get("under_odds"),
-            direction_verified=bool(item.get("direction_verified", False)),
+            direction_verified=verified,
             source_label=item.get("source_label"), source_company=item.get("source_company"),
             raw_line=None if item.get("raw_line") is None else float(item["raw_line"]),
             source_row=tuple(item.get("source_row", ())),
             period=str(item.get("period", "full_game")),
-            timing=str(item.get("timing", "live"))))
+            timing=timing))
     return PageSnapshot(
         snapshot_id=str(payload["snapshot_id"]), sport=sport,
         competition=str(payload["competition"]), event_id=str(payload["event_id"]),

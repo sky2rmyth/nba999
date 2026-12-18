@@ -36,6 +36,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p nba-quant-system-v10/data/market-history
           git add nba-quant-system-v10/data/market-history
           if git diff --cached --quiet; then echo "Ledger already up to date."; exit 0; fi
           git commit -m "Append NBA page captures to market history ledger"

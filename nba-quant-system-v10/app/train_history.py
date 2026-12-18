@@ -1,0 +1,119 @@
+"""Chronological score-only training from completed BALLDONTLIE games."""
+from __future__ import annotations
+import argparse, json, math, os, time
+from collections import defaultdict, deque
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+import joblib, numpy as np, requests
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+ROOT = Path(__file__).resolve().parents[1]
+FEATURES = ["home_pf5","home_pa5","home_pf10","home_pa10","home_win10","home_rest","home_games",
+            "away_pf5","away_pa5","away_pf10","away_pa10","away_win10","away_rest","away_games",
+            "form_pf_diff5","form_pa_diff5","form_win_diff10"]
+API = {"nba":"https://api.balldontlie.io/nba/v1/games","cba":"https://api.balldontlie.io/cba/v1/games"}
+
+def game_time(g):
+    v=g.get("datetime") or g.get("date")
+    if not v: raise ValueError(f"game {g.get('id')} has no date")
+    if len(v)==10: v += "T00:00:00+00:00"
+    return datetime.fromisoformat(v.replace("Z","+00:00"))
+
+def final(g):
+    return str(g.get("status","")).strip().lower() in {"final","completed","complete","finished"} and g.get("home_team_score") is not None and g.get("visitor_team_score") is not None
+
+def team_name(t):
+    if isinstance(t,dict): return str(t.get("full_name") or t.get("name") or t.get("abbreviation") or t.get("id"))
+    return str(t)
+
+def fetch_games(sport, first, last, delay):
+    key=(os.getenv("BALLDONTLIE_CBA_API_KEY") if sport=="cba" else None) or os.getenv("BALLDONTLIE_API_KEY")
+    if not key: raise RuntimeError("Missing BALLDONTLIE_API_KEY (or BALLDONTLIE_CBA_API_KEY)")
+    s=requests.Session(); s.headers.update({"Authorization":key})
+    games={}
+    for season in range(first,last+1):
+        cursor=None
+        while True:
+            params=[("per_page",100),("seasons[]",season)]
+            if cursor is not None: params.append(("cursor",cursor))
+            r=s.get(API[sport],params=params,timeout=45)
+            if r.status_code in (401,403):
+                raise RuntimeError(f"{sport.upper()} API access denied (HTTP {r.status_code}); check key/league plan")
+            r.raise_for_status(); data=r.json()
+            for g in data.get("data",[]):
+                if final(g): games[str(g["id"])]=g
+            cursor=(data.get("meta") or {}).get("next_cursor")
+            if not cursor: break
+            time.sleep(max(0,delay))
+        print(f"{sport.upper()} season {season}: unique completed games={len(games)}")
+    return sorted(games.values(),key=game_time)
+
+def make_examples(games):
+    hist=defaultdict(lambda:deque(maxlen=10)); last={}
+    X=[]; yh=[]; ya=[]; dates=[]; rows=[]
+    def form(team,when):
+        h=list(hist[team])
+        if len(h)<5:return None
+        a=h[-5:]; b=h[-10:]
+        rest=(when.date()-last[team].date()).days if team in last else 7
+        return {"pf5":float(np.mean([x["pf"] for x in a])),"pa5":float(np.mean([x["pa"] for x in a])),
+                "pf10":float(np.mean([x["pf"] for x in b])),"pa10":float(np.mean([x["pa"] for x in b])),
+                "win10":float(np.mean([x["win"] for x in b])),"rest":float(min(max(rest,0),7)),"games":float(len(h))}
+    for g in sorted(games,key=game_time):
+        dt=game_time(g); home=team_name(g.get("home_team")); away=team_name(g.get("visitor_team"))
+        if not home or not away or home==away: continue
+        hs=float(g["home_team_score"]); aws=float(g["visitor_team_score"])
+        hf=form(home,dt); af=form(away,dt)
+        if hf and af:
+            X.append([hf["pf5"],hf["pa5"],hf["pf10"],hf["pa10"],hf["win10"],hf["rest"],hf["games"],
+                      af["pf5"],af["pa5"],af["pf10"],af["pa10"],af["win10"],af["rest"],af["games"],
+                      hf["pf5"]-af["pf5"],hf["pa5"]-af["pa5"],hf["win10"]-af["win10"]])
+            yh.append(hs); ya.append(aws); dates.append(dt.isoformat())
+            rows.append({"game_id":g.get("id"),"date":dt.isoformat(),"home_team":home,"away_team":away,
+                         "home_score":hs,"away_score":aws,"season":g.get("season"),"season_type":g.get("season_type")})
+        hist[home].append({"pf":hs,"pa":aws,"win":float(hs>aws)})
+        hist[away].append({"pf":aws,"pa":hs,"win":float(aws>hs)})
+        last[home]=dt; last[away]=dt
+    return X,yh,ya,dates,rows
+
+def fit(X,y,cut):
+    m=HistGradientBoostingRegressor(max_iter=250,learning_rate=.05,max_leaf_nodes=15,l2_regularization=2,random_state=42)
+    m.fit(X[:cut],y[:cut]); p=m.predict(X[cut:]); actual=y[cut:]
+    return m,{"mae":float(mean_absolute_error(actual,p)),"rmse":float(math.sqrt(mean_squared_error(actual,p))),
+              "r2":float(r2_score(actual,p)) if len(actual)>1 else None,"test_samples":int(len(actual))}
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--sport",choices=("nba","cba"),required=True)
+    ap.add_argument("--first-season",type=int,default=2015); ap.add_argument("--last-season",type=int,default=2026)
+    ap.add_argument("--request-delay",type=float,default=1.0); a=ap.parse_args()
+    games=fetch_games(a.sport,a.first_season,a.last_season,a.request_delay)
+    X,yh,ya,dates,rows=make_examples(games)
+    if len(X)<150: raise RuntimeError(f"Only {len(X)} usable rows; need >=150 for a first training run")
+    X=np.asarray(X,float); yh=np.asarray(yh,float); ya=np.asarray(ya,float); n=len(X); hold=int(n*.8)
+    if hold<100 or n-hold<30: raise RuntimeError("Not enough data for chronological holdout")
+    folds=[]
+    for train_fraction in (.55,.65,.75):
+        cut=int(hold*train_fraction/.8); end=min(hold,cut+max(1,int(n*.08)))
+        if cut>=80 and end>cut:
+            _,hm=fit(X[:end],yh[:end],cut); _,am=fit(X[:end],ya[:end],cut)
+            folds.append({"train_samples":cut,"validation_samples":end-cut,"home":hm,"away":am})
+    hm,hmx=fit(X,yh,hold); am,amx=fit(X,ya,hold)
+    data=ROOT/"data"/"training"; models=ROOT/"models"; data.mkdir(parents=True,exist_ok=True); models.mkdir(parents=True,exist_ok=True)
+    with (data/"games.jsonl").open("w",encoding="utf-8") as f:
+        for row in rows:f.write(json.dumps(row,ensure_ascii=False)+"\n")
+    bundle={"sport":a.sport,"model_version":a.sport.upper()+"-SCORE-V1","features":FEATURES,
+            "home_score_model":hm,"away_score_model":am,"training_samples":n,"first_event":dates[0],"last_event":dates[-1],
+            "source":"BALLDONTLIE completed games API","market_labels_available":False}
+    joblib.dump(bundle,models/"score_model.joblib")
+    metrics={"sport":a.sport,"model_version":bundle["model_version"],"source":bundle["source"],
+             "api_games_fetched":len(games),"usable_pregame_rows":n,"first_event":dates[0],"last_event":dates[-1],
+             "feature_count":len(FEATURES),"target":["home_score","away_score"],"market_labels_available":False,
+             "walk_forward_folds":folds,"final_holdout":{"train_samples":hold,"test_samples":n-hold,"home_score":hmx,"away_score":amx},
+             "status":"TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED","created_at":datetime.now(timezone.utc).isoformat(),
+             "limitations":["No historical odds labels: no ATS/total betting probabilities or ROI claims.","Features use only games completed before each tip-off."]}
+    (models/"training_metrics.json").write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(metrics,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()

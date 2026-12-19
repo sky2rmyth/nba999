@@ -1,6 +1,12 @@
 name: NBA Historical Training
 
 on:
+  push:
+    branches:
+      - v10/nba-independent
+    paths:
+      - "nba-quant-system-v10/app/train_history.py"
+      - ".github/workflows/nba-historical-training.yml"
   workflow_dispatch:
     inputs:
       first_season:

@@ -154,6 +154,16 @@ def run_nba_prediction_from_history(
         # The available training labels are final scores only, not historical odds.
         # Preserve the model's diagnostic candidate, but block betting recommendations.
         candidate = evaluation["decision"]
+        if candidate == "NO_BET":
+            sides = evaluation.get("sides", [])
+            if sides:
+                candidate = max(
+                    sides,
+                    key=lambda side: (
+                        side.get("conditional_probability", side.get("probability", 0.0)),
+                        side.get("probability", 0.0),
+                    ),
+                )["selection"]
         selection = "NO_BET"
         reason = (
             "BASELINE_HOLD: score-only model has no historical spread/total odds labels "

@@ -29,3 +29,8 @@ The importer marks unknown source licensing as `not_verified`. Do not use such d
 - This is a useful first real sample, but it is **not enough** to calibrate CBA spread/total probabilities, compare bookmakers or claim ROI. The ten historical games are highly correlated by team pair and span different dates/seasons.
 - Keep the 44 opening/live observations as prospective snapshots. Do not relabel live as closing. The ten historical lines may be used for settlement/line-direction QA, but not price-based ROI or a league-wide calibration set.
 - Current CBA completed-game cache is score-oriented; verified player-level box scores and possessions have not yet been imported. The new CSV importer is ready, but the repository does not yet contain a broad, licensed CBA box-score dataset.
+
+## Additional free-source checks
+- BALLDONTLIE's CBA API offers some free-account access, but its published docs place per-game player box scores at the GOAT tier. That paid player-stat endpoint is excluded from this free-only build. Do not treat the free account as free player-box access.
+- CBA's official 2022-23 domestic-player whitepaper is a public reference for registered-player profiles and selected testing/career information, but it is not a historical per-game box-score feed and cannot produce RAPM or game-level Four Factors.
+- Current decision: use official game-page exports when available and preserve the source URL/license metadata; no paid API and no encrypted-endpoint automation.

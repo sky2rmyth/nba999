@@ -31,7 +31,7 @@ def validate_game_list(payload):
         if not start: continue
         rows.append({"game_id":int(game["game_id"]),"competition":str(game.get("competition") or "CBA"),
           "start_time":start.isoformat(),"home":str(game.get("home") or ""),"away":str(game.get("away") or ""),
-          "archived":False,"discovered_at":iso_now()})
+          "discovered_at":iso_now()})
     return rows
 
 def is_archived(payload):

@@ -31,7 +31,7 @@ def test_cba_history_rejects_other_sports_and_future_rows():
 def test_cba_candidate_benchmark():
     x=np.arange(240,dtype=float).reshape(80,3)/10
     y=x[:,0]-x[:,1]
-    result=compare_score_regressors(x,y+100,y+95,60)
+    result=compare_score_regressors(x,y+100,y+95,64)
     assert result["protocol"]=="chronological_holdout_plus_three_expanding_forward_folds"
     assert len(result["results"])==4
     assert len(result["forward_folds"])==3

@@ -110,3 +110,65 @@ def compare_score_regressors(x, y_home, y_away, train_end: int) -> dict[str, Any
             }
     return {"protocol": "chronological_holdout_no_shuffle", "results": report,
             "promotion_rule": "candidate must improve both score MAE and RMSE on repeated forward folds; score metrics alone do not validate spread/total betting."}
+
+
+def build_pregame_score_examples(games):
+    """Create score targets and 17 rolling features; identical timestamps are batch-isolated."""
+    from collections import defaultdict, deque
+    from datetime import timezone
+    history = defaultdict(lambda: deque(maxlen=10))
+    last = {}
+    grouped = defaultdict(list)
+    for game in games:
+        when = game.get("datetime") or game.get("date")
+        if not when:
+            continue
+        dt = __import__("datetime").datetime.fromisoformat(str(when).replace("Z","+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        grouped[dt].append(game)
+    x_rows, home_targets, away_targets, dates = [], [], [], []
+    for dt in sorted(grouped):
+        batch = grouped[dt]
+        pending = []
+        for game in batch:
+            home = str(game.get("home_team") or "")
+            away = str(game.get("visitor_team") or game.get("away_team") or "")
+            if not home or not away or home == away:
+                continue
+            if game.get("home_team_score") is None or game.get("visitor_team_score") is None:
+                continue
+            def form(team):
+                rows = list(history[team])
+                if len(rows) < 5:
+                    return None
+                recent5, recent10 = rows[-5:], rows[-10:]
+                rest = (dt.date() - last[team].date()).days if team in last else 7
+                return {
+                    "pf5": float(np.mean([r["pf"] for r in recent5])),
+                    "pa5": float(np.mean([r["pa"] for r in recent5])),
+                    "pf10": float(np.mean([r["pf"] for r in recent10])),
+                    "pa10": float(np.mean([r["pa"] for r in recent10])),
+                    "win10": float(np.mean([r["win"] for r in recent10])),
+                    "rest": float(min(max(rest,0),7)),
+                    "games": float(len(rows)),
+                }
+            hf, af = form(home), form(away)
+            hs, aws = float(game["home_team_score"]), float(game["visitor_team_score"])
+            if hf and af:
+                values = [hf["pf5"],hf["pa5"],hf["pf10"],hf["pa10"],hf["win10"],hf["rest"],hf["games"],
+                          af["pf5"],af["pa5"],af["pf10"],af["pa10"],af["win10"],af["rest"],af["games"],
+                          hf["pf5"]-af["pf5"],hf["pa5"]-af["pa5"],hf["win10"]-af["win10"]]
+                pending.append((values,hs,aws))
+            pending.append((None,home,away,hs,aws))
+        for item in pending:
+            if item[0] is not None:
+                values,hs,aws=item
+                x_rows.append(values); home_targets.append(hs); away_targets.append(aws); dates.append(dt.isoformat())
+        for item in pending:
+            if item[0] is None:
+                _,home,away,hs,aws=item
+                history[home].append({"pf":hs,"pa":aws,"win":float(hs>aws)})
+                history[away].append({"pf":aws,"pa":hs,"win":float(aws>hs)})
+                last[home]=dt; last[away]=dt
+    return np.asarray(x_rows,dtype=float),np.asarray(home_targets,dtype=float),np.asarray(away_targets,dtype=float),dates

@@ -43,3 +43,13 @@ def test_probability_quality_rejects_invalid_probabilities():
     from app.calibrate_free_odds_backtest import probability_quality
     with pytest.raises(ValueError):
         probability_quality([1.2, 0.4], [1, 0])
+
+def test_flat_stake_roi_reports_bootstrap_interval():
+    from app.calibrate_free_odds_backtest import add, finish
+    acc={"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0}
+    for value in [0.5,-1.0,0.9,-1.0]*10:
+        add(acc,value)
+    report=finish(acc)
+    assert report["bets"]==40
+    assert len(report["flat_stake_roi_95_ci"])==2
+    assert report["flat_stake_roi_95_ci"][0] <= report["flat_stake_roi"] <= report["flat_stake_roi_95_ci"][1]

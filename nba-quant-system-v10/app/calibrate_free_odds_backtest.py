@@ -159,7 +159,10 @@ def main():
               "calibrated_expected_value":max(evh,eva) if market!="Totals" else max(evo,evu),
               "actual_profit_units":profit,"raw_model_profit_units":float(r["actual_profit_units"]),
               "market_favourite_profit_units":float(r["market_favourite_profit_units"])})
-        labels_arr=np.asarray(labels,float); raw_arr=np.asarray(raw_probs,float); cal_arr=np.asarray(cal_probs,float)
+        valid=[i for i,y in enumerate(labels) if y is not None]
+        labels_arr=np.asarray([labels[i] for i in valid],float)
+        raw_arr=np.asarray([raw_probs[i] for i in valid],float)
+        cal_arr=np.asarray([cal_probs[i] for i in valid],float)
         report["markets"][market]={
           "calibration_rows":len(train),"test_rows":len(test),
           "calibrator":{"type":"Platt logistic","slope":float(cal.coef_[0][0]),"intercept":float(cal.intercept_[0])},

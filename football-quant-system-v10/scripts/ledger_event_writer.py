@@ -92,7 +92,7 @@ def settle_result(result: dict, root: Path) -> dict:
     settle_dir = root / "data" / "events" / "settlements"
     settle_dir.mkdir(parents=True, exist_ok=True)
     created = []
-    if not pred_dir.exists(): return {"matched": 0, "created": 0, "reason": "no prediction events directory"}
+    pred_dir.mkdir(parents=True, exist_ok=True)
     for path in sorted(pred_dir.glob("*.json")):
         pred = json.loads(path.read_text(encoding="utf-8"))
         if not _match(pred, result): continue

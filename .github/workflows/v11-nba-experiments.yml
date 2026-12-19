@@ -4,7 +4,7 @@ on:
     branches: [v11/nba-experiments]
   pull_request:
     branches: [v11/nba-experiments]
-  workflow_dispatch:
+  schedule:\n    - cron: '30 2 * * *'\n  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,6 +20,13 @@ jobs:
           cache-dependency-path: nba-quant-system-v10/requirements.txt
       - run: pip install -r requirements.txt
       - run: PYTHONPATH=. pytest -q
+      - name: Run NBA V11 feedback shadow learning
+        run: PYTHONPATH=. python -m app.feedback_learning --date "$(date -u -d 'yesterday' +%F)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-v11-feedback-shadow
+          path: nba-quant-system-v10/data/training/v11-feedback-shadow-*.json
+          if-no-files-found: error
       - run: PYTHONPATH=. python -m app.run_v11_bakeoff
       - uses: actions/upload-artifact@v4
         with:

@@ -10,6 +10,8 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+SPORT_NAME = "nba"
 FEATURES = ["home_pf5","home_pa5","home_pf10","home_pa10","home_win10","home_rest","home_games",
             "away_pf5","away_pa5","away_pf10","away_pa10","away_win10","away_rest","away_games",
             "form_pf_diff5","form_pa_diff5","form_win_diff10"]
@@ -130,6 +132,33 @@ def load_analysis_feedback_pool():
     }
 
 
+
+def load_error_analysis_pool():
+    """Load prior prediction-error reviews as diagnostics, never as pregame features."""
+    path = DATA_DIR / "training" / "error-analysis-2026-12-18.jsonl"
+    rows, malformed = [], 0
+    if path.exists():
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                    if row.get("sport") == SPORT_NAME:
+                        rows.append(row)
+                except json.JSONDecodeError:
+                    malformed += 1
+    return {
+        "file": path.name,
+        "record_count": len(rows),
+        "market_counts": {market: sum(r.get("market") == market for r in rows)
+                          for market in sorted({r.get("market") for r in rows if r.get("market")})},
+        "root_cause_confirmed_count": sum(r.get("root_cause") not in (None, "undetermined") for r in rows),
+        "malformed_lines": malformed,
+        "usage": "postgame diagnostic and future model-improvement evidence only; never a pregame feature or direct score-model label"
+    }
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--sport",choices=("nba","cba"),required=True)
@@ -158,6 +187,7 @@ def main():
              "api_games_fetched":len(games),"usable_pregame_rows":n,"first_event":dates[0],"last_event":dates[-1],
              "feature_count":len(FEATURES),"target":["home_score","away_score"],"market_labels_available":False,
              "analysis_feedback_pool":load_analysis_feedback_pool(),
+             "error_analysis_pool":load_error_analysis_pool(),
              "walk_forward_folds":folds,"final_holdout":{"train_samples":hold,"test_samples":n-hold,"home_score":hmx,"away_score":amx},
              "status":"TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED","created_at":datetime.now(timezone.utc).isoformat(),
              "limitations":["No historical odds labels: no ATS/total betting probabilities or ROI claims.","Features use only games completed before each tip-off."]}

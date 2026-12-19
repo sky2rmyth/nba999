@@ -141,7 +141,7 @@ def run_nba_prediction_from_history(
         now = datetime.now(timezone.utc).isoformat()
         prediction = {
             "prediction_id": prediction_id, "snapshot_id": snapshot.snapshot_id,
-            "sport": "nba", "model_name": "NBA-V10-independent",
+            "sport": "nba", "model_name": "NBA-V11-independent",
             "model_version": model_version, "code_commit": code_commit,
             "market": market.market, "selection": selection, "line": market.line,
             "direction_verified": direction_verified,
@@ -161,6 +161,9 @@ def run_nba_prediction_from_history(
                 "score_correlation": corr,
             },
             "market_source_label": market.source_label,
+            "model_audit": {"fit_metrics": fit_metrics, "feature_audit": feature_audit,
+                            "training_rows": int(len(x_rows)), "feature_count": int(x.shape[1]),
+                            "feature_contract": "17 rolling score features + home Elo + away Elo + Elo home-win probability"},
         }
         store.save_prediction(prediction)
         results.append({
@@ -212,6 +215,9 @@ def run_nba_prediction_from_history(
                 "expected_home_score": expected_home, "expected_away_score": expected_away,
                 "home_score_std": home_std, "away_score_std": away_std, "score_correlation": corr},
             "market_source_label": "model-derived-no-moneyline-price",
+            "model_audit": {"fit_metrics": fit_metrics, "feature_audit": feature_audit,
+                            "training_rows": int(len(x_rows)), "feature_count": int(x.shape[1]),
+                            "feature_contract": "17 rolling score features + home Elo + away Elo + Elo home-win probability"},
         })
         results.append({"market": "moneyline", "status": "DIRECTIONAL_LEAN_ONLY",
             "prediction_id": winner_id, "selection": winner_side, "recommendation_status": "DIRECTIONAL_LEAN_ONLY",

@@ -34,3 +34,6 @@ The importer marks unknown source licensing as `not_verified`. Do not use such d
 - BALLDONTLIE's CBA API offers some free-account access, but its published docs place per-game player box scores at the GOAT tier. That paid player-stat endpoint is excluded from this free-only build. Do not treat the free account as free player-box access.
 - CBA's official 2022-23 domestic-player whitepaper is a public reference for registered-player profiles and selected testing/career information, but it is not a historical per-game box-score feed and cannot produce RAPM or game-level Four Factors.
 - Current decision: use official game-page exports when available and preserve the source URL/license metadata; no paid API and no encrypted-endpoint automation.
+
+### Player-level CBA box-score import
+`app/import_cba_player_boxscores.py` accepts manually exported per-player game rows (player ID, minutes in seconds, points, shooting attempts/makes, rebounds, turnovers and optional plus-minus). It preserves null optional stats, calculates eFG% and TS% only when denominators exist, and requires source URL/license metadata. It does not infer lineup stints from player box scores; RAPM requires actual on-court lineup stints and possession-level point segments.

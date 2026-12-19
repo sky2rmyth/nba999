@@ -61,10 +61,6 @@ def run_cba_prediction(
             results.append({"market": "moneyline", "status": "SKIPPED",
                             "reason": "both home and away moneyline odds are required"})
             continue
-        if market.market == "spread" and not market.direction_verified:
-            results.append({"market": "spread", "status": "SKIPPED",
-                            "reason": "handicap direction is not verified"})
-            continue
         if market.market == "spread" and (market.home_odds is None or market.away_odds is None):
             results.append({"market": "spread", "status": "SKIPPED",
                             "reason": "both home and away odds are required"})

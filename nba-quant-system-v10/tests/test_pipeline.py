@@ -51,7 +51,8 @@ def test_nba_pipeline_simulates_both_markets_and_archives_as_hold(tmp_path):
     assert result["historical_fit"]["excluded_future_games"] == 1
     assert result["archive_counts"] == {"snapshots": 1, "predictions": 2, "settlements": 0}
     assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
-    assert all(x["selection"] == "NO_BET" for x in result["results"])
+    assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
+    assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert all(x["simulation"]["simulation_count"] == 10_000 for x in result["results"])
     assert result["results"][0]["simulation"]["spread_line_parts"] == [-5.0, -4.5]
     assert result["results"][1]["simulation"]["total_line_parts"] == [220.0, 220.5]
@@ -78,5 +79,5 @@ def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):
     ml = next(x for x in result["results"] if x["market"] == "moneyline")
     assert ml["status"] == "BASELINE_HOLD"
     assert ml["selection"] == "NO_BET"
-    assert ml["diagnostic_candidate"] in {"HOME", "AWAY", "NO_BET"}
+    assert ml["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["archive_counts"]["predictions"] == 3

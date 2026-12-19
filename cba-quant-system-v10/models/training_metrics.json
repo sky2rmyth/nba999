@@ -2,9 +2,9 @@
   "sport": "cba",
   "model_version": "CBA-SCORE-V1",
   "source": "BALLDONTLIE completed games API",
-  "api_games_fetched": 5192,
-  "usable_pregame_rows": 5137,
-  "first_event": "2016-01-19T11:35:00+00:00",
+  "api_games_fetched": 5137,
+  "usable_pregame_rows": 5082,
+  "first_event": "2016-01-31T11:35:00+00:00",
   "last_event": "2026-12-18T12:00:00+00:00",
   "feature_count": 17,
   "target": [
@@ -38,81 +38,81 @@
   },
   "walk_forward_folds": [
     {
-      "train_samples": 2824,
-      "validation_samples": 410,
+      "train_samples": 2794,
+      "validation_samples": 406,
       "home": {
-        "mae": 12.198855456731126,
-        "rmse": 17.201362059267893,
-        "residual_std": 17.113003048012636,
-        "r2": 0.10651988725832928,
-        "test_samples": 410
+        "mae": 12.517734094016697,
+        "rmse": 17.957380752884703,
+        "residual_std": 17.80471521282914,
+        "r2": 0.10072853081674882,
+        "test_samples": 406
       },
       "away": {
-        "mae": 12.02321126100369,
-        "rmse": 16.81527235724885,
-        "residual_std": 16.83031013144719,
-        "r2": 0.1601564826015679,
-        "test_samples": 410
+        "mae": 12.34848119148869,
+        "rmse": 17.66888677425718,
+        "residual_std": 17.660086387704123,
+        "r2": 0.1545458537086457,
+        "test_samples": 406
       }
     },
     {
-      "train_samples": 3338,
-      "validation_samples": 410,
+      "train_samples": 3302,
+      "validation_samples": 406,
       "home": {
-        "mae": 9.98373709633037,
-        "rmse": 12.48055576981007,
-        "residual_std": 12.358201674910488,
-        "r2": 0.10623016024405973,
-        "test_samples": 410
+        "mae": 9.860060035578492,
+        "rmse": 12.342874562781118,
+        "residual_std": 12.21730278476783,
+        "r2": 0.1303089992482691,
+        "test_samples": 406
       },
       "away": {
-        "mae": 10.057780110794807,
-        "rmse": 12.259467394591814,
-        "residual_std": 12.274243291696918,
-        "r2": 0.17930051313396433,
-        "test_samples": 410
+        "mae": 10.070084061706591,
+        "rmse": 12.360717125282182,
+        "residual_std": 12.374832437327303,
+        "r2": 0.17750226123094226,
+        "test_samples": 406
       }
     },
     {
-      "train_samples": 3852,
-      "validation_samples": 257,
+      "train_samples": 3810,
+      "validation_samples": 255,
       "home": {
-        "mae": 12.068827548846741,
-        "rmse": 14.947258370174083,
-        "residual_std": 14.821178133912872,
-        "r2": 0.17000177567631358,
-        "test_samples": 257
+        "mae": 12.414662930743772,
+        "rmse": 15.299761755079494,
+        "residual_std": 15.039989250311466,
+        "r2": 0.16467548382698516,
+        "test_samples": 255
       },
       "away": {
-        "mae": 11.400853907920114,
-        "rmse": 14.145654063415366,
-        "residual_std": 14.17186601292432,
-        "r2": 0.06668667157259212,
-        "test_samples": 257
+        "mae": 10.91548493784386,
+        "rmse": 13.611664483605727,
+        "residual_std": 13.631648981989526,
+        "r2": 0.12602142307120956,
+        "test_samples": 255
       }
     }
   ],
   "final_holdout": {
-    "train_samples": 4109,
-    "test_samples": 1028,
+    "train_samples": 4065,
+    "test_samples": 1017,
     "home_score": {
-      "mae": 10.23898464382619,
-      "rmse": 12.743078870358696,
-      "residual_std": 12.620533854727107,
-      "r2": 0.292888582173673,
-      "test_samples": 1028
+      "mae": 10.155045355123201,
+      "rmse": 12.732849103238998,
+      "residual_std": 12.636333265750535,
+      "r2": 0.2861047960022097,
+      "test_samples": 1017
     },
     "away_score": {
-      "mae": 10.345606117242038,
-      "rmse": 12.853662177036915,
-      "residual_std": 12.42446082212222,
-      "r2": 0.21710630766929562,
-      "test_samples": 1028
+      "mae": 10.455596662205142,
+      "rmse": 12.939700104036582,
+      "residual_std": 12.448959351806906,
+      "r2": 0.20320902406792318,
+      "test_samples": 1017
     },
-    "residual_correlation": 0.3743308371953591
+    "residual_correlation": 0.3678980102609461
   },
   "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
-  "created_at": "2026-12-19T05:41:16.419300+00:00",
+  "created_at": "2026-12-19T05:42:40.143449+00:00",
   "limitations": [
     "No historical odds labels: no ATS/total betting probabilities or ROI claims.",
     "Features use only games completed before each tip-off."

@@ -32,8 +32,37 @@ jobs:
         working-directory: cba-quant-system-v10
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py "$file"; done < <(find data/events/predictions -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
-          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py "$file"; done < <(find data/events/settlements -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+          while IFS= read -r -d '' file; do
+            if python - "$file" <<'PY'
+          import json, sys
+          event = json.load(open(sys.argv[1], encoding="utf-8"))
+          sim = event.get("simulation") or {}
+          required = ("prediction_id", "snapshot_id", "model_version", "market", "selection", "decision")
+          valid = event.get("event_type") == "prediction" and all(event.get(k) is not None for k in required)
+          valid = valid and isinstance(event.get("recommendations"), list) and int(sim.get("runs", 0)) > 0 and sim.get("seed") is not None
+          raise SystemExit(0 if valid else 1)
+          PY
+            then
+              python scripts/ledger_event_writer.py "$file"
+            else
+              echo "Skipping legacy/non-canonical prediction event: $file"
+            fi
+          done < <(find data/events/predictions -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+          while IFS= read -r -d '' file; do
+            if python - "$file" <<'PY'
+          import json, sys
+          event = json.load(open(sys.argv[1], encoding="utf-8"))
+          valid = event.get("event_type") == "settlement"
+          valid = valid and event.get("status") in {"win", "loss", "push", "half_win", "half_loss", "void"}
+          valid = valid and event.get("home_score") is not None and event.get("away_score") is not None
+          raise SystemExit(0 if valid else 1)
+          PY
+            then
+              python scripts/ledger_event_writer.py "$file"
+            else
+              echo "Skipping incomplete settlement event: $file"
+            fi
+          done < <(find data/events/settlements -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
       - name: Install isolated model dependencies
         working-directory: cba-quant-system-v10
         run: python -m pip install -r requirements.txt

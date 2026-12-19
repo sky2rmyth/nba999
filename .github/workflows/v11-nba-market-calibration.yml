@@ -8,7 +8,7 @@ on:
       - ".github/workflows/v11-nba-market-calibration.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   reconstruct:
@@ -34,6 +34,17 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Rebuild V11 pregame probabilities and audit
         run: PYTHONPATH=. python scripts/rebuild_v11_market_calibration.py --events-csv artifacts/nba-events.csv --odds-csv artifacts/nba-closing-odds.csv --output-dir data/training --simulations 10000
+      - name: Archive reconstructed calibration inputs and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/training/v11-calibration-report.json data/training/v11-calibration-input.jsonl
+          if git diff --cached --quiet; then
+            echo "Calibration archive unchanged"
+          else
+            git commit -m "Archive V11 chronological market calibration"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: nba-v11-reconstructed-calibration

@@ -203,40 +203,52 @@ def run_training():
         model = {"1x2":[],"total":[],"btts":[]}
         base = {"1x2":[],"total":[],"btts":[]}
         skipped = 0
+        grouped_by_day = defaultdict(list)
         for game in games:
-            if game["event_time"] < TEST_START:
-                hist.append(game)
-                continue
-            # Conservative date-only rule: exclude every match on the same date.
-            pre = [h for h in hist if h["event_time"] < game["event_time"]]
-            try:
-                fitted = fit_football_history(hist,game["event_time"],min_team_games=5)
-                if game["home_team"] not in fitted["profiles"] or game["away_team"] not in fitted["profiles"]:
-                    raise ValueError("team profile not ready")
-                params = estimate_goal_parameters(
-                    fitted["profiles"][game["home_team"]],fitted["profiles"][game["away_team"]],
-                    league_home_goals=fitted["league_home_goals"],
-                    league_away_goals=fitted["league_away_goals"],home_advantage=1.0)
-                p1x2,p_over,p_under,p_btts = probabilities(score_matrix(params))
-                actual_1x2 = 0 if game["home_score"]>game["away_score"] else 1 if game["home_score"]==game["away_score"] else 2
-                actual_total = int(game["home_score"]+game["away_score"]>2.5)
-                actual_btts = int(game["home_score"]>0 and game["away_score"]>0)
-                model["1x2"].append(metric_record(p1x2,actual_1x2,multiclass=True))
-                model["total"].append(metric_record(p_over,actual_total))
-                model["btts"].append(metric_record(p_btts,actual_btts))
-                if pre:
-                    n = len(pre)
-                    bh = sum(x["home_score"]>x["away_score"] for x in pre)/n
-                    bd = sum(x["home_score"]==x["away_score"] for x in pre)/n
-                    ba = 1-bh-bd
-                    bo = sum(x["home_score"]+x["away_score"]>2.5 for x in pre)/n
-                    bb = sum(x["home_score"]>0 and x["away_score"]>0 for x in pre)/n
-                    base["1x2"].append(metric_record([bh,bd,ba],actual_1x2,multiclass=True))
-                    base["total"].append(metric_record(bo,actual_total))
-                    base["btts"].append(metric_record(bb,actual_btts))
-            except (ValueError,KeyError):
-                skipped += 1
-            hist.append(game)
+            grouped_by_day[game["event_time"][:10]].append(game)
+        for day in sorted(grouped_by_day):
+            day_games = grouped_by_day[day]
+            # Date-only source timestamps: every match on this date is predicted
+            # from history strictly before the date. No same-day result is visible.
+            pre = list(hist)
+            day_predictions = []
+            for game in day_games:
+                if game["event_time"] < TEST_START:
+                    continue
+                try:
+                    fitted = fit_football_history(pre, game["event_time"], min_team_games=5)
+                    if game["home_team"] not in fitted["profiles"] or game["away_team"] not in fitted["profiles"]:
+                        raise ValueError("team profile not ready")
+                    params = estimate_goal_parameters(
+                        fitted["profiles"][game["home_team"]], fitted["profiles"][game["away_team"]],
+                        league_home_goals=fitted["league_home_goals"],
+                        league_away_goals=fitted["league_away_goals"], home_advantage=1.0)
+                    p1x2, p_over, p_under, p_btts = probabilities(score_matrix(params))
+                    actual_1x2 = 0 if game["home_score"] > game["away_score"] else 1 if game["home_score"] == game["away_score"] else 2
+                    actual_total = int(game["home_score"] + game["away_score"] > 2.5)
+                    actual_btts = int(game["home_score"] > 0 and game["away_score"] > 0)
+                    day_predictions.append((game, p1x2, p_over, p_btts, actual_1x2, actual_total, actual_btts))
+                except (ValueError, KeyError):
+                    skipped += 1
+            # Score and baseline labels are evaluated only after all same-day
+            # forecasts have been produced from the identical pre-day history.
+            n = len(pre)
+            if n:
+                bh = sum(x["home_score"] > x["away_score"] for x in pre) / n
+                bd = sum(x["home_score"] == x["away_score"] for x in pre) / n
+                ba = 1 - bh - bd
+                bo = sum(x["home_score"] + x["away_score"] > 2.5 for x in pre) / n
+                bb = sum(x["home_score"] > 0 and x["away_score"] > 0 for x in pre) / n
+            for game, p1x2, p_over, p_btts, actual_1x2, actual_total, actual_btts in day_predictions:
+                model["1x2"].append(metric_record(p1x2, actual_1x2, multiclass=True))
+                model["total"].append(metric_record(p_over, actual_total))
+                model["btts"].append(metric_record(p_btts, actual_btts))
+                if n:
+                    base["1x2"].append(metric_record([bh, bd, ba], actual_1x2, multiclass=True))
+                    base["total"].append(metric_record(bo, actual_total))
+                    base["btts"].append(metric_record(bb, actual_btts))
+            # Only now expose all results from this date to later dates.
+            hist.extend(day_games)
         per_comp[comp] = {
             "historical_rows":len(games),"test_rows":len(test),"skipped_test_rows":skipped,
             "model":{"1x2":score_bucket(model["1x2"]),"over_under_2_5":score_bucket(model["total"]),"btts":score_bucket(model["btts"])},

@@ -202,3 +202,60 @@ def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, An
                 "rmse": float(np.sqrt(np.mean((y[train_end:] - blend) ** 2))),
             }
     return report
+
+def build_goal_regression_examples(games: list[dict[str, Any]]):
+    """Build leakage-safe football goal-regression features with competition-local form/Elo."""
+    from collections import defaultdict, deque
+    import numpy as np
+    grouped = defaultdict(list)
+    for game in games:
+        when = _dt(str(game["event_time"]))
+        grouped[(str(game.get("competition_id","unknown")), when.date())].append((when,game))
+    history = defaultdict(lambda: deque(maxlen=10))
+    ratings = defaultdict(lambda: 1500.0)
+    x_rows=[]; home_y=[]; away_y=[]; dates=[]
+    for (competition, day) in sorted(grouped,key=lambda x:(x[0],x[1])):
+        batch=sorted(grouped[(competition,day)],key=lambda x:(x[0],str(x[1].get("event_id",""))))
+        pending=[]
+        for when,game in batch:
+            home=str(game["home_team"]); away=str(game["away_team"])
+            hk=(competition,home); ak=(competition,away)
+            hh=list(history[hk]); ah=list(history[ak])
+            hs=float(game["home_score"]); aws=float(game["away_score"])
+            if len(hh)>=5 and len(ah)>=5:
+                def form(rows):
+                    last5=rows[-5:]; last10=rows[-10:]
+                    return [float(np.mean([r["gf"] for r in last5])),
+                            float(np.mean([r["ga"] for r in last5])),
+                            float(np.mean([r["win"] for r in last5])),
+                            float(np.mean([r["gf"] for r in last10])),
+                            float(np.mean([r["ga"] for r in last10])),
+                            float(np.mean([r["win"] for r in last10])),
+                            float(len(rows))]
+                hf,af=form(hh),form(ah)
+                rh,ra=ratings[hk],ratings[ak]
+                p=1.0/(1.0+10.0**(-((rh+65.0)-ra)/400.0))
+                values=hf+af+[hf[0]-af[0],hf[1]-af[1],hf[2]-af[2],rh,ra,p]
+                pending.append((values,hs,aws))
+            pending.append((None,competition,home,away,hs,aws))
+        for item in pending:
+            if item[0] is not None:
+                values,hs,aws=item
+                x_rows.append(values);home_y.append(hs);away_y.append(aws);dates.append(str(day))
+        deltas=defaultdict(float)
+        for item in pending:
+            if item[0] is None:
+                _,comp,home,away,hs,aws=item
+                hk=(comp,home);ak=(comp,away)
+                expected=1.0/(1.0+10.0**(-((ratings[hk]+65.0)-ratings[ak])/400.0))
+                actual=1.0 if hs>aws else (0.5 if hs==aws else 0.0)
+                margin=min(abs(hs-aws),4.0)
+                change=20.0*(1.0+0.1*margin)*(actual-expected)
+                deltas[hk]+=change;deltas[ak]-=change
+                history[hk].append({"gf":hs,"ga":aws,"win":float(hs>aws)})
+                history[ak].append({"gf":aws,"ga":hs,"win":float(aws>hs)})
+        for team,delta in deltas.items():
+            ratings[team]+=delta
+    if not x_rows:
+        raise ValueError("not enough football history to build goal regression examples")
+    return np.asarray(x_rows,float),np.asarray(home_y,float),np.asarray(away_y,float),dates

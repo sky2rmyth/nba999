@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sqlite3
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,25 @@ from app.page_snapshot import validate_page_snapshot
 ROOT = Path(__file__).resolve().parents[1]
 
 
+
+def _existing_snapshot_predictions(database_path: str, snapshot_id: str) -> list[str]:
+    """Prevent repeated page-capture runs from creating duplicate predictions."""
+    path = Path(database_path)
+    if not path.exists():
+        return []
+    with sqlite3.connect(path) as db:
+        table = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='predictions'"
+        ).fetchone()
+        if not table:
+            return []
+        rows = db.execute(
+            "SELECT prediction_id FROM predictions WHERE snapshot_id=? ORDER BY predicted_at",
+            (snapshot_id,),
+        ).fetchall()
+    return [str(row[0]) for row in rows]
+
+
 def run_capture_payload(
     payload: dict[str, Any], historical_games: list[dict[str, Any]], *,
     database_path: str, n_simulations: int = 200_000,
@@ -22,6 +42,10 @@ def run_capture_payload(
     snapshot = validate_page_snapshot(payload)
     if snapshot.sport != "nba":
         raise ValueError("NBA runner rejects non-NBA page captures")
+    existing = _existing_snapshot_predictions(database_path, snapshot.snapshot_id)
+    if existing:
+        return {"sport": "nba", "snapshot_id": snapshot.snapshot_id,
+                "status": "ALREADY_ARCHIVED", "existing_prediction_ids": existing}
     return run_nba_prediction_from_history(
         payload, historical_games, database_path=database_path,
         n_simulations=n_simulations, raw_page_content=raw_page_content,

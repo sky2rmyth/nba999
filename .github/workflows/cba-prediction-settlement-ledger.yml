@@ -7,6 +7,7 @@ on:
       - "cba-quant-system-v10/data/events/*.json"
       - "cba-quant-system-v10/data/results/**/*.json"
       - "cba-quant-system-v10/data/results/*.json"
+      - "cba-quant-system-v10/scripts/ledger_event_writer.py"
   workflow_dispatch:
 permissions:
   contents: write

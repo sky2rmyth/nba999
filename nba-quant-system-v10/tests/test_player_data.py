@@ -50,3 +50,16 @@ def test_nba_player_minute_aggregation_accepts_mm_ss():
         {"personId": 2, "minutes": "00:00"},
     ])
     assert got == {"1": 22.75}
+
+def test_rolling_four_factor_vector_excludes_same_time_and_future():
+    from app.player_data import rolling_four_factor_vector
+    rows=[]
+    for day in range(1,7):
+        for team in ("A","B"):
+            rows.append({"sport":"nba","team":team,"event_time":f"2026-01-{day:02d}T10:00:00+00:00",
+                         "efg_pct":0.5+day/100,"tov_pct":0.1,"orb_pct":0.2,"ft_rate":0.25})
+    x,audit=rolling_four_factor_vector(rows,"A","B","2026-01-06T10:00:00+00:00")
+    assert x.shape==(8,)
+    assert audit["home"]["games"]==5
+    assert audit["home"]["last_event_time"].startswith("2026-01-05")
+    assert audit["excluded_same_time_or_future"]==2

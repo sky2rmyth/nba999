@@ -52,6 +52,7 @@ jobs:
           --first-season "$FIRST_SEASON"
           --last-season "$LAST_SEASON"
           --request-delay 12.0
+          --cache-if-present
         working-directory: cba-quant-system-v10
       - name: Commit dataset, model and metrics
         run: |

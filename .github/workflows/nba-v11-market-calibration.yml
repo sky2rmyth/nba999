@@ -1,7 +1,7 @@
 name: NBA V11 historical market calibration
 on:
   push:
-    branches: [v11/integrated]
+    branches: [main]
     paths:
       - "nba-quant-system-v10/scripts/rebuild_v11_market_calibration.py"
       - "nba-quant-system-v10/app/v11_calibration_audit.py"

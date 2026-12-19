@@ -3,7 +3,7 @@ name: NBA V11 page-capture runner (research; uncalibrated)
 on:
   push:
     branches:
-      - v11/integrated
+      - main
     paths:
       - "nba-quant-system-v10/data/page-captures/inbox/**/*.json"
       - "nba-quant-system-v10/data/page-captures/inbox/*.json"

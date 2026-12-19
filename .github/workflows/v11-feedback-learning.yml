@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v11/integrated
+          ref: main
           path: source
       - uses: actions/setup-python@v5
         with:

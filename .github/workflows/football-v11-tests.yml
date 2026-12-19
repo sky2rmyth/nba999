@@ -9,7 +9,7 @@ concurrency:
 
 on:
   push:
-    branches: [v11/integrated]
+    branches: [main]
     paths:
       - "football-quant-system-v10/**"
       - ".github/workflows/football-v11-tests.yml"

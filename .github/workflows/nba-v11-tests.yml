@@ -3,7 +3,7 @@ name: NBA V11 regression tests
 on:
   push:
     branches:
-      - v11/integrated
+      - main
     paths:
       - "nba-quant-system-v10/**"
       - ".github/workflows/nba-v11-tests.yml"

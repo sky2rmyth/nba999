@@ -1,7 +1,7 @@
 name: CBA V11 prediction and settlement ledger
 on:
   push:
-    branches: [v11/integrated]
+    branches: [main]
     paths:
       - "cba-quant-system-v10/data/events/**/*.json"
       - "cba-quant-system-v10/data/events/*.json"
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {ref: v11/integrated, fetch-depth: 0}
+        with: {ref: main, fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: Convert verified final scores into frozen-line settlements
@@ -74,5 +74,5 @@ jobs:
           git add cba-quant-system-v10/data/events/predictions cba-quant-system-v10/data/events/settlements cba-quant-system-v10/data/history
           if git diff --cached --quiet; then echo "No new settlements or events."; exit 0; fi
           git commit -m "Append CBA verified result settlements"
-          git pull --rebase origin v11/integrated
-          git push origin HEAD:v11/integrated
+          git pull --rebase origin main
+          git push origin HEAD:main

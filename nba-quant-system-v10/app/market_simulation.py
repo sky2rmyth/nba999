@@ -71,6 +71,8 @@ def simulate_markets(
     home, away = scores[:, 0], scores[:, 1]
     margin = home - away
     totals = home + away
+    home_win_probability = float(np.mean(margin > 0) + 0.5 * np.mean(margin == 0))
+    away_win_probability = float(np.mean(margin < 0) + 0.5 * np.mean(margin == 0))
 
     home_win, spread_push, home_loss = _stake_fractions(margin, -home_spread, over=True)
     away_win, away_push, away_loss = _stake_fractions(-margin, home_spread, over=True)
@@ -84,6 +86,8 @@ def simulate_markets(
         "expected_away_score": float(away.mean()),
         "expected_total": float(totals.mean()),
         "expected_margin": float(margin.mean()),
+        "home_win_probability": home_win_probability,
+        "away_win_probability": away_win_probability,
         "home_cover_probability": home_win,
         "away_cover_probability": away_win,
         "spread_push_probability": spread_push,

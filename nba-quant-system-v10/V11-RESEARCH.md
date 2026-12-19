@@ -18,3 +18,9 @@ A candidate is not promoted on a single holdout or a claimed headline win rate. 
 
 ## Current status
 Experimental code and unit tests only. No new model is active in V10 production.
+
+## V11 score-model integration
+
+The V11 branch's history-driven NBA pipeline now uses standardized Ridge regression with 20 pregame features: the original 17 rolling score/form features plus home Elo, away Elo and Bradley-Terry home-win probability. The live feature builder uses the same contract and excludes same-time/future games. V10 remains untouched.
+
+This is a score-forecast model integration only. The pipeline continues to block formal spread/total betting recommendations until historical market labels and probability calibration are available.

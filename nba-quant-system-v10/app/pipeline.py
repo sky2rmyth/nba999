@@ -59,7 +59,8 @@ def _fit_score_models(x: np.ndarray, home_y: np.ndarray, away_y: np.ndarray):
         "away_score_rmse": float(np.sqrt(np.mean(away_residual ** 2))),
         "residual_correlation": correlation,
     }
-    return home_final, away_final, home_std, away_std, correlation, metrics
+    paired_residuals = np.column_stack([home_residual, away_residual])
+    return home_final, away_final, home_std, away_std, correlation, metrics, paired_residuals
 
 
 def run_nba_prediction_from_history(
@@ -95,7 +96,7 @@ def run_nba_prediction_from_history(
     x = np.asarray(x_rows, dtype=float)
     hy = np.asarray(home_y, dtype=float)
     ay = np.asarray(away_y, dtype=float)
-    home_model, away_model, home_std, away_std, corr, fit_metrics = _fit_score_models(x, hy, ay)
+    home_model, away_model, home_std, away_std, corr, fit_metrics, paired_residuals = _fit_score_models(x, hy, ay)
     live_x, feature_audit = build_live_features(
         historical_games, snapshot.home_team, snapshot.away_team, event_time
     )
@@ -124,7 +125,7 @@ def run_nba_prediction_from_history(
             home_std, away_std,
             market.line if market.market == "spread" else 0.0,
             market.line if market.market == "total" else 0.0,
-            correlation= corr, n_simulations=n_simulations,
+            correlation=corr, n_simulations=n_simulations, residual_pairs=paired_residuals,
         )
         if market.market == "moneyline":
             evaluation = evaluate_two_sides(
@@ -215,7 +216,7 @@ def run_nba_prediction_from_history(
         winner_sim = simulate_markets(
             snapshot.event_id, model_version, expected_home, expected_away,
             home_std, away_std, 0.0, 0.0,
-            correlation=corr, n_simulations=n_simulations,
+            correlation=corr, n_simulations=n_simulations, residual_pairs=paired_residuals,
         )
         winner_side = ("HOME" if winner_sim["home_win_probability"] >= winner_sim["away_win_probability"]
                        else "AWAY")

@@ -201,7 +201,7 @@ def run_nba_prediction_from_history(
         winner_reason = "BASELINE_HOLD: no moneyline odds in page; score-derived winner direction only"
         store.save_prediction({
             "prediction_id": winner_id, "snapshot_id": snapshot.snapshot_id,
-            "sport": "nba", "model_name": "NBA-V10-independent",
+            "sport": "nba", "model_name": "NBA-V11-independent",
             "model_version": model_version, "code_commit": code_commit,
             "market": "moneyline", "selection": winner_side, "line": 0.0,
             "direction_verified": None, "odds": None, "model_probability": winner_probability,

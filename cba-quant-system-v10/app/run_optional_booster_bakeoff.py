@@ -18,7 +18,7 @@ def load_games(path: Path, sport: str):
         when=raw.get("datetime",raw.get("event_time",raw.get("date")))
         if home is None or away is None or not when: continue
         rows.append({
-            "cba":sport,"datetime":when,"home_team":raw["home_team"],
+            "sport":sport,"datetime":when,"home_team":raw["home_team"],
             "visitor_team":raw.get("visitor_team",raw.get("away_team")),
             "home_team_score":float(home),"visitor_team_score":float(away),
         })
@@ -34,7 +34,7 @@ def main():
     x,home,away,dates=build_pregame_score_examples(games,include_elo=True)
     train_end=int(len(x)*0.8)
     report=compare_optional_boosters(x,home,away,train_end=train_end)
-    report.update({"cba":"cba","rows":int(len(x)),"first_event":dates[0],
+    report.update({"sport":"cba","rows":int(len(x)),"first_event":dates[0],
                    "last_event":dates[-1],"data_source":"committed completed-game cache",
                    "feature_contract":"17 rolling score features + home Elo + away Elo + Elo home-win probability"})
     output=Path(args.output); output.parent.mkdir(parents=True,exist_ok=True)

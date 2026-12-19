@@ -72,6 +72,12 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
             evaluation=evaluate_two_way(sim["btts_yes_probability"],sim["btts_no_probability"],
                 market.odds_yes,market.odds_no,("YES","NO"),min_edge=min_edge,min_ev=min_ev)
         candidate=evaluation["decision"]
+        if candidate == "NO_BET":
+            sides=evaluation.get("sides",[])
+            if sides:
+                candidate=max(sides,key=lambda side:(
+                    side.get("conditional_probability",side.get("probability",0.0)),
+                    side.get("probability",0.0)) )["selection"]
         chosen=next((x for x in evaluation["sides"] if x["selection"]==candidate),None)
         # Goal-score history is not historical odds/market-label calibration.
         # Preserve the candidate for analysis, but suppress uncalibrated picks.

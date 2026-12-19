@@ -26,7 +26,7 @@ jobs:
         working-directory: nba-quant-system-v10
         run: |
           set -euo pipefail
-          mkdir -p data/results data/events/settlements
+          mkdir -p data/results data/events/predictions data/events/settlements
           while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py --result "$file"; done < <(find data/results -type f -name '*.json' -print0 | sort -z)
       - name: Append V11 prediction and settlement events idempotently
         working-directory: nba-quant-system-v10

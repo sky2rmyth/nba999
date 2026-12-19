@@ -53,7 +53,7 @@ def main() -> None:
         payload, games, database_path=args.database,
         n_simulations=args.simulations,
         raw_page_content=payload.get("raw_excerpt"),
-        code_commit=os.getenv("GITHUB_SHA"),
+        code_commit=os.getenv("CODE_COMMIT"),
     )
     print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
 

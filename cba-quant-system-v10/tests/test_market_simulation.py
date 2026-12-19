@@ -23,6 +23,7 @@ def test_cba_simulation_reproducible_and_probabilities_coherent():
     x=simulate_markets("game-1","CBA-V10.1",p,-4.5,190.5,10000,123)
     y=simulate_markets("game-1","CBA-V10.1",p,-4.5,190.5,10000,123)
     assert x==y
+    assert abs(x["home_win_probability"] + x["away_win_probability"] - 1) < 1e-12
     assert abs(x["home_cover_probability"]+x["away_cover_probability"]+x["spread_push_probability"]-1)<1e-9
     assert abs(x["over_probability"]+x["under_probability"]+x["total_push_probability"]-1)<1e-9
 

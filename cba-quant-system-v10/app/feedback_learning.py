@@ -56,6 +56,11 @@ def build_report(day):
     fp=TRAINING/f"analysis-feedback-{day}.jsonl"
     ap=TRAINING/f"error-analysis-{day}.jsonl"
     matches,audits=read_jsonl(fp),read_jsonl(ap)
+    result_path=TRAINING.parent/"results"/f"{day}.json"
+    result_doc=json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {}
+    result_rows=result_doc.get("results",[])
+    result_map={str(x.get("match_id") or x.get("match_number")):x for x in result_rows
+                if x.get("status")=="final" and x.get("final_score")}
     roles=Counter(); latest={};dupes=0
     for match in matches:
         roles[match.get("training_role","unspecified")]+=1
@@ -70,9 +75,18 @@ def build_report(day):
     rows=[];labels=0;production_probs=0
     for (event,market),(match,pick) in sorted(latest.items()):
         s=stats[market];sel=str(pick.get("selection","")).upper()
-        score=match.get("final_score");line=pick.get("line");recorded=pick.get("settlement")
+        archived_score=match.get("final_score")
+        result_key=str(match.get("match_id") or match.get("match_number") or event)
+        official=result_map.get(result_key)
+        official_score=official.get("final_score") if official else None
+        score=official_score or archived_score
+        score_conflict=bool(official_score and archived_score and
+                            (float(official_score["home"])!=float(archived_score["home"]) or
+                             float(official_score["away"])!=float(archived_score["away"])))
+        line=pick.get("line");recorded=pick.get("settlement")
         computed=None;reason=None
-        if not score or score.get("home") is None or score.get("away") is None: reason="missing_final_score";s["missing_score"]+=1
+        if score_conflict: reason="archived_vs_official_score_mismatch";s["score_conflict"]+=1
+        elif not score or score.get("home") is None or score.get("away") is None: reason="missing_final_score";s["missing_score"]+=1
         elif market in {"spread","total","asian_handicap"} and line is None: reason="missing_frozen_line";s["missing_line"]+=1
         else:
             computed=settle(market,sel,line,score)
@@ -83,7 +97,8 @@ def build_report(day):
                     reason="recorded_settlement_mismatch";s["recorded_mismatch"]+=1
                 else:
                     labels+=1;s[computed]+=1
-                    if match.get("result_verification_status") not in {"official_source_verified","source_verified"}:s["unverified"]+=1
+                    if not official:s["unverified"]+=1
+                    else:s["official_result_verified"]+=1
                     if pick.get("official_decision")=="RECOMMEND" or match.get("official_decision")=="RECOMMEND":s["official_recommend"]+=1
         prob=pick.get("diagnostic_probability")
         if prob is not None:s["diagnostic_probability_only"]+=1
@@ -94,7 +109,9 @@ def build_report(day):
           "recomputed_settlement":computed,"official_decision":pick.get("official_decision",match.get("official_decision")),
           "probability_source":source or ("diagnostic_only" if prob is not None else "missing"),
           "production_probability_eligible":eligible,"shadow_direction_eligible":bool(computed in VALID and not reason),
-          "exclusion_reason":reason,"source_prediction_ids":match.get("source_prediction_ids",[])})
+          "exclusion_reason":reason,"result_verified":bool(official and not score_conflict),
+          "result_source":official.get("result_source") if official else None,
+          "source_prediction_ids":match.get("source_prediction_ids",[])})
     markets={}
     for market,c in sorted(stats.items()):
         w=c["win"]+c["half_win"];l=c["loss"]+c["half_loss"];n=w+l
@@ -103,12 +120,12 @@ def build_report(day):
           "production_calibration_eligible_count":0}
     return {"schema_version":"v11-feedback-shadow-1.0","sport":SPORT,"sample_date":day,
       "generated_at_utc":datetime.now(timezone.utc).isoformat(),"source_files":{"feedback":fp.name,"error_analysis":ap.name},
-      "input_match_rows":len(matches),"input_error_audit_rows":len(audits),"training_role_counts":dict(roles),
+      "input_match_rows":len(matches),"input_error_audit_rows":len(audits),"official_result_rows_joined":len(result_map),"training_role_counts":dict(roles),
       "unique_event_market_rows":len(latest),"duplicate_event_market_rows_removed":dupes,"recomputed_labeled_rows":labels,
       "production_probability_eligible_rows":production_probs,"markets":markets,"rows":rows,
       "candidate":{"type":"beta_binomial_market_direction_shadow_prior","status":"SHADOW_ONLY_NOT_PROMOTED",
         "description":"Diagnostic prior from reconciled direction outcomes; not a score/goal estimator or calibrated probability model.",
-        "promotion_blockers":["single-day small sample","conversation-recovered outcomes not independently source-verified",
+        "promotion_blockers":["single-day small sample","unverified or conflicting final scores are excluded from verified labels",
           "manual/preliminary probabilities are not production probabilities","no complete odds/price snapshots for ROI or no-vig comparison"]},
       "leakage_controls":{"event_date_batch_isolated":True,"same_day_score_features_used":False,
         "future_scores_used_only_as_labels":True,"production_models_modified":False}}

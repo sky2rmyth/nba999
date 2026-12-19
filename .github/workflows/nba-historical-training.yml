@@ -6,6 +6,8 @@ on:
       - v10/nba-independent
     paths:
       - "nba-quant-system-v10/app/train_history.py"
+      - "nba-quant-system-v10/data/training/analysis-feedback-*.jsonl"
+      - "nba-quant-system-v10/data/training/error-analysis-*.jsonl"
       - ".github/workflows/nba-historical-training.yml"
   workflow_dispatch:
     inputs:

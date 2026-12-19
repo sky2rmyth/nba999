@@ -31,7 +31,7 @@ jobs:
         working-directory: football-quant-system-v10
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py "$file"; done < <(find data/events -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py "$file"; done < <(find data/events/settlements -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
       - name: Commit immutable ledgers
         run: |
           set -euo pipefail

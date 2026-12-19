@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from app.pipeline import run_cba_prediction_from_trained_model
-from app.train_history import fetch_games
+from app.train_history import fetch_games, load_cached_games
 from app.page_snapshot import validate_page_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +50,9 @@ def main() -> None:
     if snapshot.sport != "cba":
         raise ValueError("capture sport must be cba")
 
-    games = fetch_games("cba", args.first_season, args.last_season, args.request_delay)
+    cache_path = ROOT / "data" / "training" / "games.jsonl"
+    games = (load_cached_games(cache_path, "cba") if cache_path.exists()
+             else fetch_games("cba", args.first_season, args.last_season, args.request_delay))
     result = run_capture_payload(
         payload, games, database_path=args.database, model_dir=args.model_dir,
         n_simulations=args.simulations,

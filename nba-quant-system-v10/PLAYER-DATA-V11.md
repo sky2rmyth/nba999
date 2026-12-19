@@ -15,3 +15,8 @@ For a first pass, use a single season and allow the job to cache the per-game en
 
 ## RAPM
 `app/player_data.py` builds signed lineup stints (+1 for home players, -1 for away players), scales outcomes to points per 100 possessions and fits possession-weighted Ridge RAPM. A valid stint must contain ten distinct player IDs and a positive possession count. RAPM is research-only until the complete season feed is validated and evaluated out of time.
+
+## Live acquisition result and fallback status (2026-12-19)
+- The optional GitHub Actions sample tried `LeagueGameFinder` for 2025-26 but `stats.nba.com` timed out after the configured retries. No NBA player/rotation files were produced by that run. The fetcher remains available for a machine/network that can reach the official endpoint; do not treat the failed run as acquired data.
+- A separate public GitHub data project advertises 30 seasons of play-by-play, possessions and lineup stints in Parquet with no API key. Its companion R package is MIT-licensed, but the dataset repository itself does not show an explicit data license. The package's MIT code license does not automatically license the underlying data, so the project is a research lead only until dataset rights are clarified.
+- The NBA V11 pipeline therefore still does not consume player availability, four-factor or RAPM features. Existing 20-feature Ridge+Elo remains the experimental score model; the new helpers and fetcher are not yet evidence of a trained player-impact model.

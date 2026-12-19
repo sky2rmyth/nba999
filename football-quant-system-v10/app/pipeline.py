@@ -137,7 +137,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
             "code_commit": code_commit,
         }
         store.save_prediction(winner_prediction_row)
-        results.append({"market": "1x2", "status": "BASELINE_HOLD", "selection": "NO_BET",
+        results.append({"market": "1x2", "status": "DIRECTIONAL_LEAN_ONLY", "selection": winner_side, "recommendation_status": "DIRECTIONAL_LEAN_ONLY",
                         "diagnostic_candidate": winner_side, "direction_verified": None,
                         "reason": winner_reason, "prediction_id": winner_id,
                         "evaluation": winner_eval})

@@ -6,6 +6,8 @@ on:
       - ".github/workflows/nba-v10-free-odds.yml"
       - "nba-quant-system-v10/app/acquire_free_odds_sample.py"
       - "nba-quant-system-v10/app/audit_free_odds_baseline.py"
+      - "nba-quant-system-v10/app/backtest_free_odds_sample.py"
+      - "nba-quant-system-v10/data/training/completed-games-cache.jsonl"
   workflow_dispatch:
   schedule:
     - cron: "30 2 * * 1"
@@ -22,8 +24,12 @@ jobs:
           python-version: "3.12"
       - name: Download and validate CC BY 4.0 sample
         run: python nba-quant-system-v10/app/acquire_free_odds_sample.py --sport nba
+      - name: Install score-model backtest dependencies
+        run: python -m pip install -r nba-quant-system-v10/requirements.txt
       - name: Calculate descriptive closing-market baseline
         run: python nba-quant-system-v10/app/audit_free_odds_baseline.py --sport nba
+      - name: Run pre-sample-only chronological model backtest
+        run: python nba-quant-system-v10/app/backtest_free_odds_sample.py --sport nba
       - name: Upload sport-specific odds archive
         uses: actions/upload-artifact@v4
         with:

@@ -1,6 +1,6 @@
 {
   "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
-  "trained_at": "2026-12-19T08:19:06.851376+00:00",
+  "trained_at": "2026-12-19T08:22:33.884430+00:00",
   "data_source": "OpenFootball football.json, CC0 public domain",
   "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
   "source_files": [
@@ -342,7 +342,7 @@
   },
   "market_coverage": {
     "1x2": "score-derived probabilities evaluated on results",
-    "over_under_2_5": "score-derived probabilities evaluated on results",
+    "over_under_2_5": "FIXED 2.5-GOAL REFERENCE THRESHOLD ONLY; NOT a captured match market line and NOT a betting-market validation",
     "btts": "score-derived probabilities evaluated on results",
     "asian_handicap": "NOT_VALIDATED: no historical handicap lines in this dataset",
     "odds_ev_roi_clv": "NOT_VALIDATED: no historical bookmaker odds in this dataset"

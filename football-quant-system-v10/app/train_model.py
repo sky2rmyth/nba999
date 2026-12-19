@@ -1,4 +1,9 @@
-"""Expanding-window training and walk-forward evaluation for Football V10."""
+"""Expanding-window training and walk-forward evaluation for Football V10.
+
+Date-only result sources are evaluated in strict date batches: all matches on a
+calendar date share the same pre-date history, and results are appended only
+once every forecast for that date has been produced.
+"""
 from __future__ import annotations
 import csv, glob, hashlib, json, math
 from collections import defaultdict

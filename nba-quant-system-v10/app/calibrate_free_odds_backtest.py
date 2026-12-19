@@ -168,6 +168,7 @@ def main():
                 pass
             # Outcome for the base side, with quarter-line pushes excluded from hit-rate.
             y=base_result(r,market)
+            source=price_lookup[(r["event_id"],market)]
             if market in ("ML","Spread"):
                 inv_home=1.0/float(source["price_home"])
                 inv_away=1.0/float(source["price_away"])
@@ -182,7 +183,6 @@ def main():
             add(raw_acc,float(r["actual_profit_units"]))
             add(fav_acc,float(r["market_favourite_profit_units"]))
             # Use the exact side price from the odds source and compare both EVs.
-            source=price_lookup[(r["event_id"],market)]
             if market=="ML":
                 ph=float(source["price_home"]); pa=float(source["price_away"])
                 evh=pcal*ph-1; eva=(1-pcal)*pa-1

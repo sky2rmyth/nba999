@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = "https://huggingface.co/datasets/odds-api-io/historical-closing-odds-sample/resolve/main/"
-FILES = ("closing_odds.csv", "events.csv", "LICENSE.txt", "SHA256SUMS")
+FILES = ("closing_odds.csv", "events.csv", "SHA256SUMS")
 EXPECTED = {"football": "Football", "nba": "Basketball"}
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "historical_odds"

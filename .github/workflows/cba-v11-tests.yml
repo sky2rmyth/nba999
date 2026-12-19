@@ -2,14 +2,15 @@ name: CBA V11 regression tests
 
 on:
   push:
-    branches: [v10/cba-independent]
+    branches: [v11/integrated]
     paths:
       - "cba-quant-system-v10/**"
-      - ".github/workflows/cba-v10-tests.yml"
+      - ".github/workflows/cba-v11-tests.yml"
   pull_request:
+    branches: [main]
     paths:
       - "cba-quant-system-v10/**"
-      - ".github/workflows/cba-v10-tests.yml"
+      - ".github/workflows/cba-v11-tests.yml"
 
 jobs:
   test:

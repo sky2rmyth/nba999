@@ -4,19 +4,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: football-v10-${{ github.ref }}
+  group: football-v11-${{ github.ref }}
   cancel-in-progress: true
 
 on:
   push:
-    branches: [v10/football-independent]
+    branches: [v11/integrated]
     paths:
       - "football-quant-system-v10/**"
-      - ".github/workflows/football-v10-tests.yml"
+      - ".github/workflows/football-v11-tests.yml"
   pull_request:
+    branches: [main]
     paths:
       - "football-quant-system-v10/**"
-      - ".github/workflows/football-v10-tests.yml"
+      - ".github/workflows/football-v11-tests.yml"
 
 jobs:
   test:

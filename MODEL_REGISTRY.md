@@ -6,7 +6,7 @@ This branch is the single integration target for all three independent sports mo
 
 | Sport | Package | Prediction workflow | Tests / research workflow |
 |---|---|---|---|
-| NBA | `nba-quant-system-v10/` | `nba-v11-predict.yml` | `nba-v11-tests.yml`, `nba-v11-market-calibration.yml` |
+| NBA | `nba-quant-system-v10/` | `nba-v11-predict.yml` | `nba-v11-tests.yml`, `nba-v11-research.yml`, `nba-v11-market-calibration.yml` |
 | CBA | `cba-quant-system-v10/` | `cba-v11-predict.yml` | `cba-v11-tests.yml`, `cba-v11-research.yml` |
 | Football | `football-quant-system-v10/` | `football-v11-predict.yml` | `football-v11-tests.yml`, `football-v11-research.yml` |
 

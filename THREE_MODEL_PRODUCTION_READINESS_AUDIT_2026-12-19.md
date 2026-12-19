@@ -114,3 +114,20 @@ P5 — Publish a signed-off model card per sport/market with sample counts, hold
 - NBA V11 calibration report: https://github.com/sky2rmyth/nba999/blob/v11/nba-experiments/nba-quant-system-v10/data/training/v11-calibration-report.json
 - CBA calibration blocker: https://github.com/sky2rmyth/nba999/blob/v11/cba-experiments/cba-quant-system-v10/CBA-V11-CALIBRATION-BLOCKER.md
 - Football V11 calibration report: https://github.com/sky2rmyth/nba999/blob/v11/football-experiments/football-quant-system-v10/data/training/v11-calibration-report.json
+
+
+## Additional archive and settlement-integrity findings
+
+A follow-up inspection of the committed settlement ledgers found:
+- NBA: 8 settlement rows, 6 losses and 2 wins; zero rows contain a usable probability observation, and zero are eligible for production calibration.
+- CBA: 4 settlement rows, 3 wins and 1 loss; zero probability observations and zero production-calibration-eligible rows.
+- Football: 25 settlement events, 17 unique prediction IDs, 12 wins, 11 losses and 2 half-losses; 11 rows contain probability fields, but zero are marked production-calibration-eligible. These are diagnostic/manual observations, not a validated V11 production probability sample.
+- NBA prediction ledger integrity audit found 6 source rows but only 4 unique ledger event IDs; two identical duplicate rows (729033 spread and total) are preserved in the source ledger. Consumers must use the canonical projection or deduplicate by ledger_event_id.
+
+This confirms that the recent settled predictions cannot be used to claim production model hit rate or fit probability calibration as if they were validated model outputs. The outcomes remain valuable for error analysis and settlement QA, but must stay out of pregame feature training.
+
+## Data-inventory implication
+
+- NBA market-history `historical-results.jsonl` is empty; recent page observations are not a substitute for historical settled market labels. The separate licensed 2025-26 odds reconstruction is the only currently inspected market-linked evaluation sample.
+- CBA market observations remain concentrated in one fixture; historical results are repeated head-to-head rows rather than a league sample.
+- Football has a useful licensed closing-odds reconstruction for one competition, but the ordinary market-history ledger and settlement feedback pool still do not supply a multi-season, multi-competition market-linked production training set.

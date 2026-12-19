@@ -132,18 +132,23 @@ def compare_score_regressors(x, y_home, y_away, train_end: int) -> dict[str, Any
             "results":report,"forward_folds":folds,
             "paired_bootstrap_final_holdout":paired,
             "promotion_rule":"candidate must improve both score MAE and RMSE consistently across forward folds and paired uncertainty; score metrics alone do not validate spread/total betting."}
-def build_pregame_score_examples(games):
-    """Create score targets and 17 rolling features; identical timestamps are batch-isolated."""
+def build_pregame_score_examples(games, include_elo: bool = False):
+    """Create rolling pregame features; identical timestamps are batch-isolated.
+
+    When requested, append pregame Elo ratings and Bradley-Terry home-win probability.
+    Same-time game Elo changes are applied simultaneously after all forecasts.
+    """
     from collections import defaultdict, deque
-    from datetime import timezone
+    from datetime import datetime, timezone
     history = defaultdict(lambda: deque(maxlen=10))
     last = {}
+    ratings = defaultdict(lambda: 1500.0)
     grouped = defaultdict(list)
     for game in games:
         when = game.get("datetime") or game.get("date")
         if not when:
             continue
-        dt = __import__("datetime").datetime.fromisoformat(str(when).replace("Z","+00:00"))
+        dt = datetime.fromisoformat(str(when).replace("Z","+00:00"))
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         grouped[dt].append(game)
@@ -179,12 +184,26 @@ def build_pregame_score_examples(games):
                 values = [hf["pf5"],hf["pa5"],hf["pf10"],hf["pa10"],hf["win10"],hf["rest"],hf["games"],
                           af["pf5"],af["pa5"],af["pf10"],af["pa10"],af["win10"],af["rest"],af["games"],
                           hf["pf5"]-af["pf5"],hf["pa5"]-af["pa5"],hf["win10"]-af["win10"]]
+                if include_elo:
+                    values.extend([ratings[home],ratings[away],
+                                   elo_expected_score(ratings[home],ratings[away],55)])
                 pending.append((values,hs,aws))
             pending.append((None,home,away,hs,aws))
         for item in pending:
             if item[0] is not None:
                 values,hs,aws=item
                 x_rows.append(values); home_targets.append(hs); away_targets.append(aws); dates.append(dt.isoformat())
+        # Compute simultaneous Elo deltas from ratings known before this timestamp.
+        rating_deltas = defaultdict(float)
+        for item in pending:
+            if item[0] is None:
+                _,home,away,hs,aws=item
+                new_home,new_away=elo_update(ratings[home],ratings[away],hs,aws,
+                                             k_factor=24,home_advantage=55)
+                rating_deltas[home]+=new_home-ratings[home]
+                rating_deltas[away]+=new_away-ratings[away]
+        for team,delta in rating_deltas.items():
+            ratings[team]+=delta
         for item in pending:
             if item[0] is None:
                 _,home,away,hs,aws=item

@@ -1,0 +1,188 @@
+{
+  "sport": "nba",
+  "model_version": "NBA-V11-RIDGE-ELO-EXPERIMENTAL",
+  "history_source": "licensed historical odds artifact event scores; partial 2025-26 season only",
+  "odds_source": "Odds-API.io Historical Closing Odds Sample v1.1.0, CC BY 4.0",
+  "history_events": 963,
+  "bet365_event_market_quotes": 2788,
+  "v11_predictions_by_market": {
+    "moneyline": 696,
+    "spread": 708,
+    "total": 705
+  },
+  "simulation_count_per_market_event": 10000,
+  "skips": {
+    "insufficient_training_rows": 229,
+    "spread_push_or_split": 4,
+    "total_push_or_split": 7
+  },
+  "markets": {
+    "moneyline": {
+      "market": "moneyline",
+      "event_count": 696,
+      "train_count": 487,
+      "test_count": 209,
+      "method": "Platt scaling on chronological training period; untouched later test",
+      "status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "platt_parameters": {
+        "intercept": 0.0935696814455485,
+        "slope": 0.8438981194466189
+      },
+      "test_metrics": {
+        "raw_model": {
+          "brier": 0.19759015034688987,
+          "log_loss": 0.5782010163822966,
+          "ece": 0.04263373205741624,
+          "n": 209
+        },
+        "platt_calibrated": {
+          "brier": 0.19728000439009222,
+          "log_loss": 0.5780458156413993,
+          "ece": 0.044740922597997015,
+          "n": 209
+        },
+        "no_vig_market": {
+          "brier": 0.18547079173691927,
+          "log_loss": 0.5440606458402137,
+          "ece": 0.08623605767241915,
+          "n": 209
+        },
+        "platt_minus_market_brier": 0.011809212653172998,
+        "platt_minus_market_brier_event_bootstrap_95_ci": [
+          -0.007748258484281968,
+          0.03154652080714298
+        ],
+        "flat_stake_roi": 0.09779904306220097,
+        "priced_test_count": 209,
+        "flat_stake_roi_event_bootstrap_95_ci": [
+          -0.022248803827751195,
+          0.21846889952153115
+        ],
+        "calibrated_ev_filter": {
+          "threshold": "calibrated_probability * decimal_odds > 1",
+          "bet_count": 101,
+          "flat_stake_roi": 0.2183168316831683,
+          "event_bootstrap_95_ci": [
+            -0.00574257425742575,
+            0.44851485148514847
+          ]
+        }
+      },
+      "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required"
+    },
+    "spread": {
+      "market": "spread",
+      "event_count": 708,
+      "train_count": 495,
+      "test_count": 213,
+      "method": "Platt scaling on chronological training period; untouched later test",
+      "status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "platt_parameters": {
+        "intercept": -0.0865973659557446,
+        "slope": 0.0743500138761742
+      },
+      "test_metrics": {
+        "raw_model": {
+          "brier": 0.264995834243673,
+          "log_loss": 0.7299447183193495,
+          "ece": 0.10511378711731378,
+          "n": 213
+        },
+        "platt_calibrated": {
+          "brier": 0.250333631255001,
+          "log_loss": 0.693814575859354,
+          "ece": 0.03690589584260502,
+          "n": 213
+        },
+        "no_vig_market": {
+          "brier": 0.25075819165722857,
+          "log_loss": 0.6946638529634226,
+          "ece": 0.028982292706369116,
+          "n": 213
+        },
+        "platt_minus_market_brier": -0.0004245604022273534,
+        "platt_minus_market_brier_event_bootstrap_95_ci": [
+          -0.0024499258296387483,
+          0.0017539475353011396
+        ],
+        "flat_stake_roi": 0.0004694835680751376,
+        "priced_test_count": 213,
+        "flat_stake_roi_event_bootstrap_95_ci": [
+          -0.1328169014084508,
+          0.12563380281690112
+        ],
+        "calibrated_ev_filter": {
+          "threshold": "calibrated_probability * decimal_odds > 1",
+          "bet_count": 1,
+          "flat_stake_roi": 0.8999999999999999,
+          "event_bootstrap_95_ci": [
+            0.8999999999999999,
+            0.8999999999999999
+          ]
+        }
+      },
+      "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required"
+    },
+    "total": {
+      "market": "total",
+      "event_count": 705,
+      "train_count": 493,
+      "test_count": 212,
+      "method": "Platt scaling on chronological training period; untouched later test",
+      "status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "platt_parameters": {
+        "intercept": -0.06529336848014675,
+        "slope": 0.16515788209174054
+      },
+      "test_metrics": {
+        "raw_model": {
+          "brier": 0.25845187461676467,
+          "log_loss": 0.7132260870614493,
+          "ece": 0.08071019523324813,
+          "n": 212
+        },
+        "platt_calibrated": {
+          "brier": 0.2492903302483787,
+          "log_loss": 0.6917261324732448,
+          "ece": 0.02558778216172805,
+          "n": 212
+        },
+        "no_vig_market": {
+          "brier": 0.2500563703957597,
+          "log_loss": 0.6932599424507652,
+          "ece": 0.028246174416877157,
+          "n": 212
+        },
+        "platt_minus_market_brier": -0.000766040147380886,
+        "platt_minus_market_brier_event_bootstrap_95_ci": [
+          -0.0029359729983383432,
+          0.0013978686431850237
+        ],
+        "flat_stake_roi": 0.0037735849056603744,
+        "priced_test_count": 212,
+        "flat_stake_roi_event_bootstrap_95_ci": [
+          -0.12169811320754749,
+          0.12924528301886776
+        ],
+        "calibrated_ev_filter": {
+          "threshold": "calibrated_probability * decimal_odds > 1",
+          "bet_count": 20,
+          "flat_stake_roi": 0.13999999999999996,
+          "event_bootstrap_95_ci": [
+            -0.24000000000000005,
+            0.5200000000000001
+          ]
+        }
+      },
+      "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required"
+    }
+  },
+  "promotion": "NOT_PROMOTED: partial season only; research-only, no player/lineup inputs, closing prices only",
+  "warnings": [
+    "The event history begins 2025-12-09; no earlier seasons were included.",
+    "Each prediction is reconstructed strictly from earlier completed games; same-timestamp games are excluded.",
+    "One Bet365 quote per event-market is used; bookmaker rows are not independent samples.",
+    "Push and half-win/half-loss outcomes are excluded from binary calibration.",
+    "10,000 simulations are used for this research reconstruction; production default is 200,000."
+  ]
+}

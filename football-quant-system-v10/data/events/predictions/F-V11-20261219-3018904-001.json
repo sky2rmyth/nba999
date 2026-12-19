@@ -1,0 +1,84 @@
+{
+  "prediction_id": "F-V11-20261219-3018904-001",
+  "event_id": "prediction:F-V11-20261219-3018904-001",
+  "ledger_event_id": "prediction:F-V11-20261219-3018904-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "model_version": "FOOTBALL-V11-page-analysis-corrected-direction-unvalidated",
+  "captured_at": "2026-12-19T19:58:00+08:00",
+  "event_time": "2026-12-19T22:30:00+08:00",
+  "home_team": "勒沃库森",
+  "away_team": "法兰克福",
+  "competition": "德甲",
+  "match_id": "3018904",
+  "source_url": "https://zq.titan007.com/analysis/3018904sb.htm",
+  "snapshot_id": "titan007-football-3018904-20261219-1940-page-analysis",
+  "snapshot_path": "football-quant-system-v10/data/page-captures/2026-12-19/football-3018904-page-analysis.json",
+  "decision": "LEAN_LOW_CONFIDENCE",
+  "selection": "胜平负：勒沃库森主胜；亚洲让球：勒沃库森-1.5；大小球：大4",
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "勒沃库森主胜",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": null,
+      "reason": "主胜赔率多家公司下调；方向性判断，未给出校准概率。"
+    },
+    {
+      "market": "asian_handicap",
+      "line": -1.5,
+      "selection": "勒沃库森-1.5",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": null,
+      "reason": "多数公司从主让1球升至1.5球，主队水位偏低；但公司间仍有盘口分歧。"
+    },
+    {
+      "market": "total",
+      "line": 4,
+      "selection": "大4",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": null,
+      "reason": "主流总进球盘由3.5/4升至4，价格对大球有支持；4球走水，5球以上全赢。"
+    }
+  ],
+  "probabilities": {
+    "status": "not_provided",
+    "reason": "上一轮2.50/1.40参数及其概率并非经过V11校准的模型输出；本次不沿用、不伪造概率。"
+  },
+  "score_prediction": {
+    "main": "3-1",
+    "alternatives": [
+      "3-2",
+      "2-2"
+    ],
+    "status": "qualitative_not_calibrated"
+  },
+  "simulation": {
+    "executed": false,
+    "runs": 0,
+    "method": "none"
+  },
+  "analysis_revisions": [
+    {
+      "revision": 1,
+      "selection": "主胜；法兰克福+1.5；小4",
+      "status": "superseded",
+      "reason": "首轮预期进球参数未经校准，且对升盘及大小球市场信号处理不足。"
+    },
+    {
+      "revision": 2,
+      "selection": "主胜；勒沃库森-1.5；大4",
+      "status": "current_final",
+      "reason": "重新独立审查主胜赔率、亚洲盘升盘及总进球盘升盘；仍属低信心方向判断。"
+    }
+  ],
+  "consistency_check": "三个市场分别评估；本次最终推荐为主胜、主让、大球，不以方向配平为目标。",
+  "limitations": [
+    "本次未运行足球V11生产预测入口",
+    "本场没有可验证的V11校准概率",
+    "未执行真实Monte Carlo模拟",
+    "不能将本记录视为已验证模型命中结果",
+    "赛后待补实际比分、让球结算及大小球结算"
+  ],
+  "status": "pre_match_unsettled"
+}

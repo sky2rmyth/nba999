@@ -97,6 +97,8 @@ def main():
     ap.add_argument("--season-type", choices=("Regular Season","Playoffs","Pre Season"), default="Regular Season")
     ap.add_argument("--output", default="data/player_data/nba")
     ap.add_argument("--delay", type=float, default=1.2)
+    ap.add_argument("--max-games", type=int, default=0, help="optional cap for a small validation batch")
+    ap.add_argument("--skip-existing", action="store_true", help="skip game JSON already cached locally")
     args = ap.parse_args()
     game_ids = list(args.game_id)
     for season in args.season:
@@ -104,10 +106,17 @@ def main():
         print(f"{season} {args.season_type}: discovered {len(discovered)} unique games")
         game_ids.extend(discovered)
     game_ids = sorted(set(game_ids))
+    if args.max_games > 0:
+        game_ids = game_ids[:args.max_games]
     if not game_ids:
         ap.error("provide at least one --game-id or --season")
+    output = Path(args.output)
     for game_id in game_ids:
-        path = fetch_game(game_id, Path(args.output), args.delay)
+        existing = output / f"{game_id}.json"
+        if args.skip_existing and existing.exists():
+            print(f"cached {existing}")
+            continue
+        path = fetch_game(game_id, output, args.delay)
         print(path)
 
 

@@ -4,6 +4,7 @@ on:
     branches: [v11/football-experiments]
     paths:
       - "football-quant-system-v10/scripts/rebuild_v11_market_calibration.py"
+      - "football-quant-system-v10/app/v11_calibration_audit.py"
       - ".github/workflows/v11-football-market-calibration.yml"
   workflow_dispatch:
 permissions:

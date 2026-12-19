@@ -44,6 +44,16 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                 "competition":classification,"model_route":{"status":"HOLD","reason":"no historical rows for this exact competition_id"},
                 "status":"HOLD","results":[],"archive_counts":store.counts()}
     fitted=fit_football_history(matching_history,snap.event_time,min_team_games)
+    model_audit = {
+        "model_family": "V10 attack-defence goal baseline + Dixon-Coles simulation",
+        "competition_id": classification["competition_id"],
+        "historical_game_count": fitted["historical_game_count"],
+        "excluded_future_games": fitted["excluded_future_games"],
+        "as_of": fitted["as_of"],
+        "teams_fitted": sorted(fitted["profiles"]),
+        "min_team_games": min_team_games,
+        "market_probability_calibration": "NOT_AVAILABLE: no historical market labels in this pipeline call",
+    }
     if snap.home_team not in fitted["profiles"] or snap.away_team not in fitted["profiles"]:
         raise ValueError("home/away team missing from fitted pre-kickoff history")
     params=estimate_goal_parameters(fitted["profiles"][snap.home_team],
@@ -93,7 +103,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
               "odds":chosen["odds"] if chosen else None,
               "model_probability":chosen["probability"] if chosen else None,
               "edge":chosen["edge"] if chosen else None,"expected_value":chosen["expected_value"] if chosen else None,
-              "model_version":model_version,"predicted_at":datetime.now(timezone.utc).isoformat(),
+              "model_version":model_version,"model_audit":model_audit,"predicted_at":datetime.now(timezone.utc).isoformat(),
               "home_team":snap.home_team,"away_team":snap.away_team,"simulation":sim,
               "evaluation":evaluation,"score_parameters":{"home_lambda":params.home_lambda,
               "away_lambda":params.away_lambda,"rho":params.rho},
@@ -130,6 +140,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
             "direction_verified": None, "decision_reason": winner_reason, "line": 0.0,
             "odds": None, "model_probability": winner_probability, "edge": None,
             "expected_value": None, "model_version": model_version,
+            "model_audit": model_audit,
             "predicted_at": datetime.now(timezone.utc).isoformat(),
             "home_team": snap.home_team, "away_team": snap.away_team,
             "simulation": sim, "evaluation": winner_eval,

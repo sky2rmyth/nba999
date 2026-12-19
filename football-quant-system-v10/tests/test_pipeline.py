@@ -27,16 +27,16 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
     assert result["historical_fit"]["game_count"]==8
     assert result["historical_fit"]["excluded_future_games"]==0
     assert result["archive_counts"]=={"snapshots":1,"predictions":3,"settlements":0}
-    assert result["results"][0]["status"]=="BASELINE_HOLD"
-    assert result["results"][1]["status"]=="BASELINE_HOLD"
-    assert result["results"][0]["selection"]=="NO_BET"
-    assert result["results"][1]["selection"]=="NO_BET"
+    assert result["results"][0]["status"]=="DIRECTIONAL_LEAN_ONLY"
+    assert result["results"][1]["status"]=="DIRECTIONAL_LEAN_ONLY"
+    assert result["results"][0]["selection"] in {"HOME", "DRAW", "AWAY"}
+    assert result["results"][1]["selection"] in {"OVER", "UNDER"}
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "DRAW", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
-    assert result["status"]=="BASELINE_HOLD_NOT_CALIBRATED"
+    assert result["status"]=="DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     assert result["winner_prediction"]["selection"] in {"HOME", "DRAW", "AWAY"}
     assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
-    assert result["results"][2]["status"]=="BASELINE_HOLD"
+    assert result["results"][2]["status"]=="DIRECTIONAL_LEAN_ONLY"
     assert result["results"][2]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][2]["direction_verified"] is False
     assert "PROVISIONAL_ONLY" in result["results"][2]["reason"]
@@ -81,7 +81,7 @@ def test_football_pipeline_adds_diagnostic_1x2_when_page_has_no_odds(tmp_path):
     result = run_football_prediction(payload, hist(),
         database_path=str(tmp_path / "no-1x2.sqlite"), min_team_games=5, n_simulations=10000)
     assert result["winner_prediction"]["selection"] in {"HOME", "DRAW", "AWAY"}
-    assert result["winner_prediction"]["status"] == "DIAGNOSTIC_ONLY_NO_1X2_ODDS"
-    assert any(x["market"] == "1x2" and x["status"] == "BASELINE_HOLD"
+    assert result["winner_prediction"]["status"] == "DIRECTIONAL_LEAN_ONLY_NO_1X2_ODDS"
+    assert any(x["market"] == "1x2" and x["status"] == "DIRECTIONAL_LEAN_ONLY"
                for x in result["results"])
     assert result["archive_counts"]["predictions"] == 3

@@ -1,5 +1,11 @@
 name: Football V10.2 training
 on:
+  push:
+    branches:
+      - v10/football-independent
+    paths:
+      - "football-quant-system-v10/app/train_model.py"
+      - ".github/workflows/football-v10-training.yml"
   workflow_dispatch:
 permissions:
   contents: write

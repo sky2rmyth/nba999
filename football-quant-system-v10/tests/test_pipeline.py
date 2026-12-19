@@ -34,6 +34,8 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "DRAW", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert result["status"]=="BASELINE_HOLD_NOT_CALIBRATED"
+    assert result["winner_prediction"]["selection"] in {"HOME", "DRAW", "AWAY"}
+    assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["results"][2]["status"]=="BASELINE_HOLD"
     assert result["results"][2]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][2]["direction_verified"] is False
@@ -71,3 +73,15 @@ def test_pipeline_never_borrows_another_leagues_history(tmp_path):
                                   min_team_games=5,n_simulations=10000)
     assert result["status"]=="HOLD"
     assert result["archive_counts"]["predictions"]==0
+
+
+def test_football_pipeline_adds_diagnostic_1x2_when_page_has_no_odds(tmp_path):
+    payload = page()
+    payload["markets"] = [m for m in payload["markets"] if m["market"] != "1x2"]
+    result = run_football_prediction(payload, hist(),
+        database_path=str(tmp_path / "no-1x2.sqlite"), min_team_games=5, n_simulations=10000)
+    assert result["winner_prediction"]["selection"] in {"HOME", "DRAW", "AWAY"}
+    assert result["winner_prediction"]["status"] == "DIAGNOSTIC_ONLY_NO_1X2_ODDS"
+    assert any(x["market"] == "1x2" and x["status"] == "BASELINE_HOLD"
+               for x in result["results"])
+    assert result["archive_counts"]["predictions"] == 3

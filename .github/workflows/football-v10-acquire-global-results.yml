@@ -1,11 +1,13 @@
-name: Football V10 — acquire free global results
+name: Football V10 — acquire, validate and train free global results
 on:
   push:
     branches: [v10/football-independent]
     paths:
       - football-quant-system-v10/app/acquire_global_results.py
       - football-quant-system-v10/app/validate_global_results.py
+      - football-quant-system-v10/app/train_global_baseline.py
       - football-quant-system-v10/tests/test_validate_global_results.py
+      - football-quant-system-v10/tests/test_global_baseline.py
       - .github/workflows/football-v10-acquire-global-results.yml
   workflow_dispatch:
   schedule:
@@ -15,21 +17,23 @@ permissions:
 jobs:
   acquire:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install readers
+      - name: Install readers and test tools
         run: python -m pip install --upgrade pandas pyarrow pytest
-      - name: Download, normalize, validate and test
+      - name: Download, normalize, validate, test and walk-forward train
         working-directory: football-quant-system-v10
         run: |
           python app/acquire_global_results.py
           python app/validate_global_results.py
-          PYTHONPATH=. pytest -q tests/test_validate_global_results.py
-      - name: Upload acquired and validated datasets
+          PYTHONPATH=. pytest -q tests/test_validate_global_results.py tests/test_global_baseline.py
+          python app/train_global_baseline.py
+      - name: Upload acquired data, clean corpus and model reports
         uses: actions/upload-artifact@v4
         with:
           name: football-v10-global-results-${{ github.run_id }}

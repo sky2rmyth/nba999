@@ -102,7 +102,11 @@ def settle_result(result: dict, root: Path) -> dict:
     feedback_matches = 0
     pred_dir.mkdir(parents=True, exist_ok=True)
     for path in sorted(pred_dir.glob("*.json")):
-        pred = json.loads(path.read_text(encoding="utf-8"))
+        event_doc = json.loads(path.read_text(encoding="utf-8"))
+        nested = event_doc.get("prediction") if isinstance(event_doc.get("prediction"), dict) else {}
+        pred = dict(nested)
+        pred.update({k: v for k, v in event_doc.items()
+                     if k not in {"prediction", "event_type", "event_id"}})
         if not _match(pred, result): continue
         matched_predictions += 1
         pid = str(pred.get("prediction_id") or path.stem)
@@ -135,11 +139,11 @@ def settle_result(result: dict, root: Path) -> dict:
             params = ((pred.get("simulation") or {}).get("parameters") or {})
             recs = pred.get("recommendations") or pred.get("market_decisions") or []
             for idx, rec in enumerate(recs):
-                market = rec.get("market")
-                label = rec.get("selection") or rec.get("lean")
+                market = rec.get("market") or pred.get("market")
+                label = rec.get("selection") or rec.get("lean") or pred.get("selection") or pred.get("diagnostic_candidate")
                 selection, parsed_line = _football_selection(market, label, home, away)
                 if not selection: continue
-                line = rec.get("line")
+                line = rec.get("line", pred.get("line"))
                 if market == "asian_handicap" and parsed_line is not None:
                     line = parsed_line if selection == "HOME" else -parsed_line
                 elif line is None and market == "asian_handicap":

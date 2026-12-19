@@ -21,3 +21,11 @@ The importer marks unknown source licensing as `not_verified`. Do not use such d
 - The CC BY 4.0 Odds-API.io sample contains NBA and Premier League rows but explicitly contains no CBA rows.
 - CBA historical odds therefore remain a data gap. The new `app/import_cba_market_history.py` accepts independently licensed/exported records only when every row includes source URL, source license, event time, bookmaker, market, period, timing, actual published line and decimal prices. Spread sign must be explicitly declared as `home_handicap`. Records without verified rights or settled scores remain archived but are not training-eligible.
 - Daily user-supplied page snapshots continue to accumulate prospective CBA market observations; do not reconstruct old lines from final scores or current odds.
+
+## Current repository CBA market sample audit (2026-12-19)
+- `snapshots.jsonl`: 1 captured CBA event.
+- `observations.jsonl`: 44 market observations for that same event: 22 spreads and 22 totals, from 11 bookmaker labels, with opening/live timing.
+- `historical-results.jsonl`: 10 historical matchup rows for the same two teams. These contain historical spread/total lines and final scores, but do not contain historical bookmaker prices or a broad league sample.
+- This is a useful first real sample, but it is **not enough** to calibrate CBA spread/total probabilities, compare bookmakers or claim ROI. The ten historical games are highly correlated by team pair and span different dates/seasons.
+- Keep the 44 opening/live observations as prospective snapshots. Do not relabel live as closing. The ten historical lines may be used for settlement/line-direction QA, but not price-based ROI or a league-wide calibration set.
+- Current CBA completed-game cache is score-oriented; verified player-level box scores and possessions have not yet been imported. The new CSV importer is ready, but the repository does not yet contain a broad, licensed CBA box-score dataset.

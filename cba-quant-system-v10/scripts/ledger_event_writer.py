@@ -98,10 +98,13 @@ def settle_result(result: dict, root: Path) -> dict:
     settle_dir = root / "data" / "events" / "settlements"
     settle_dir.mkdir(parents=True, exist_ok=True)
     created = []
+    matched_predictions = 0
+    feedback_matches = 0
     pred_dir.mkdir(parents=True, exist_ok=True)
     for path in sorted(pred_dir.glob("*.json")):
         pred = json.loads(path.read_text(encoding="utf-8"))
         if not _match(pred, result): continue
+        matched_predictions += 1
         pid = str(pred.get("prediction_id") or path.stem)
         home, away = pred.get("home_team"), pred.get("away_team")
         common_fields = {"event_type":"settlement","sport":SPORT,"prediction_id":pid,
@@ -158,7 +161,7 @@ def settle_result(result: dict, root: Path) -> dict:
 
     # Older conversation-recovered samples may predate canonical prediction event files.
     # Only use this fallback when no canonical prediction event matched this result.
-    if not created:
+    if matched_predictions == 0:
         feedback_files = sorted((root / "data" / "training").glob("analysis-feedback-*.jsonl"))
         for feedback_path in feedback_files:
             for line_no, line in enumerate(feedback_path.read_text(encoding="utf-8").splitlines(), 1):
@@ -166,6 +169,7 @@ def settle_result(result: dict, root: Path) -> dict:
                 try: row = json.loads(line)
                 except json.JSONDecodeError: continue
                 if str(row.get("sport", "")).lower() != SPORT or not _match(row, result): continue
+                feedback_matches += 1
                 for idx, rec in enumerate(row.get("markets") or []):
                     market = rec.get("market")
                     selection = str(rec.get("selection") or "").upper()
@@ -196,7 +200,7 @@ def settle_result(result: dict, root: Path) -> dict:
                     if not target.exists():
                         target.write_text(canonical(item)+"\n",encoding="utf-8")
                         created.append(target.name)
-    return {"matched": 1, "created": len(created), "files": created}
+    return {"matched_predictions": matched_predictions, "feedback_matches": feedback_matches, "created": len(created), "files": created}
 
 def main():
     p=argparse.ArgumentParser()

@@ -18,6 +18,10 @@ The default `main` branch is the single canonical integration target for all thr
 - A workflow success means execution succeeded; it does not mean the model is promoted or profitable.
 - Current V11 outputs remain research/directional-only unless the sport/market model card explicitly records a passed promotion gate. Default decision remains NO_BET when market calibration or sign verification is missing.
 
+## Package path versus model version
+
+The package directory suffix `-v10` is retained for internal path compatibility with the existing scripts and data layout. It does **not** identify the active model version. The active candidate identifiers, workflow names, and each prediction record's `model_version` field determine the model version; the current candidate family is V11.
+
 ## Version naming
 
 - V10 score baselines are retained as baselines and historical comparators.

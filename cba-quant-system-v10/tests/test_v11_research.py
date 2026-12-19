@@ -1,0 +1,36 @@
+import numpy as np
+import pytest
+from app.v11_research import elo_expected_score, elo_update, four_factors, pregame_four_factor_average, compare_score_regressors
+
+
+def test_cba_elo_and_home_advantage():
+    assert elo_expected_score(1500,1500,0) == pytest.approx(0.5)
+    assert elo_expected_score(1500,1500,55) > 0.5
+    h,a=elo_update(1500,1500,100,90,home_advantage=0)
+    assert h>1500 and a<1500
+
+
+def test_cba_four_factors_require_real_boxscore():
+    x=four_factors({"fgm":35,"fg3m":8,"fga":75,"fta":18,"tov":11,"orb":12,"opp_drb":28})
+    assert x["efg_pct"] == pytest.approx(39/75)
+    assert x["ft_rate"] == pytest.approx(18/75)
+    with pytest.raises(ValueError):
+        four_factors({"fgm":35})
+
+
+def test_cba_history_rejects_other_sports_and_future_rows():
+    row={"sport":"cba","team":"A","event_time":"2026-01-01T00:00:00+00:00",
+         "fgm":35,"fg3m":8,"fga":75,"fta":18,"tov":11,"orb":12,"opp_drb":28}
+    future=dict(row,event_time="2026-01-03T00:00:00+00:00")
+    got=pregame_four_factor_average([row,future],"A","2026-01-02T00:00:00+00:00")
+    assert got["efg_pct"] == pytest.approx(39/75)
+    with pytest.raises(ValueError):
+        pregame_four_factor_average([dict(row,sport="nba")],"A","2026-01-02T00:00:00+00:00")
+
+
+def test_cba_candidate_benchmark():
+    x=np.arange(240,dtype=float).reshape(80,3)/10
+    y=x[:,0]-x[:,1]
+    result=compare_score_regressors(x,y+100,y+95,60)
+    assert result["protocol"]=="chronological_holdout_no_shuffle"
+    assert len(result["results"])==4

@@ -140,15 +140,18 @@ def run(odds_csv: str, output_dir: str, data_dir: str = "data") -> dict[str, Any
     known_teams = {g[side] for g in all_history for side in ("home_team", "away_team")}
 
     odds_rows = read_odds(odds_csv)
-    events: dict[str, dict[str, Any]] = {}
+    events: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in odds_rows:
-        events.setdefault(str(row["event_id"]), row)
+        events[str(row["event_id"])].append(row)
     predictions: dict[str, list[dict[str, Any]]] = defaultdict(list)
     skips: dict[str, int] = defaultdict(int)
 
-    for event_id, row in sorted(events.items(), key=lambda item: (item[1]["kickoff_utc"], item[0])):
-        date = str(row["kickoff_utc"])[:10]
-        home_key, away_key = team_key(row["home_team"]), team_key(row["away_team"])
+    for event_id, event_quotes in sorted(
+        events.items(), key=lambda item: (item[1][0]["kickoff_utc"], item[0])
+    ):
+        base = event_quotes[0]
+        date = str(base["kickoff_utc"])[:10]
+        home_key, away_key = team_key(base["home_team"]), team_key(base["away_team"])
         if home_key not in known_teams or away_key not in known_teams:
             skips["team_alias_unmatched"] += 1
             continue
@@ -156,7 +159,7 @@ def run(odds_csv: str, output_dir: str, data_dir: str = "data") -> dict[str, Any
         history = [g for g in all_history if g["event_time"][:10] < date]
         try:
             fitted = fit_time_weighted_strengths(
-                history, row["kickoff_utc"], half_life_days=180.0, min_team_games=5
+                history, base["kickoff_utc"], half_life_days=180.0, min_team_games=5
             )
             lh, la = dynamic_goal_rates(
                 home_team, away_team, fitted, shrinkage_games=8.0, home_advantage=1.0
@@ -169,56 +172,61 @@ def run(odds_csv: str, output_dir: str, data_dir: str = "data") -> dict[str, Any
             skips["insufficient_or_invalid_history"] += 1
             continue
 
-        actual_home, actual_away = int(row["home_score"]), int(row["away_score"])
-        # 1X2: one predeclared highest-probability side per fixture.
-        if all(row.get(k) not in (None, "") for k in ("price_home", "price_draw", "price_away")):
-            probs = score_market(matrix, "1x2")
-            pick = max(probs, key=probs.get)
-            prices = {
-                "HOME": float(row["price_home"]),
-                "DRAW": float(row["price_draw"]),
-                "AWAY": float(row["price_away"]),
-            }
-            actual = ("HOME" if actual_home > actual_away else
-                      "DRAW" if actual_home == actual_away else "AWAY")
-            predictions["1x2"].append({
-                "event_id": event_id, "event_time": row["kickoff_utc"],
-                "market": "1x2", "probability": probs[pick],
-                "market_probability": no_vig(prices, pick), "outcome": int(pick == actual),
-                "odds": prices[pick], "selection": pick, "settlement": "win" if pick == actual else "loss",
-            })
-
-        # Asian handicap, using the published home-line sign as home goals added.
-        if row.get("line") not in (None, "") and all(row.get(k) not in (None, "") for k in ("price_home", "price_away")):
-            line = float(row["line"])
-            sides = score_market(matrix, "asian_handicap", line)
-            pick = max(sides, key=lambda k: sides[k]["conditional_probability"])
-            prices = {"HOME": float(row["price_home"]), "AWAY": float(row["price_away"])}
-            settlement = settle_asian("asian_handicap", pick, line, actual_home, actual_away)
-            side = sides[pick]
-            if settlement in {"win", "loss"}:
-                predictions["asian_handicap"].append({
-                    "event_id": event_id, "event_time": row["kickoff_utc"],
-                    "market": "asian_handicap", "probability": side["conditional_probability"],
-                    "market_probability": no_vig(prices, pick), "outcome": int(settlement == "win"),
-                    "odds": prices[pick], "selection": pick, "settlement": settlement,
+        actual_home, actual_away = int(base["home_score"]), int(base["away_score"])
+        # Keep all three markets as separate event-market observations.
+        for quote in event_quotes:
+            market_type = str(quote.get("market", "")).strip().casefold()
+            if market_type == "ml" and all(
+                quote.get(k) not in (None, "") for k in ("price_home", "price_draw", "price_away")
+            ):
+                probs = score_market(matrix, "1x2")
+                pick = max(probs, key=probs.get)
+                prices = {
+                    "HOME": float(quote["price_home"]),
+                    "DRAW": float(quote["price_draw"]),
+                    "AWAY": float(quote["price_away"]),
+                }
+                actual = ("HOME" if actual_home > actual_away else
+                          "DRAW" if actual_home == actual_away else "AWAY")
+                predictions["1x2"].append({
+                    "event_id": event_id, "event_time": base["kickoff_utc"],
+                    "market": "1x2", "probability": probs[pick],
+                    "market_probability": no_vig(prices, pick), "outcome": int(pick == actual),
+                    "odds": prices[pick], "selection": pick,
+                    "settlement": "win" if pick == actual else "loss",
                 })
-
-        # Totals: exact market line, with quarter lines split into equal half-stakes.
-        if row.get("line") not in (None, "") and all(row.get(k) not in (None, "") for k in ("price_over", "price_under")):
-            line = float(row["line"])
-            sides = score_market(matrix, "total", line)
-            pick = max(sides, key=lambda k: sides[k]["conditional_probability"])
-            prices = {"OVER": float(row["price_over"]), "UNDER": float(row["price_under"])}
-            settlement = settle_asian("total", pick, line, actual_home, actual_away)
-            side = sides[pick]
-            if settlement in {"win", "loss"}:
-                predictions["total"].append({
-                    "event_id": event_id, "event_time": row["kickoff_utc"],
-                    "market": "total", "probability": side["conditional_probability"],
-                    "market_probability": no_vig(prices, pick), "outcome": int(settlement == "win"),
-                    "odds": prices[pick], "selection": pick, "settlement": settlement,
-                })
+            elif market_type == "spread" and quote.get("line") not in (None, "") and all(
+                quote.get(k) not in (None, "") for k in ("price_home", "price_away")
+            ):
+                line = float(quote["line"])
+                sides = score_market(matrix, "asian_handicap", line)
+                pick = max(sides, key=lambda k: sides[k]["conditional_probability"])
+                prices = {"HOME": float(quote["price_home"]), "AWAY": float(quote["price_away"])}
+                settlement = settle_asian("asian_handicap", pick, line, actual_home, actual_away)
+                side = sides[pick]
+                if settlement in {"win", "loss"}:
+                    predictions["asian_handicap"].append({
+                        "event_id": event_id, "event_time": base["kickoff_utc"],
+                        "market": "asian_handicap", "probability": side["conditional_probability"],
+                        "market_probability": no_vig(prices, pick), "outcome": int(settlement == "win"),
+                        "odds": prices[pick], "selection": pick, "settlement": settlement,
+                    })
+            elif market_type == "totals" and quote.get("line") not in (None, "") and all(
+                quote.get(k) not in (None, "") for k in ("price_over", "price_under")
+            ):
+                line = float(quote["line"])
+                sides = score_market(matrix, "total", line)
+                pick = max(sides, key=lambda k: sides[k]["conditional_probability"])
+                prices = {"OVER": float(quote["price_over"]), "UNDER": float(quote["price_under"])}
+                settlement = settle_asian("total", pick, line, actual_home, actual_away)
+                side = sides[pick]
+                if settlement in {"win", "loss"}:
+                    predictions["total"].append({
+                        "event_id": event_id, "event_time": base["kickoff_utc"],
+                        "market": "total", "probability": side["conditional_probability"],
+                        "market_probability": no_vig(prices, pick), "outcome": int(settlement == "win"),
+                        "odds": prices[pick], "selection": pick, "settlement": settlement,
+                    })
 
     reports = {}
     jsonl_lines = []

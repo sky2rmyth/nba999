@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install V10 dependencies
+      - name: Install V11 dependencies
         run: python -m pip install -r requirements.txt
       - name: Run Football V11 prediction for each new capture
         env:
@@ -83,7 +83,7 @@ jobs:
             echo "Processing capture: ${capture}"
             python -m scripts.run_prediction --capture "${capture}"  --simulations "${SIMULATIONS}"
           done
-      - name: Persist Football V10 prediction archive
+      - name: Persist Football V11 prediction archive
         run: |
           set -euo pipefail
           git -C "$GITHUB_WORKSPACE" config user.name "github-actions[bot]"

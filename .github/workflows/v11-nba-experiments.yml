@@ -2,14 +2,8 @@ name: NBA V11 research tests
 on:
   push:
     branches: [v11/nba-experiments]
-    paths:
-      - "nba-quant-system-v10/**"
-      - ".github/workflows/v11-nba-experiments.yml"
   pull_request:
     branches: [v11/nba-experiments]
-    paths:
-      - "nba-quant-system-v10/**"
-      - ".github/workflows/v11-nba-experiments.yml"
   workflow_dispatch:
 jobs:
   test:

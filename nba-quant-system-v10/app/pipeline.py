@@ -161,10 +161,13 @@ def run_nba_prediction_from_history(
                     ),
                 )["selection"]
         selection = "NO_BET"
+        direction_verified = market.direction_verified if market.market == "spread" else None
         reason = (
             "BASELINE_HOLD: score-only model has no historical spread/total odds labels "
             "or out-of-sample betting calibration; diagnostic candidate=" + candidate
         )
+        if market.market == "spread" and not direction_verified:
+            reason += "; PROVISIONAL_ONLY: spread side mapping has not been independently verified"
         chosen = next((s for s in evaluation["sides"] if s["selection"] == candidate), None)
         prediction_id = str(uuid.uuid4())
         now = datetime.now(timezone.utc).isoformat()
@@ -173,6 +176,7 @@ def run_nba_prediction_from_history(
             "sport": "nba", "model_name": "NBA-V10-independent",
             "model_version": model_version, "code_commit": code_commit,
             "market": market.market, "selection": selection, "line": market.line,
+            "direction_verified": direction_verified,
             "odds": chosen["odds"] if chosen else None,
             "model_probability": chosen["probability"] if chosen else None,
             "market_probability": chosen["fair_market_probability"] if chosen else None,
@@ -194,7 +198,7 @@ def run_nba_prediction_from_history(
         results.append({
             "market": market.market, "status": "BASELINE_HOLD",
             "prediction_id": prediction_id, "selection": selection,
-            "diagnostic_candidate": candidate, "line": market.line,
+            "diagnostic_candidate": candidate, "direction_verified": direction_verified, "line": market.line,
             "simulation": sim, "evaluation": evaluation, "reason": reason,
         })
 

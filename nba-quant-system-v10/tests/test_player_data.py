@@ -63,3 +63,33 @@ def test_rolling_four_factor_vector_excludes_same_time_and_future():
     assert audit["home"]["games"]==5
     assert audit["home"]["last_event_time"].startswith("2026-01-05")
     assert audit["excluded_same_time_or_future"]==2
+
+def test_nba_season_discovery_deduplicates_game_ids(monkeypatch):
+    import sys
+    import types
+    from app.acquire_nba_player_data import discover_game_ids
+
+    class Column:
+        def dropna(self): return self
+        def tolist(self): return ["0022500002", "0022500001", "0022500002"]
+    class Frame:
+        empty = False
+        def __getitem__(self, key): return Column()
+    class Dataset:
+        def get_data_frame(self): return Frame()
+    class Finder:
+        def __init__(self, **kwargs):
+            assert kwargs["season_nullable"] == "2025-26"
+            assert kwargs["season_type_nullable"] == "Regular Season"
+            self.league_game_finder_results = Dataset()
+
+    nba_api = types.ModuleType("nba_api")
+    nba_stats = types.ModuleType("nba_api.stats")
+    endpoints = types.ModuleType("nba_api.stats.endpoints")
+    endpoints.LeagueGameFinder = Finder
+    nba_stats.endpoints = endpoints
+    nba_api.stats = nba_stats
+    monkeypatch.setitem(sys.modules, "nba_api", nba_api)
+    monkeypatch.setitem(sys.modules, "nba_api.stats", nba_stats)
+    monkeypatch.setitem(sys.modules, "nba_api.stats.endpoints", endpoints)
+    assert discover_game_ids("2025-26") == ["0022500001", "0022500002"]

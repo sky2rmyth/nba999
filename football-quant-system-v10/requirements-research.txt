@@ -1,3 +1,4 @@
+scikit-learn>=1.4,<2
 # Optional research-only boosters; not required by production workflows.
 xgboost>=2.1,<4
 lightgbm>=4.5,<5

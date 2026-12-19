@@ -32,3 +32,20 @@ jobs:
           name: nba-v11-score-bakeoff
           path: nba-quant-system-v10/data/training/v11-score-bakeoff.json
           if-no-files-found: error
+      - uses: actions/checkout@v4
+        with:
+          ref: v11/football-experiments
+          path: football-v11
+      - name: Install isolated football dependencies
+        run: pip install -r ../football-v11/football-quant-system-v10/requirements.txt
+      - name: Test football V11 candidates
+        working-directory: football-v11/football-quant-system-v10
+        run: PYTHONPATH=. pytest -q tests/test_v11_research.py
+      - name: Run football V11 walk-forward comparison
+        working-directory: football-v11/football-quant-system-v10
+        run: PYTHONPATH=. python -m app.run_v11_research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-v11-walk-forward-report
+          path: football-v11/football-quant-system-v10/data/training/v11-walk-forward-report.json
+          if-no-files-found: error

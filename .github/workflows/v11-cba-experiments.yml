@@ -25,4 +25,4 @@ jobs:
           cache: pip
           cache-dependency-path: cba-quant-system-v10/requirements.txt
       - run: pip install -r requirements.txt
-      - run: PYTHONPATH=. pytest -q tests/test_v11_research.py
+      - run: PYTHONPATH=. pytest -q tests/test_v11_research.py\n      - run: PYTHONPATH=. python -m app.run_v11_bakeoff\n      - uses: actions/upload-artifact@v4\n        with:\n          name: cba-v11-score-bakeoff\n          path: cba-quant-system-v10/data/training/v11-score-bakeoff.json\n          if-no-files-found: error

@@ -1,0 +1,4 @@
+# Optional local-only NBA player/lineup data acquisition dependencies.
+# NBA.com Terms of Use apply to all retrieved data.
+nba_api>=1.11,<2
+pandas>=2.1,<4

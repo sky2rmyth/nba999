@@ -1,0 +1,68 @@
+{
+  "prediction_id": "F-V11-20261219-3004001-001",
+  "event_id": "prediction:F-V11-20261219-3004001-001",
+  "ledger_event_id": "prediction:F-V11-20261219-3004001-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "model_version": "V11-page-analysis-record-unvalidated",
+  "captured_at": "2026-12-19T10:47:06+08:00",
+  "event_time": "2026-12-19T20:30:00+08:00",
+  "home_team": "布伦特福德",
+  "away_team": "纽卡斯尔",
+  "competition": "英超",
+  "match_id": "3004001",
+  "source_url": "https://zq.titan007.com/analysis/3004001sb.htm",
+  "snapshot_id": "titan007-football-3004001-20261219104706",
+  "snapshot_path": "football-quant-system-v10/data/page-captures/2026-12-19/football-3004001-104706.json",
+  "status": "pre_match_unsettled",
+  "confidence": "low",
+  "probabilities": {
+    "source": "prior provisional estimate from conversation; not V11-calibrated",
+    "home_win": 0.49,
+    "draw": 0.244,
+    "away_win": 0.266
+  },
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "布伦特福德主胜",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": 0.49,
+      "reason": "仅作为方向记录；主胜欧赔由1.81升至2.05，市场支持减弱，模型优势未验证。"
+    },
+    {
+      "market": "asian_handicap",
+      "selection": "布伦特福德 -0.5",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": 0.49,
+      "reason": "-0.5与主胜为同一结算条件，与胜平负方向一致；不再同时推荐纽卡+0.5。"
+    },
+    {
+      "market": "total",
+      "line": 3,
+      "selection": "小于3.0",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": null,
+      "reason": "盘口由3/3.5降至3；方向性记录，缺少经校准概率与赔率价值，不能标记为强推。"
+    }
+  ],
+  "selection": "布伦特福德主胜（唯一主方向；低信心）",
+  "consistency_check": {
+    "status": "passed",
+    "rule": "1X2主胜与布伦特福德-0.5是同一赛果条件；禁止同时把纽卡+0.5列为推荐。",
+    "conflicting_recommendation_removed": "纽卡斯尔 +0.5"
+  },
+  "simulation": {
+    "executed": false,
+    "method": null,
+    "runs": 0,
+    "reason": "此前对话中声称的100000次模拟没有真实执行，已明确撤回；不得作为训练数据或模型输出。"
+  },
+  "limitations": [
+    "V11概率校准及模型实跑未完成",
+    "49/24.4/26.6为此前对话中的临时估值，不是验证后的V11输出",
+    "大小球方向为低信心方向记录，不代表已证明正期望",
+    "页面快照为结构化摘要，非原始页面文件"
+  ],
+  "prediction_summary": "布伦特福德主胜为唯一主方向；亚洲让球同步布伦特福德-0.5，避免与胜平负推荐互相矛盾；大小球小3仅低信心方向记录。"
+}

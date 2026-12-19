@@ -24,7 +24,7 @@ jobs:
           ref: v10/nba-independent
           fetch-depth: 0
       - name: Sync latest branch state
-        run: git pull --ff-only origin v10/nba
+        run: git pull --ff-only origin v10/nba-independent
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -46,5 +46,5 @@ jobs:
           git add nba-quant-system-v10/data/market-history
           if git diff --cached --quiet; then echo "Ledger already up to date."; exit 0; fi
           git commit -m "Append NBA page captures to market history ledger"
-          git pull --rebase origin v10/nba
+          git pull --rebase origin v10/nba-independent
           git push origin HEAD:v10/nba-independent

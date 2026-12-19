@@ -11,6 +11,8 @@ from .market_simulation import score_matrix
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 TEST_START = "2023-07-01T00:00:00+00:00"
 MODEL_VERSION = "FOOTBALL-V10.2-CC0-EXPANDING"
+SPORT_NAME = "football"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
 def load_results():
@@ -119,6 +121,33 @@ def load_analysis_feedback_pool():
     }
 
 
+
+def load_error_analysis_pool():
+    """Load prior prediction-error reviews as diagnostics, never as pregame features."""
+    path = DATA_DIR / "training" / "error-analysis-2026-12-18.jsonl"
+    rows, malformed = [], 0
+    if path.exists():
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                    if row.get("sport") == SPORT_NAME:
+                        rows.append(row)
+                except json.JSONDecodeError:
+                    malformed += 1
+    return {
+        "file": path.name,
+        "record_count": len(rows),
+        "market_counts": {market: sum(r.get("market") == market for r in rows)
+                          for market in sorted({r.get("market") for r in rows if r.get("market")})},
+        "root_cause_confirmed_count": sum(r.get("root_cause") not in (None, "undetermined") for r in rows),
+        "malformed_lines": malformed,
+        "usage": "postgame diagnostic and future model-improvement evidence only; never a pregame feature or direct score-model label"
+    }
+
+
 def run_training():
     rows = load_results()
     if not rows:
@@ -194,7 +223,8 @@ def run_training():
         "data_source":"OpenFootball football.json, CC0 public domain",
         "data_sha256":digest.hexdigest(),"source_files":[p.name for p in source_files],
         "total_matches":len(rows),
-        "analysis_feedback_pool":load_analysis_feedback_pool(),"competitions":sorted(by_comp),
+        "analysis_feedback_pool":load_analysis_feedback_pool(),
+             "error_analysis_pool":load_error_analysis_pool(),"competitions":sorted(by_comp),
         "train_test_protocol":"expanding chronological walk-forward; test from 2023-07-01; same-day games excluded from history",
         "date_precision":"source provides calendar date; 00:00 UTC is a date marker, not asserted kickoff time",
         "overall":{"model":{"1x2":score_bucket(all_model["1x2"]),"over_under_2_5":score_bucket(all_model["total"]),"btts":score_bucket(all_model["btts"])},

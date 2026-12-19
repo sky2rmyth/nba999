@@ -105,7 +105,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
 
     # Always retain an explicit 1X2 direction even when the captured page has no usable 1X2 odds.
     one_x_two_result = next((r for r in results if r.get("market") == "1x2"
-                             and r.get("status") == "BASELINE_HOLD"), None)
+                             and r.get("status") in {"BASELINE_HOLD", "DIRECTIONAL_LEAN_ONLY"}), None)
     if one_x_two_result is None:
         results = [r for r in results if not (r.get("market") == "1x2"
                                                and r.get("status") == "SKIPPED")]

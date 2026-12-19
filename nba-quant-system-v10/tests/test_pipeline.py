@@ -86,3 +86,32 @@ def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):
     assert ml["selection"] in {"HOME", "AWAY"}
     assert ml["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["archive_counts"]["predictions"] == 3
+
+def test_v11_entrypoint_persists_model_version_audit_and_market_predictions(tmp_path):
+    import json
+    import sqlite3
+    from app.pipeline import run_nba_prediction_from_history
+
+    database = tmp_path / "nba-v11-audit.sqlite"
+    result = run_nba_prediction_from_history(
+        snapshot(), history_rows(), database_path=str(database),
+        min_training_rows=150, n_simulations=5_000,
+        model_version="NBA-V11-RIDGE-ELO-TEST",
+        code_commit="test-commit-nba-v11",
+    )
+    assert result["model_version"] == "NBA-V11-RIDGE-ELO-TEST"
+    with sqlite3.connect(database) as db:
+        rows = db.execute(
+            "SELECT model_name, model_version, code_commit, market, prediction_json FROM predictions ORDER BY market"
+        ).fetchall()
+    assert len(rows) == 3
+    for model_name, version, commit, market, raw in rows:
+        payload = json.loads(raw)
+        assert model_name == "NBA-V11-independent"
+        assert version == "NBA-V11-RIDGE-ELO-TEST"
+        assert commit == "test-commit-nba-v11"
+        assert payload["market"] == market
+        assert payload["model_audit"]["training_rows"] >= 150
+        assert payload["model_audit"]["feature_count"] == 20
+        assert payload["model_audit"]["fit_metrics"]["model_family"] == "standardized_ridge"
+        assert payload["simulation"]["simulation_count"] == 5_000

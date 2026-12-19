@@ -27,7 +27,7 @@ def test_runner_rejects_non_football_capture():
         run_capture_payload(payload("nba"), database_path="unused.sqlite")
 
 
-def test_runner_uses_football_v10_pipeline_and_bundled_history():
+def test_runner_uses_football_v11_pipeline_and_bundled_history():
     expected = {"sport": "football", "status": "BASELINE_HOLD_NOT_CALIBRATED"}
     with patch("scripts.run_prediction.run_football_prediction", return_value=expected) as run:
         result = run_capture_payload(

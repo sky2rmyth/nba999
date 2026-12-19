@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS import_audit(
 """
 
 MATCH_REQUIRED = {"source_id","competition_id","event_id","event_time","home_team","away_team","home_score","away_score"}
-ODDS_REQUIRED = {"source_id","competition_id","event_id","bookmaker","market","selection","odds_decimal","quote_time","phase"}
+ODDS_REQUIRED = {"source_id","competition_id","event_id","event_time","bookmaker","market","selection","odds_decimal","quote_time","phase"}
 
 def _utc(value: str) -> datetime:
     dt=datetime.fromisoformat(value.replace("Z","+00:00"))
@@ -50,15 +50,19 @@ def init_db(path: str) -> None:
     with sqlite3.connect(path) as db: db.executescript(SCHEMA)
 
 def import_csv(path: str, database: str, *, dataset_kind: str,
-               ml_authorized: bool, expected_source_id: str) -> dict:
+               ml_authorized: bool, expected_source_id: str, license_reference: str) -> dict:
     """Import canonical matches.csv or odds.csv only after explicit rights confirmation."""
     if not ml_authorized:
         raise PermissionError("ML use is not confirmed by the dataset licence; import blocked")
+    if not license_reference or not license_reference.strip():
+        raise PermissionError("A concrete licence URL or licence document reference is required")
     if dataset_kind not in {"matches","odds"}: raise ValueError("dataset_kind must be matches or odds")
     init_db(database)
     file_path=Path(path)
     file_hash=hashlib.sha256(file_path.read_bytes()).hexdigest()
     seen=inserted=rejected=0
+    reject_reasons={}
+    reject_examples=[]
     now=datetime.now(timezone.utc).isoformat()
     with file_path.open("r",encoding="utf-8-sig",newline="") as f, sqlite3.connect(database) as db:
         reader=csv.DictReader(f)
@@ -88,8 +92,8 @@ def import_csv(path: str, database: str, *, dataset_kind: str,
                     phase=row["phase"].strip().lower()
                     if phase not in {"opening","pre_match","closing"}: raise ValueError("in-play or unknown phase excluded")
                     qt=_utc(row["quote_time"])
-                    kickoff=_utc(row["event_time"]) if row.get("event_time") else None
-                    if kickoff and qt>=kickoff: raise ValueError("quote is not pre-kickoff")
+                    kickoff=_utc(row["event_time"])
+                    if qt>=kickoff: raise ValueError("quote is not pre-kickoff")
                     payload={k:(row.get(k) or None) for k in reader.fieldnames}
                     rid=_digest(payload)
                     db.execute("""INSERT OR IGNORE INTO historical_odds VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
@@ -97,14 +101,22 @@ def import_csv(path: str, database: str, *, dataset_kind: str,
                        row["market"],row["selection"],float(row["line"]) if row.get("line") else None,
                        odds,qt.isoformat(),phase,json.dumps(payload,ensure_ascii=False,sort_keys=True),now))
                 inserted += db.execute("SELECT changes()").fetchone()[0]
-            except Exception:
+            except Exception as exc:
                 rejected+=1
+                reason=f"{type(exc).__name__}: {exc}"
+                reject_reasons[reason]=reject_reasons.get(reason,0)+1
+                if len(reject_examples)<50:
+                    reject_examples.append({"row_number":seen+1,"reason":reason})
         db.execute("""INSERT INTO import_audit(source_id,file_name,file_sha256,rows_seen,rows_imported,
           rows_rejected,detail_json,imported_at) VALUES(?,?,?,?,?,?,?,?)""",
           (expected_source_id,file_path.name,file_hash,seen,inserted,rejected,
-           json.dumps({"dataset_kind":dataset_kind,"license_confirmed":True}),now))
+           json.dumps({"dataset_kind":dataset_kind,"ml_authorized_asserted_by_caller":True,
+             "license_reference":license_reference.strip(),"reject_reasons":reject_reasons,
+             "reject_examples":reject_examples},ensure_ascii=False,sort_keys=True),now))
     return {"dataset_kind":dataset_kind,"rows_seen":seen,"rows_imported":inserted,
-            "rows_rejected":rejected,"file_sha256":file_hash}
+            "rows_rejected":rejected,"reject_reasons":reject_reasons,
+            "reject_examples":reject_examples,"file_sha256":file_hash,
+            "license_reference":license_reference.strip()}
 
 def dataset_counts(database: str) -> dict:
     with sqlite3.connect(database) as db:

@@ -272,6 +272,6 @@ def run_nba_prediction_from_history(
             "excluded_nonpregame_or_incomplete_games": excluded,
             **feature_audit,
         },
-        "model_status": "SCORE_BASELINE_NOT_BETTING_CALIBRATED",
+        "model_status": "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING",
         "archive_counts": store.dataset_counts(),
     }

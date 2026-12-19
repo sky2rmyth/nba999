@@ -17,7 +17,7 @@ def test_error_audit_pool_reads_new_dated_files(tmp_path, monkeypatch):
     folder = tmp_path / "training"
     folder.mkdir()
     (folder / "error-analysis-2026-12-19.jsonl").write_text(
-        '{"sport":"nba","date":"2026-12-19","event":"Test fixture","market":"spread","pick":"HOME","root_cause":"undetermined"}\\n',
+        '{"sport":"nba","date":"2026-12-19","event":"Test fixture","market":"spread","pick":"HOME","root_cause":"undetermined"}\n',
         encoding="utf-8",
     )
     report = load_error_analysis_pool()

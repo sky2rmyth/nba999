@@ -33,3 +33,29 @@ def test_conflicting_event_id_rejected(tmp_path):
     p=prediction(); p["event_id"]="stable-1"; append_event(p,Path(tmp_path))
     q=dict(p,decision="BET")
     with pytest.raises(ValueError): append_event(q,Path(tmp_path))
+
+from scripts.ledger_event_writer import settle_result
+
+def test_verified_result_settles_recommendations_and_quarter_line(tmp_path):
+    root = Path(tmp_path)
+    pred_dir = root / "data/events/predictions"
+    pred_dir.mkdir(parents=True)
+    pred = {"sport":"football","event_type":"prediction","prediction_id":"f-1",
+      "match_id":"F-100","snapshot_id":"snap-1","home_team":"主队","away_team":"客队",
+      "model_version":"V10","decision":"PASS",
+      "simulation":{"runs":1000,"seed":7,"source":"test","parameters":{"total_line":2.75}},
+      "recommendations":[
+        {"market":"asian_handicap","selection":"客队 +0.75","decision":"PASS"},
+        {"market":"total","selection":"小于2.75球","decision":"PASS"}]}
+    (pred_dir/"f-1.json").write_text(json.dumps(pred,ensure_ascii=False),encoding="utf-8")
+    result = {"sport":"football","status":"final","match_id":"F-100",
+      "home_team":"主队","away_team":"客队","final_score":{"home":1,"away":1},
+      "source_url":"https://example.org/official-match-report","verified_at":"2026-12-19T00:00:00Z"}
+    out = settle_result(result,root)
+    assert out["created"] == 2
+    rows = [json.loads(p.read_text()) for p in (root/"data/events/settlements").glob("*.json")]
+    by_market = {x["market"]:x for x in rows}
+    assert by_market["asian_handicap"]["line"] == -0.75
+    assert by_market["asian_handicap"]["status"] == "half_win"
+    assert by_market["total"]["line"] == 2.75
+    assert by_market["total"]["status"] == "half_loss"

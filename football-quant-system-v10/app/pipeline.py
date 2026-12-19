@@ -80,10 +80,13 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         # Goal-score history is not historical odds/market-label calibration.
         # Preserve the candidate for analysis, but suppress uncalibrated picks.
         selection="NO_BET"
+        direction_verified = market.direction_verified if market.market=="asian_handicap" else None
         hold_reason=("BASELINE_HOLD: football score model has no historical odds labels "
                      "or out-of-sample betting calibration; diagnostic candidate="+candidate)
+        if market.market=="asian_handicap" and not direction_verified:
+            hold_reason += "; PROVISIONAL_ONLY: handicap side mapping has not been independently verified"
         pred={"prediction_id":str(uuid.uuid4()),"snapshot_id":snap.snapshot_id,"sport":"football",
-              "market":market.market,"selection":selection,"diagnostic_candidate":candidate,
+              "market":market.market,"selection":selection,"diagnostic_candidate":candidate,"direction_verified":direction_verified,
               "decision_reason":hold_reason,"line":market.line,
               "odds":chosen["odds"] if chosen else None,
               "model_probability":chosen["probability"] if chosen else None,
@@ -95,7 +98,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
               "source_label":market.source_label,"timing":market.timing,"code_commit":code_commit}
         store.save_prediction(pred)
         results.append({"market":market.market,"status":"BASELINE_HOLD","selection":pred["selection"],
-                        "diagnostic_candidate":candidate,"reason":hold_reason,
+                        "diagnostic_candidate":candidate,"direction_verified":direction_verified,"reason":hold_reason,
                         "prediction_id":pred["prediction_id"],"evaluation":evaluation})
     return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
             "model_version":model_version,"competition":classification,"model_route":route,"status":"BASELINE_HOLD_NOT_CALIBRATED","historical_fit":{"game_count":fitted["historical_game_count"],

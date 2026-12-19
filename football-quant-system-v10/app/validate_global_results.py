@@ -18,7 +18,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 def norm(v):
     if pd.isna(v): return ""
     s=unicodedata.normalize("NFKC",str(v)).casefold().strip()
-    return re.sub(r"[^\\w\\s]+"," ",s).strip()
+    return re.sub(r"[^\w\s]+"," ",s).strip()
     
 def _series(df,name,default=None):
     if name in df.columns: return df[name]

@@ -15,3 +15,9 @@ Each finished game must have exactly two team rows.
 
 ## No false completeness
 The importer marks unknown source licensing as `not_verified`. Do not use such data in redistributed datasets or claim the source is open-licensed. Keep raw exports local unless redistribution rights are established.
+
+## Historical CBA odds status and import contract
+- A public basketball-data index claims to list CBA and international league odds, but its repository page does not expose an explicit data license or sufficiently auditable source provenance. It is **not approved for ingestion or redistribution** yet.
+- The CC BY 4.0 Odds-API.io sample contains NBA and Premier League rows but explicitly contains no CBA rows.
+- CBA historical odds therefore remain a data gap. The new `app/import_cba_market_history.py` accepts independently licensed/exported records only when every row includes source URL, source license, event time, bookmaker, market, period, timing, actual published line and decimal prices. Spread sign must be explicitly declared as `home_handicap`. Records without verified rights or settled scores remain archived but are not training-eligible.
+- Daily user-supplied page snapshots continue to accumulate prospective CBA market observations; do not reconstruct old lines from final scores or current odds.

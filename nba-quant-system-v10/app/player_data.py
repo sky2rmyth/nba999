@@ -126,3 +126,42 @@ def aggregate_player_minutes(player_rows: list[dict[str, Any]]) -> dict[str, flo
             raise ValueError("player minutes cannot be negative")
         minutes[str(pid)] += mins
     return dict(minutes)
+
+def rolling_four_factor_vector(rows: list[dict[str, Any]], home_team: str, away_team: str,
+                               as_of: str, window: int = 10, min_games: int = 5):
+    """Return leakage-safe home/away rolling four-factor features for one fixture."""
+    from datetime import datetime, timezone
+    cutoff = datetime.fromisoformat(as_of.replace("Z","+00:00"))
+    if cutoff.tzinfo is None:
+        cutoff = cutoff.replace(tzinfo=timezone.utc)
+    if window < min_games or min_games < 1:
+        raise ValueError("window must be at least min_games")
+    history = {home_team: [], away_team: []}
+    for row in rows:
+        if row.get("sport","nba") != "nba":
+            raise ValueError("NBA four-factor builder rejects non-NBA rows")
+        team = row.get("team")
+        if team not in history:
+            continue
+        dt = datetime.fromisoformat(str(row["event_time"]).replace("Z","+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        if dt >= cutoff:
+            continue
+        history[team].append((dt,row))
+    features=[]
+    audit={}
+    for team in (home_team,away_team):
+        eligible=sorted(history[team],key=lambda x:x[0])[-window:]
+        if len(eligible)<min_games:
+            raise ValueError(f"insufficient pregame four-factor rows for {team}: {len(eligible)}")
+        values=[]
+        for key in ("efg_pct","tov_pct","orb_pct","ft_rate"):
+            vals=[float(row[key]) for _,row in eligible]
+            values.append(float(np.mean(vals)))
+        features.extend(values)
+        audit[team]={"games":len(eligible),"last_event_time":eligible[-1][0].isoformat()}
+    return np.asarray(features,dtype=float),{"feature_count":8,"home":audit[home_team],"away":audit[away_team],
+        "as_of":cutoff.isoformat(),"excluded_same_time_or_future":sum(
+            1 for row in rows if row.get("team") in history and
+            datetime.fromisoformat(str(row["event_time"]).replace("Z","+00:00")) >= cutoff)}

@@ -6,6 +6,8 @@ on:
       - v10/cba-independent
     paths:
       - "cba-quant-system-v10/app/train_history.py"
+      - "cba-quant-system-v10/data/training/analysis-feedback-*.jsonl"
+      - "cba-quant-system-v10/data/training/error-analysis-*.jsonl"
       - ".github/workflows/cba-historical-training.yml"
   workflow_dispatch:
     inputs:

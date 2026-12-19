@@ -287,7 +287,7 @@ def run_training():
             "external_tipsaudit_market_benchmark":external_market_benchmark()},
         "per_competition":per_comp,
         "market_coverage":{"1x2":"score-derived probabilities evaluated on results",
-            "over_under_2_5":"score-derived probabilities evaluated on results",
+            "over_under_2_5":"FIXED 2.5-GOAL REFERENCE THRESHOLD ONLY; NOT a captured match market line and NOT a betting-market validation",
             "btts":"score-derived probabilities evaluated on results",
             "asian_handicap":"NOT_VALIDATED: no historical handicap lines in this dataset",
             "odds_ev_roi_clv":"NOT_VALIDATED: no historical bookmaker odds in this dataset"}}

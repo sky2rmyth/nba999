@@ -1,0 +1,44 @@
+import numpy as np
+import pytest
+from app.v11_research import (elo_expected_score, elo_update, four_factors,
+                              pregame_four_factor_average, fit_rapm,
+                              compare_score_regressors)
+
+
+def test_elo_is_symmetric_and_updates_winner_up():
+    p = elo_expected_score(1500, 1500, 0)
+    assert p == pytest.approx(0.5)
+    h, a = elo_update(1500, 1500, 110, 100, home_advantage=0)
+    assert h > 1500 and a < 1500
+    assert elo_expected_score(1500, 1500, 0) + elo_expected_score(1500, 1500, 0) == pytest.approx(1)
+
+
+def test_four_factors():
+    result = four_factors({"fgm":40,"fg3m":10,"fga":80,"fta":20,"tov":12,"orb":10,"opp_drb":30})
+    assert result["efg_pct"] == pytest.approx(0.5625)
+    assert 0 <= result["tov_pct"] <= 1
+    assert result["orb_pct"] == pytest.approx(0.25)
+
+
+def test_four_factor_history_excludes_future_and_same_time():
+    rows = [
+        {"team":"A","event_time":"2026-01-01T10:00:00+00:00","fgm":40,"fg3m":10,"fga":80,"fta":20,"tov":10,"orb":10,"opp_drb":30},
+        {"team":"A","event_time":"2026-01-03T10:00:00+00:00","fgm":50,"fg3m":20,"fga":80,"fta":20,"tov":10,"orb":10,"opp_drb":30},
+    ]
+    got = pregame_four_factor_average(rows, "A", "2026-01-02T10:00:00+00:00")
+    assert got["efg_pct"] == pytest.approx(0.5625)
+
+
+def test_rapm_and_score_bakeoff_are_finite():
+    x = np.arange(240, dtype=float).reshape(80,3) / 10
+    y = x[:,0] - x[:,1]
+    model = fit_rapm(x, y, alpha=1)
+    assert model.predict(x[:2]).shape == (2,)
+    report = compare_score_regressors(x, y + 100, y + 95, 60)
+    assert report["protocol"] == "chronological_holdout_no_shuffle"
+    assert set(report["results"]) == {"ridge","extra_trees","random_forest","hist_gradient_boosting"}
+
+
+def test_invalid_boxscore_rejected():
+    with pytest.raises(ValueError):
+        four_factors({"fgm":2})

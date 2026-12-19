@@ -86,8 +86,17 @@ def evaluate_total(sim: dict, line: float, odds_over: float, odds_under: float,
                 if total > part: over += mass*fraction
                 elif total < part: under += mass*fraction
                 else: push += mass*fraction
-    return evaluate_two_way(over, under, odds_over, odds_under, ("OVER","UNDER"),
-                            push=push, min_edge=min_edge, min_ev=min_ev)
+    result = evaluate_two_way(over, under, odds_over, odds_under, ("OVER","UNDER"),
+                                push=push, min_edge=min_edge, min_ev=min_ev)
+    result.update({
+        "line": float(line),
+        "line_parts": list(parts),
+        "over_win_probability": over,
+        "under_win_probability": under,
+        "push_probability": push,
+        "line_source": "captured_match_market",
+    })
+    return result
 
 
 def evaluate_asian_handicap(sim: dict, line: float, odds_home: float, odds_away: float,

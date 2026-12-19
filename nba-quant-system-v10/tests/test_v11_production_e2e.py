@@ -3,7 +3,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from scripts.run_prediction import run_capture_payload
+from scripts.run_prediction import run_capture_payload, normalize_titan007_structured_capture
 from app.train_history import load_cached_games, game_time
 from app.dataset_store import DatasetStore
 
@@ -51,3 +51,17 @@ def test_nba_v11_production_entry_runs_real_history_simulates_and_archives(tmp_p
     store.settle(rows[0][0], "void", note="V11 end-to-end settlement smoke test")
     assert store.dataset_counts()["settlements"] == 1
     assert list((tmp_path / "events" / "settlements").glob("*.json"))
+
+
+def test_nba_v11_runner_normalizes_real_titan007_capture_and_team_names():
+    source = ROOT / "data" / "page-captures" / "729034.json"
+    raw = json.loads(source.read_text(encoding="utf-8"))
+    normalized = normalize_titan007_structured_capture(raw)
+    assert normalized["home_team"] == "San Antonio Spurs"
+    assert normalized["away_team"] == "Chicago Bulls"
+    assert len(normalized["markets"]) == 44
+    first_spread = normalized["markets"][0]
+    assert first_spread["market"] == "spread"
+    assert first_spread["line"] == -13.0
+    assert first_spread["home_odds"] == 1.94
+    assert first_spread["direction_verified"] is False

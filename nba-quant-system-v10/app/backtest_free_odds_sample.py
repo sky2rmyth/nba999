@@ -210,7 +210,7 @@ def main():
                     oh=float(r["price_home"]); oa=float(r["price_away"])
                     evh=p_home*oh-1; eva=p_away*oa-1
                     side="home" if evh>=eva else "away"
-                    p=p_home if side=="home" else p_away
+                    p=(p_home,0.0,p_away) if side=="home" else (p_away,0.0,p_home)
                     price=oh if side=="home" else oa
                     profit=price-1 if r["result"]==side else -1.0
                     fav="home" if oh<=oa else "away"

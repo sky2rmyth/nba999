@@ -26,7 +26,7 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
                                   min_team_games=5,n_simulations=10000)
     assert result["historical_fit"]["game_count"]==8
     assert result["historical_fit"]["excluded_future_games"]==0
-    assert result["archive_counts"]=={"snapshots":1,"predictions":2,"settlements":0}
+    assert result["archive_counts"]=={"snapshots":1,"predictions":3,"settlements":0}
     assert result["results"][0]["status"]=="BASELINE_HOLD"
     assert result["results"][1]["status"]=="BASELINE_HOLD"
     assert result["results"][0]["selection"]=="NO_BET"
@@ -34,7 +34,10 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "DRAW", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert result["status"]=="BASELINE_HOLD_NOT_CALIBRATED"
-    assert result["results"][2]["status"]=="SKIPPED"
+    assert result["results"][2]["status"]=="BASELINE_HOLD"
+    assert result["results"][2]["diagnostic_candidate"] in {"HOME", "AWAY"}
+    assert result["results"][2]["direction_verified"] is False
+    assert "PROVISIONAL_ONLY" in result["results"][2]["reason"]
 
 
 def test_football_pipeline_excludes_future_games(tmp_path):

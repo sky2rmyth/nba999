@@ -202,10 +202,67 @@ def run_nba_prediction_from_history(
             "simulation": sim, "evaluation": evaluation, "reason": reason,
         })
 
+
+    # Always archive a score-derived winner direction, even when the page has no ML odds.
+    moneyline_result = next((r for r in results if r.get("market") == "moneyline"
+                             and r.get("status") == "BASELINE_HOLD"), None)
+    if moneyline_result is None:
+        results = [r for r in results if not (r.get("market") == "moneyline"
+                                               and r.get("status") == "SKIPPED")]
+        winner_sim = simulate_markets(
+            snapshot.event_id, model_version, expected_home, expected_away,
+            home_std, away_std, 0.0, 0.0,
+            correlation=corr, n_simulations=n_simulations,
+        )
+        winner_side = ("HOME" if winner_sim["home_win_probability"] >= winner_sim["away_win_probability"]
+                       else "AWAY")
+        winner_probability = winner_sim["home_win_probability"] if winner_side == "HOME" else winner_sim["away_win_probability"]
+        winner_eval = {"decision": "NO_BET", "reason": "no moneyline odds supplied; diagnostic direction only",
+            "sides": [
+                {"selection": "HOME", "probability": winner_sim["home_win_probability"],
+                 "conditional_probability": winner_sim["home_win_probability"], "odds": None,
+                 "fair_market_probability": None, "edge": None, "expected_value": None},
+                {"selection": "AWAY", "probability": winner_sim["away_win_probability"],
+                 "conditional_probability": winner_sim["away_win_probability"], "odds": None,
+                 "fair_market_probability": None, "edge": None, "expected_value": None},
+            ]}
+        winner_id = str(uuid.uuid4())
+        winner_reason = "BASELINE_HOLD: no moneyline odds in page; score-derived winner direction only"
+        store.save_prediction({
+            "prediction_id": winner_id, "snapshot_id": snapshot.snapshot_id,
+            "sport": "nba", "model_name": "NBA-V10-independent",
+            "model_version": model_version, "code_commit": code_commit,
+            "market": "moneyline", "selection": "NO_BET", "line": 0.0,
+            "direction_verified": None, "odds": None, "model_probability": winner_probability,
+            "market_probability": None, "edge": None, "expected_value": None,
+            "decision": "NO_BET", "decision_reason": winner_reason,
+            "simulation_runs": winner_sim["simulation_count"], "random_seed": winner_sim["random_seed"],
+            "predicted_at": datetime.now(timezone.utc).isoformat(),
+            "home_team": snapshot.home_team, "away_team": snapshot.away_team,
+            "simulation": winner_sim, "two_sided_evaluation": winner_eval,
+            "diagnostic_candidate": winner_side, "score_parameters": {
+                "expected_home_score": expected_home, "expected_away_score": expected_away,
+                "home_score_std": home_std, "away_score_std": away_std, "score_correlation": corr},
+            "market_source_label": "model-derived-no-moneyline-price",
+        })
+        results.append({"market": "moneyline", "status": "BASELINE_HOLD",
+            "prediction_id": winner_id, "selection": "NO_BET",
+            "diagnostic_candidate": winner_side, "diagnostic_probability": winner_probability,
+            "direction_verified": None, "line": 0.0, "simulation": winner_sim,
+            "evaluation": winner_eval, "reason": winner_reason})
+        winner_prediction = {"selection": winner_side, "probability": winner_probability,
+                             "status": "DIAGNOSTIC_ONLY_NO_MONEYLINE_ODDS"}
+    else:
+        winner_side = moneyline_result["diagnostic_candidate"]
+        winner_probability = next((x["probability"] for x in moneyline_result["evaluation"]["sides"]
+                                   if x["selection"] == winner_side), None)
+        winner_prediction = {"selection": winner_side, "probability": winner_probability,
+                             "status": "BASELINE_HOLD"}
+
     return {
         "sport": "nba", "event_id": snapshot.event_id,
         "snapshot_id": snapshot.snapshot_id, "model_version": model_version,
-        "database": database_path, "results": results,
+        "database": database_path, "results": results, "winner_prediction": winner_prediction,
         "historical_fit": {
             **fit_metrics, "usable_pregame_rows": len(x_rows),
             "first_training_event": dates[0], "last_training_event": dates[-1],

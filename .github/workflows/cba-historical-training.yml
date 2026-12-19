@@ -8,6 +8,8 @@ on:
       - "cba-quant-system-v10/app/train_history.py"
       - "cba-quant-system-v10/data/training/analysis-feedback-*.jsonl"
       - "cba-quant-system-v10/data/training/error-analysis-*.jsonl"
+      - "cba-quant-system-v10/data/history/settlement-ledger.jsonl"
+      - "cba-quant-system-v10/data/events/settlements/**/*.json"
       - ".github/workflows/cba-historical-training.yml"
   workflow_dispatch:
 

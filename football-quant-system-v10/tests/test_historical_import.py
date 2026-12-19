@@ -27,5 +27,5 @@ def test_odds_reject_inplay(tmp_path):
     rows=[{"source_id":"licensed-demo","competition_id":"ENG_PL","event_id":"e1","event_time":"2025-01-01T15:00:00Z","bookmaker":"Book","market":"asian_handicap",
       "selection":"HOME","odds_decimal":"1.95","quote_time":"2025-01-01T14:00:00Z","phase":"in_play"}]
     write_csv(p,fields,rows)
-    out=import_csv(str(p),str(db),dataset_kind="odds",ml_authorized=True,expected_source_id="licensed-demo")
+    out=import_csv(str(p),str(db),dataset_kind="odds",ml_authorized=True,expected_source_id="licensed-demo",license_reference="https://footiqo.com/dataset-licence/")
     assert out["rows_imported"]==0 and out["rows_rejected"]==1

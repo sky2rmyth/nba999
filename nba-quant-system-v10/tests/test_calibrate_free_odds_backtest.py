@@ -27,3 +27,19 @@ def test_base_probability_reconstruction_for_opposite_side():
     p_home, p_push = raw_base_probability(row, "Spread")
     assert abs(p_home - 0.33 / 0.98) < 1e-9
     assert p_push == 0.02
+
+def test_probability_quality_reports_brier_logloss_and_reliability():
+    from app.calibrate_free_odds_backtest import probability_quality
+    report = probability_quality([0.9, 0.8, 0.2, 0.1], [1, 1, 0, 0], bins=10)
+    assert report["brier"] < 0.05
+    assert report["log_loss"] < 0.25
+    assert report["ece_10_bins"] < 0.2
+    assert report["sample_count"] == 4
+    assert sum(x["count"] for x in report["reliability_bins"]) == 4
+
+
+def test_probability_quality_rejects_invalid_probabilities():
+    import pytest
+    from app.calibrate_free_odds_backtest import probability_quality
+    with pytest.raises(ValueError):
+        probability_quality([1.2, 0.4], [1, 0])

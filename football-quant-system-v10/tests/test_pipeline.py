@@ -85,3 +85,31 @@ def test_football_pipeline_adds_diagnostic_1x2_when_page_has_no_odds(tmp_path):
     assert any(x["market"] == "1x2" and x["status"] == "DIRECTIONAL_LEAN_ONLY"
                for x in result["results"])
     assert result["archive_counts"]["predictions"] == 3
+
+def test_football_entrypoint_persists_model_version_training_audit_and_predictions(tmp_path):
+    import json
+    import sqlite3
+    database=tmp_path/"football-v11-audit.sqlite"
+    result=run_football_prediction(
+        page(),hist(),database_path=str(database),min_team_games=5,
+        n_simulations=10_000,model_version="FOOTBALL-V10.2-AUDIT-TEST",
+        code_commit="test-commit-football",
+    )
+    assert result["model_version"]=="FOOTBALL-V10.2-AUDIT-TEST"
+    with sqlite3.connect(database) as db:
+        rows=db.execute(
+            "SELECT model_version,market,prediction_json FROM predictions ORDER BY market"
+        ).fetchall()
+    assert len(rows)==3
+    for version,market,raw in rows:
+        payload=json.loads(raw)
+        assert version=="FOOTBALL-V10.2-AUDIT-TEST"
+        assert payload["model_version"]==version
+        assert payload["code_commit"]=="test-commit-football"
+        assert payload["market"]==market
+        assert payload["selection"] in {"HOME","DRAW","AWAY","OVER","UNDER"}
+        assert payload["diagnostic_candidate"]==payload["selection"]
+        assert payload["model_audit"]["historical_game_count"]==8
+        assert payload["model_audit"]["excluded_future_games"]==0
+        assert payload["model_audit"]["competition_id"]=="ENG_PL"
+        assert payload["simulation"]["simulation_count"]==10_000

@@ -43,6 +43,10 @@ Automatic page-capture prediction is restricted to new files placed under the sp
 
 Existing page-capture history is retained but is not automatically replayed when the integration branch is first created. Manual workflow dispatch remains available for an explicitly selected capture path. This prevents old snapshots, smoke fixtures, and incomplete historical captures from being mistaken for new prediction requests.
 
+## Legacy isolation
+
+The pre-V11 Supabase-era NBA package and its manual/scheduled workflows are moved under `archive/` and are not active GitHub Actions workflows. Their source is retained for historical recovery only. Do not use them for new predictions.
+
 ## Cleanup policy
 
 Historical records, snapshots, settlement ledgers, and model artifacts are retained. Legacy branches and old V10 directories are not deleted until a verified replacement and archive-integrity check exist. Duplicate shared workflow names are not copied into this branch; the sport-specific workflows above are canonical.

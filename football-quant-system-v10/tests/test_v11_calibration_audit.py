@@ -31,6 +31,9 @@ def test_walk_forward_calibration_keeps_later_holdout():
     assert result["test_metrics"]["raw_model"]["n"] == 120
     assert result["test_metrics"]["platt_calibrated"]["n"] == 120
     assert result["test_metrics"]["no_vig_market"]["n"] == 120
+    assert len(result["test_metrics"]["platt_minus_market_brier_event_bootstrap_95_ci"]) == 2
+    assert len(result["test_metrics"]["flat_stake_roi_event_bootstrap_95_ci"]) == 2
+    assert "calibrated_ev_filter" in result["test_metrics"]
 
 
 def test_insufficient_cba_like_sample_is_not_calibrated():

@@ -1,14 +1,5 @@
 name: NBA V10 — acquire free licensed historical odds
 on:
-  push:
-    branches: ["v10/nba-independent"]
-    paths:
-      - ".github/workflows/nba-v10-free-odds.yml"
-      - "nba-quant-system-v10/app/acquire_free_odds_sample.py"
-      - "nba-quant-system-v10/app/audit_free_odds_baseline.py"
-      - "nba-quant-system-v10/app/backtest_free_odds_sample.py"
-      - "nba-quant-system-v10/app/calibrate_free_odds_backtest.py"
-      - "nba-quant-system-v10/data/training/completed-games-cache.jsonl"
   workflow_dispatch:
   schedule:
     - cron: "30 2 * * 1"

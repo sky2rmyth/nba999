@@ -29,6 +29,7 @@ PYTHONPATH=. pytest -q
 - Sort by event timestamp; first 70% is the Platt-fitting period and later 30% is untouched evaluation.
 - Platt scaling is a one-dimensional logistic map over the raw probability logit.
 - Report raw and calibrated Brier score, log loss and 10-bin ECE; compare with a same-event no-vig market baseline when supplied.
+- Report paired Platt-minus-market Brier differences and flat-stake ROI with deterministic 2,000-resample event-level bootstrap 95% intervals. The input contract enforces one event-market row, so bookmaker quotes cannot be counted as separate bootstrap clusters.
 - Reject duplicate event-market rows and timestamps without timezone.
 - If fewer than 100 training or 50 later test events exist for a market, return `NOT_CALIBRATED_INSUFFICIENT_SAMPLE`.
 - Every output remains `RESEARCH_ONLY_NOT_PROMOTED`; no production model is changed by this audit.

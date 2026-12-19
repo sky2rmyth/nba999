@@ -162,7 +162,7 @@ def test_cba_v11_entrypoint_persists_model_version_audit_and_predictions(tmp_pat
     database = tmp_path / "cba-v11-audit.sqlite"
     result = run_cba_prediction_from_history_v11(
         data, games, database_path=str(database), min_training_rows=150,
-        n_simulations=5_000, model_version="CBA-V11-RIDGE-ELO-TEST",
+        n_simulations=10_000, model_version="CBA-V11-RIDGE-ELO-TEST",
         code_commit="test-commit-cba-v11",
     )
     assert result["model_version"] == "CBA-V11-RIDGE-ELO-TEST"
@@ -181,4 +181,4 @@ def test_cba_v11_entrypoint_persists_model_version_audit_and_predictions(tmp_pat
         assert payload["model_audit"]["training_rows"] >= 150
         assert payload["model_audit"]["feature_count"] == 20
         assert payload["model_audit"]["fit_metrics"]["model_family"] == "standardized_ridge"
-        assert payload["simulation"]["simulation_count"] == 5_000
+        assert payload["simulation"]["simulation_count"] == 10_000

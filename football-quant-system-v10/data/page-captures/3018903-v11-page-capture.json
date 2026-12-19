@@ -1,0 +1,121 @@
+{
+  "archive_id": "F-V11-20261219-3018903-001",
+  "sport": "football",
+  "model_branch": "v11/football-experiments",
+  "model_version": "FOOTBALL-V11-TIME-DECAY-BIVARIATE-POISSON",
+  "event_id": "3018903",
+  "competition": "德甲",
+  "season": "2026-2027",
+  "round": "第14轮",
+  "kickoff_local_page": "2026-12-19 22:30",
+  "home_team": "奥格斯堡",
+  "away_team": "帕德博恩",
+  "venue": "WWK竞技场",
+  "source_url": "https://zq.titan007.com/analysis/3018903sb.htm",
+  "page_updated_at": "2026-12-19 10:47:07",
+  "captured_at": "2026-12-19T19:58:00+08:00",
+  "extracted_page_data": {
+    "season_stats": {
+      "home": {
+        "goals_for": 31,
+        "goals_against": 25,
+        "avg_goals_for": 2.38,
+        "avg_goals_against": 1.92,
+        "home_avg_for": 2,
+        "home_avg_against": 1.14,
+        "last6_for": 14,
+        "last6_against": 12
+      },
+      "away": {
+        "goals_for": 17,
+        "goals_against": 21,
+        "avg_goals_for": 1.31,
+        "avg_goals_against": 1.62,
+        "away_avg_for": 0.33,
+        "away_avg_against": 1.67,
+        "last6_for": 11,
+        "last6_against": 12
+      }
+    },
+    "market_consensus": {
+      "opening": {
+        "home_1x2_range": [
+          1.8,
+          1.89
+        ],
+        "draw_1x2_range": [
+          3.75,
+          4.32
+        ],
+        "away_1x2_range": [
+          3.5,
+          3.98
+        ],
+        "asian_home_line": "-0.5",
+        "total_line_range": [
+          "3.0",
+          "3.5"
+        ]
+      },
+      "live": {
+        "home_1x2_range": [
+          1.43,
+          1.6
+        ],
+        "draw_1x2_range": [
+          4.5,
+          5.1
+        ],
+        "away_1x2_range": [
+          4.75,
+          5.5
+        ],
+        "asian_home_line_range": [
+          "-1.0",
+          "-1.25"
+        ],
+        "total_line": "3.5"
+      },
+      "representative_crown_live": {
+        "home_win": 1.53,
+        "draw": 5.1,
+        "away_win": 5.2,
+        "home_handicap": "-1.0",
+        "home_handicap_odds": 1.05,
+        "away_handicap_odds": 0.8,
+        "total_line": 3.5,
+        "over_odds": 0.91,
+        "under_odds": 0.97
+      }
+    },
+    "injuries_and_context": "Page brief reports absences/doubts in Augsburg forward and centre-back lines; Paderborn midfield and centre-back absences. Treat as unverified page-sourced context.",
+    "source_page_updated_at": "2026-12-19 10:47:07"
+  },
+  "analysis": {
+    "directional_view": {
+      "one_x_two": "主胜方向",
+      "asian_handicap": "帕德博恩受让+1.0/+1.25方向更有保护；但方向映射未由本次模型运行核验",
+      "total": "小3.5方向"
+    },
+    "score_scenario": "主队小胜情景优先，参考比分2-0或2-1；非模型模拟结果",
+    "recommendation_status": "HOLD_NOT_A_V11_PREDICTION",
+    "reasons": [
+      "V11 football pipeline requires same-competition pre-kickoff history and fitted profiles for both teams.",
+      "Repository bundled history described in README covers 2020/21-2025/26 Bundesliga; Paderborn has no recent Bundesliga cohort in that period, so team-profile eligibility is not established.",
+      "No execution environment or workflow-dispatch action is available in this chat to run the production pipeline or its 200,000-draw simulation.",
+      "Market probability calibration is explicitly NOT_PROMOTED in the V11 pipeline; AH direction_verified must be independently true before a handicap recommendation."
+    ],
+    "not_claimed": [
+      "No production V11 probabilities",
+      "No Monte Carlo simulation executed",
+      "No calibrated betting edge/EV",
+      "No verified handicap selection"
+    ]
+  },
+  "archive_integrity": {
+    "kind": "page_capture_and_analysis_audit",
+    "production_prediction_written": false,
+    "settlement_status": "pending",
+    "raw_page_snapshot_note": "Structured extraction of relevant visible page fields; not a byte-for-byte HTML capture."
+  }
+}

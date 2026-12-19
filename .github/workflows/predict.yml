@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       capture_path:
-        description: Path relative to package: data/page-captures/<file>.json
+        description: "Path relative to package: data/page-captures/<file>.json"
         required: true
         type: string
       first_season:

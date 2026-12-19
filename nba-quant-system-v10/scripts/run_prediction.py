@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from app.pipeline import run_nba_prediction_from_history
-from app.train_history import fetch_games
+from app.train_history import fetch_games, load_cached_games
 from app.page_snapshot import validate_page_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +48,9 @@ def main() -> None:
     if snapshot.sport != "nba":
         raise ValueError("capture sport must be nba")
 
-    games = fetch_games("nba", args.first_season, args.last_season, args.request_delay)
+    cache_path = ROOT / "data" / "training" / "games.jsonl"
+    games = (load_cached_games(cache_path, "nba") if cache_path.exists()
+             else fetch_games("nba", args.first_season, args.last_season, args.request_delay))
     result = run_capture_payload(
         payload, games, database_path=args.database,
         n_simulations=args.simulations,

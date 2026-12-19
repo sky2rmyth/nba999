@@ -19,7 +19,7 @@ jobs:
           cache: pip
           cache-dependency-path: cba-quant-system-v10/requirements.txt
       - run: pip install -r requirements.txt
-      - run: PYTHONPATH=. pytest -q tests/test_v11_research.py
+      - run: PYTHONPATH=. pytest -q
       - run: PYTHONPATH=. python -m app.run_v11_bakeoff
       - uses: actions/upload-artifact@v4
         with:

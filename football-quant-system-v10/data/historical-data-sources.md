@@ -53,7 +53,7 @@ Football-Data 的官方政策同时允许个人手动研究、个人投注及私
 ## 导入规范
 将获得授权的数据转换成项目 canonical CSV：
 - matches.csv：source_id, competition_id, event_id, event_time, home_team, away_team, home_score, away_score；可选 season, half_home_score, half_away_score, neutral_venue, stage。
-- odds.csv：source_id, competition_id, event_id, bookmaker, market, selection, odds_decimal, quote_time, phase；可选 line, event_time。
+- odds.csv：source_id, competition_id, event_id, event_time, bookmaker, market, selection, odds_decimal, quote_time, phase；可选 line。`event_time` 必填，且每条赔率 `quote_time` 必须早于 kickoff。
 - 所有时间必须带时区；赔率统一十进制且 >1；phase 仅允许 opening/pre_match/closing。滚球数据拒绝进入赛前训练集。
 - 盘口 line 必须先转换到内部约定：足球亚洲让球 home_handicap 加到主队进球数，主队让球为负、客队让球为正；来源原始 line、原始字段和值须留在 raw payload。
 - competition_id 必须来自 competition.py 的明确注册映射；不明赛事先 HOLD，不模糊猜测。

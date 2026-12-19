@@ -1,0 +1,72 @@
+{
+  "snapshot_id": "titan007-football-3018904-20261219-1940-page-analysis",
+  "sport": "football",
+  "competition": "德甲",
+  "season": "2026-2027",
+  "stage": "第14轮",
+  "event_id": "3018904",
+  "event_time": "2026-12-19T22:30:00+08:00",
+  "captured_date": "2026-12-19",
+  "home_team": "勒沃库森",
+  "away_team": "法兰克福",
+  "venue": "拜耳竞技场",
+  "source_url": "https://zq.titan007.com/analysis/3018904sb.htm",
+  "page_updated_at": "2026/12/19 10:47:08",
+  "raw_excerpt": "Titan007页面：德甲第14轮，勒沃库森主场对法兰克福。页面赛季数据：勒沃库森联赛第2，法兰克福第6；勒沃库森赛季进32失19，场均进球2.46失球1.46；法兰克福进22失25，场均进球1.69失球1.92。勒沃库森主场6场进17失6，场均2.83/1.00；法兰克福客场7场进12失17，场均1.71/2.43。主流亚洲盘初盘主让约1球，部分公司即时升至主让1.5球，仍有公司维持主让1/1.5或主让1球；主流大小球初盘3.5/4，即时多升至4球，个别公司出现4.5。欧赔主胜初盘约1.43-1.52，即时约1.35-1.44。必发成交量字段页面显示0或空，不作为成交热度证据。",
+  "markets": [
+    {
+      "market": "1x2",
+      "timing": "opening_to_live",
+      "odds_home_range": [
+        1.43,
+        1.52
+      ],
+      "odds_live_home_range": [
+        1.35,
+        1.44
+      ],
+      "direction": "主胜",
+      "direction_verified": true,
+      "notes": "多家公司欧赔区间，非单一公司统一价格"
+    },
+    {
+      "market": "asian_handicap",
+      "timing": "opening",
+      "line": -1,
+      "raw_line": "主让一球",
+      "direction_verified": true
+    },
+    {
+      "market": "asian_handicap",
+      "timing": "live",
+      "line": -1.5,
+      "raw_line": "主让球半",
+      "direction_verified": true,
+      "notes": "主流公司多数升至-1.5，仍存在-1/1.5及-1分歧"
+    },
+    {
+      "market": "total",
+      "timing": "opening",
+      "line": 3.75,
+      "raw_line": "3.5/4",
+      "direction_verified": true
+    },
+    {
+      "market": "total",
+      "timing": "live",
+      "line": 4,
+      "raw_line": "4",
+      "direction_verified": true,
+      "notes": "主流升至4，个别公司4.5"
+    }
+  ],
+  "missing_fields": [
+    "完整逐公司盘口时间序列及全部水位快照",
+    "独立核验的伤停名单",
+    "本场V11生产管线原生概率与校准结果",
+    "真实Monte Carlo运行种子与输出",
+    "原始HTML文件"
+  ],
+  "historical_results": [],
+  "capture_quality": "基于当前浏览器页面结构化文本提取；不是原始HTML归档"
+}

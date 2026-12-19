@@ -8,6 +8,8 @@ on:
       - "nba-quant-system-v10/app/train_history.py"
       - "nba-quant-system-v10/data/training/analysis-feedback-*.jsonl"
       - "nba-quant-system-v10/data/training/error-analysis-*.jsonl"
+      - "nba-quant-system-v10/data/history/settlement-ledger.jsonl"
+      - "nba-quant-system-v10/data/events/settlements/**/*.json"
       - ".github/workflows/nba-historical-training.yml"
   workflow_dispatch:
 

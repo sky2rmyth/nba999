@@ -130,3 +130,68 @@ def score_matrix_metrics(matrix: list[list[float]]) -> dict[str,float]:
 
 def _unused():
     return None
+
+def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, Any]:
+    """Chronological optional XGBoost/LightGBM comparison and 50:50 Ridge blends.
+
+    Optional packages are never silently required. Missing packages are reported;
+    candidate metrics are holdout-only and are not a promotion decision.
+    """
+    import importlib.util
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.metrics import mean_absolute_error, mean_squared_error
+    x = np.asarray(x, dtype=float)
+    yh, ya = np.asarray(y_home, dtype=float), np.asarray(y_away, dtype=float)
+    if x.ndim != 2 or len(x) != len(yh) or len(x) != len(ya):
+        raise ValueError("optional booster features and targets must align")
+    if not 30 <= train_end < len(x) or not np.isfinite(x).all():
+        raise ValueError("invalid chronological split or non-finite features")
+    factories = {}
+    unavailable = {}
+    if importlib.util.find_spec("xgboost") is not None:
+        from xgboost import XGBRegressor
+        factories["xgboost"] = lambda: XGBRegressor(
+            n_estimators=250, max_depth=3, learning_rate=0.03,
+            subsample=0.85, colsample_bytree=0.85, reg_lambda=5.0,
+            objective="reg:squarederror", random_state=42, n_jobs=1,
+        )
+    else:
+        unavailable["xgboost"] = "optional package not installed"
+    if importlib.util.find_spec("lightgbm") is not None:
+        from lightgbm import LGBMRegressor
+        factories["lightgbm"] = lambda: LGBMRegressor(
+            n_estimators=250, num_leaves=15, learning_rate=0.03,
+            subsample=0.85, colsample_bytree=0.85, reg_lambda=5.0,
+            random_state=42, n_jobs=1, verbosity=-1,
+        )
+    else:
+        unavailable["lightgbm"] = "optional package not installed"
+    targets = {"home": yh, "away": ya}
+    report = {"protocol": "chronological_holdout_only_optional_candidate_check",
+              "train_rows": int(train_end), "test_rows": int(len(x)-train_end),
+              "candidates": {}, "unavailable": unavailable,
+              "promotion_status": "NOT_PROMOTED_REQUIRES_REPEATED_FORWARD_FOLDS_AND_MARKET_CALIBRATION"}
+    for side, y in targets.items():
+        ridge = make_pipeline(StandardScaler(), Ridge(alpha=10.0))
+        ridge.fit(x[:train_end], y[:train_end])
+        ridge_pred = ridge.predict(x[train_end:])
+        report["candidates"].setdefault("ridge_reference", {})[side] = {
+            "mae": float(mean_absolute_error(y[train_end:], ridge_pred)),
+            "rmse": float(mean_squared_error(y[train_end:], ridge_pred) ** 0.5),
+        }
+        for name, factory in factories.items():
+            model = factory()
+            model.fit(x[:train_end], y[:train_end])
+            pred = model.predict(x[train_end:])
+            blend = 0.5 * ridge_pred + 0.5 * pred
+            report["candidates"].setdefault(name, {})[side] = {
+                "mae": float(mean_absolute_error(y[train_end:], pred)),
+                "rmse": float(mean_squared_error(y[train_end:], pred) ** 0.5),
+            }
+            report["candidates"].setdefault("ridge_50_" + name + "_50", {})[side] = {
+                "mae": float(mean_absolute_error(y[train_end:], blend)),
+                "rmse": float(mean_squared_error(y[train_end:], blend) ** 0.5),
+            }
+    return report

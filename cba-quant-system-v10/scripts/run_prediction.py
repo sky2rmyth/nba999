@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sqlite3
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,25 @@ from app.train_history import fetch_games, load_cached_games
 from app.page_snapshot import validate_page_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+
+def _existing_snapshot_predictions(database_path: str, snapshot_id: str) -> list[str]:
+    """Prevent repeated page-capture runs from creating duplicate predictions."""
+    path = Path(database_path)
+    if not path.exists():
+        return []
+    with sqlite3.connect(path) as db:
+        table = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='predictions'"
+        ).fetchone()
+        if not table:
+            return []
+        rows = db.execute(
+            "SELECT prediction_id FROM predictions WHERE snapshot_id=? ORDER BY predicted_at",
+            (snapshot_id,),
+        ).fetchall()
+    return [str(row[0]) for row in rows]
 
 
 def run_capture_payload(
@@ -23,6 +43,10 @@ def run_capture_payload(
     if str(payload.get("sport", "")).lower() != "cba":
         raise ValueError("CBA runner rejects non-CBA page captures")
     snapshot = validate_page_snapshot(payload)
+    existing = _existing_snapshot_predictions(database_path, snapshot.snapshot_id)
+    if existing:
+        return {"sport": "cba", "snapshot_id": snapshot.snapshot_id,
+                "status": "ALREADY_ARCHIVED", "existing_prediction_ids": existing}
     return run_cba_prediction_from_trained_model(
         payload, historical_games, database_path=database_path,
         model_dir=model_dir, n_simulations=n_simulations,

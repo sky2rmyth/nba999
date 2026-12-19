@@ -13,6 +13,7 @@ from .history import fit_football_history
 from .market_simulation import simulate_football
 from .page_snapshot import validate_page_snapshot
 from .score_model import estimate_goal_parameters
+from .recommendation_gate import evaluate_direction
 
 
 def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: list[dict[str,Any]]|None,
@@ -79,14 +80,15 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         chosen=next((x for x in evaluation["sides"] if x["selection"]==candidate),None)
         # Goal-score history is not historical odds/market-label calibration.
         # Preserve the candidate for analysis, but suppress uncalibrated picks.
-        selection="NO_BET"
+        selection=candidate
+        gate=evaluate_direction(probability=chosen["probability"] if chosen else 0.0, decimal_odds=chosen["odds"] if chosen else None)
         direction_verified = market.direction_verified if market.market=="asian_handicap" else None
         hold_reason=("BASELINE_HOLD: football score model has no historical odds labels "
                      "or out-of-sample betting calibration; diagnostic candidate="+candidate)
         if market.market=="asian_handicap" and not direction_verified:
             hold_reason += "; PROVISIONAL_ONLY: handicap side mapping has not been independently verified"
         pred={"prediction_id":str(uuid.uuid4()),"snapshot_id":snap.snapshot_id,"sport":"football",
-              "market":market.market,"selection":selection,"diagnostic_candidate":candidate,"direction_verified":direction_verified,
+              "market":market.market,"selection":selection,"recommendation_status":gate["status"],"recommendation_gate":gate,"diagnostic_candidate":candidate,"direction_verified":direction_verified,
               "decision_reason":hold_reason,"line":market.line,
               "odds":chosen["odds"] if chosen else None,
               "model_probability":chosen["probability"] if chosen else None,
@@ -97,7 +99,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
               "away_lambda":params.away_lambda,"rho":params.rho},
               "source_label":market.source_label,"timing":market.timing,"code_commit":code_commit}
         store.save_prediction(pred)
-        results.append({"market":market.market,"status":"BASELINE_HOLD","selection":pred["selection"],
+        results.append({"market":market.market,"status":"DIRECTIONAL_LEAN_ONLY","selection":pred["selection"],"recommendation_status":gate["status"],
                         "diagnostic_candidate":candidate,"direction_verified":direction_verified,"reason":hold_reason,
                         "prediction_id":pred["prediction_id"],"evaluation":evaluation})
 
@@ -122,7 +124,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         winner_reason = "BASELINE_HOLD: no usable 1X2 odds in page; score-derived 1X2 direction only"
         winner_prediction_row = {
             "prediction_id": winner_id, "snapshot_id": snap.snapshot_id, "sport": "football",
-            "market": "1x2", "selection": "NO_BET", "diagnostic_candidate": winner_side,
+            "market": "1x2", "selection": winner_side, "recommendation_status": "DIRECTIONAL_LEAN_ONLY", "diagnostic_candidate": winner_side,
             "direction_verified": None, "decision_reason": winner_reason, "line": 0.0,
             "odds": None, "model_probability": winner_probability, "edge": None,
             "expected_value": None, "model_version": model_version,
@@ -140,7 +142,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                         "reason": winner_reason, "prediction_id": winner_id,
                         "evaluation": winner_eval})
         winner_prediction = {"selection": winner_side, "probability": winner_probability,
-                             "status": "DIAGNOSTIC_ONLY_NO_1X2_ODDS"}
+                             "status": "DIRECTIONAL_LEAN_ONLY_NO_1X2_ODDS"}
     else:
         winner_side = one_x_two_result["diagnostic_candidate"]
         winner_probability = next((side["probability"] for side in one_x_two_result["evaluation"]["sides"]
@@ -149,7 +151,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                              "status": "BASELINE_HOLD"}
 
     return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
-            "model_version":model_version,"competition":classification,"model_route":route,"status":"BASELINE_HOLD_NOT_CALIBRATED","historical_fit":{"game_count":fitted["historical_game_count"],
+            "model_version":model_version,"competition":classification,"model_route":route,"status":"DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING","historical_fit":{"game_count":fitted["historical_game_count"],
             "excluded_future_games":fitted["excluded_future_games"],"as_of":fitted["as_of"]},
             "simulation":sim,"cross_book_consensus":aggregate_market_consensus([m.__dict__ for m in snap.markets]),
             "results":results,"winner_prediction":winner_prediction,"archive_counts":store.counts()}

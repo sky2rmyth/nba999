@@ -47,12 +47,12 @@ def test_nba_pipeline_simulates_both_markets_and_archives_as_hold(tmp_path):
         snapshot(), rows, database_path=str(tmp_path / "nba.sqlite"),
         min_training_rows=150, n_simulations=10_000,
     )
-    assert result["model_status"] == "SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
     assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["historical_fit"]["excluded_future_games"] == 1
     assert result["archive_counts"] == {"snapshots": 1, "predictions": 3, "settlements": 0}
-    assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
+    assert all(x["status"] == "DIRECTIONAL_LEAN_ONLY" for x in result["results"])
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert all(x["simulation"]["simulation_count"] == 10_000 for x in result["results"])
@@ -67,7 +67,7 @@ def test_nba_pipeline_keeps_provisional_direction_for_unverified_handicap(tmp_pa
         data, history_rows(), database_path=str(tmp_path / "nba-unverified.sqlite"),
         min_training_rows=150, n_simulations=10_000,
     )
-    assert result["results"][0]["status"] == "BASELINE_HOLD"
+    assert result["results"][0]["status"] == "DIRECTIONAL_LEAN_ONLY"
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][0]["direction_verified"] is False
     assert "PROVISIONAL_ONLY" in result["results"][0]["reason"]
@@ -82,7 +82,7 @@ def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):
         min_training_rows=150, n_simulations=10_000,
     )
     ml = next(x for x in result["results"] if x["market"] == "moneyline")
-    assert ml["status"] == "BASELINE_HOLD"
-    assert ml["selection"] == "NO_BET"
+    assert ml["status"] == "DIRECTIONAL_LEAN_ONLY"
+    assert ml["selection"] in {"HOME", "AWAY"}
     assert ml["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["archive_counts"]["predictions"] == 3

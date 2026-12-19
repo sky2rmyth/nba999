@@ -88,6 +88,37 @@ def external_market_benchmark():
     return result
 
 
+
+
+def load_analysis_feedback_pool():
+    """Ingest recovered match analyses for audit and future market calibration."""
+    paths = sorted((DATA_DIR / "training").glob("analysis-feedback-*.jsonl"))
+    rows, malformed = [], 0
+    for path in paths:
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    malformed += 1
+    unique = {}
+    for row in rows:
+        key = (row.get("sport"), row.get("match_id"))
+        if key not in unique:
+            unique[key] = row
+    records = list(unique.values())
+    return {
+        "files": [p.name for p in paths],
+        "record_count": len(records),
+        "result_known_count": sum(r.get("label_status") == "result_known" for r in records),
+        "production_calibration_eligible_count": sum(r.get("production_model_fit_eligible") is True for r in records),
+        "malformed_lines": malformed,
+        "policy": "Feedback records are retained for audit and future market calibration; uncalibrated/manual probabilities are not used to fit production probabilities.",
+    }
+
+
 def run_training():
     rows = load_results()
     if not rows:
@@ -162,7 +193,7 @@ def run_training():
         "model_version":MODEL_VERSION,"trained_at":datetime.now(timezone.utc).isoformat(),
         "data_source":"OpenFootball football.json, CC0 public domain",
         "data_sha256":digest.hexdigest(),"source_files":[p.name for p in source_files],
-        "total_matches":len(rows),"competitions":sorted(by_comp),
+        "total_matches":len(rows),\n        "analysis_feedback_pool":load_analysis_feedback_pool(),"competitions":sorted(by_comp),
         "train_test_protocol":"expanding chronological walk-forward; test from 2023-07-01; same-day games excluded from history",
         "date_precision":"source provides calendar date; 00:00 UTC is a date marker, not asserted kickoff time",
         "overall":{"model":{"1x2":score_bucket(all_model["1x2"]),"over_under_2_5":score_bucket(all_model["total"]),"btts":score_bucket(all_model["btts"])},

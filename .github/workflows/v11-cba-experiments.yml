@@ -4,7 +4,9 @@ on:
     branches: [v11/cba-experiments]
   pull_request:
     branches: [v11/cba-experiments]
-  schedule:\n    - cron: '30 2 * * *'\n  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest

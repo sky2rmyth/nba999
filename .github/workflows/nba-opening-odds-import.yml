@@ -6,6 +6,7 @@ on:
       - v10/nba-independent
     paths:
       - "nba-quant-system-v10/data/training/games.jsonl"
+      - ".github/workflows/nba-opening-odds-import.yml"
   workflow_dispatch:
 
 permissions:

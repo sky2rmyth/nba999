@@ -2,26 +2,35 @@
 
 Updated: 2026-12-19
 
-## Current decision
+## Decision: a free route exists, but it is not bulk-download
 
-No external historical CBA odds archive has been imported into V10 yet. The project accepts only data with an explicit license or terms that permit the intended automated research/model-training use. Free-to-view or free-to-download does not by itself grant that permission.
+A compliant-looking free collection route has now been identified through HoopsAPI:
 
-## Sources checked and excluded
+- The Free plan includes 10 requests per day across competitions/providers.
+- The API's finished-game endpoint `GET /v1/games/{game_id}` serves archived games with closing odds on every plan.
+- The API covers Chinese CBA, and the 2026-27 season is listed with 180 games as of 17 December 2026.
+- Full past-season bulk downloads (including 2025-26 and earlier CBA seasons since 2021-22) require the paid Data plan. A free sample covering the first 20% of a season is offered after signup.
+- Terms permit use of the API for the user's own purposes but prohibit resale, redistribution or sublicensing of raw odds data. The terms do not expressly name model training, so large-scale retention/training should be confirmed with the provider first.
 
-- **Bet-Done China CBA database:** publicly offers CSV/XLSX historical match and odds tables (2015–2025), but its Terms of Use state that knowledge-base files are for personal, non-commercial use and prohibit reselling and bulk automated downloading. This does not grant permission for this automated model-training pipeline. Do not ingest unless the rights holder provides written permission for this use.
+References:
+- API documentation: https://hoopsapi.com/docs
+- Historical CBA season and sample policy: https://hoopsapi.com/historical-data
+- Pricing: https://hoopsapi.com/pricing
+- Terms: https://hoopsapi.com/legal/terms
+
+## Sources excluded
+
+- **Bet-Done China CBA database:** its Terms of Use state that knowledge-base files are for personal, non-commercial use and prohibit reselling and bulk automated downloading. Do not ingest into this automated pipeline without written permission.
   - Database: https://bet-done.com/en/knowledge/databases/basketball/china-china-cba
   - Terms: https://bet-done.com/en/about/terms
-- **HoopsAPI:** historical CBA closing odds are part of its paid Data plan. Excluded because the project requires free sources.
-  - https://hoopsapi.com/historical-data
-- **Olivier Sports Data FIBA sample:** a free evaluation sample exists, but the full dataset is sold under a single-user commercial license. The public sample's separate redistribution/model-training permissions are not sufficiently explicit for this pipeline. Do not ingest pending explicit permission.
-  - https://huggingface.co/datasets/oliviersportsdata/fiba-basketball-timestamped-odds-sample
-- **Public basketball-data-index GitHub repository:** contains references to international/CBA odds files, but the repository has no declared license. Public availability is not a training license. Excluded pending permission.
-  - https://github.com/nickth3man/basketball-data-index
 
-## Next acceptable routes
+## Next implementation step
 
-1. Find a CBA historical results/odds dataset under CC0, CC BY, ODC-By, or another explicit license permitting automated analysis and model training.
-2. Obtain written permission from the data owner for automated ingestion and model training.
-3. Continue accumulating our own numbered CBA pregame snapshots, odds, model probabilities and verified settlements. These user-generated records can be used for internal calibration and backtesting.
+1. Create a free HoopsAPI account and API key.
+2. Add the key as a GitHub Actions secret named `HOOPSAPI_KEY` (never commit the key to the repository).
+3. Use the free request quota to collect CBA closing odds for games whose IDs have been captured from the upcoming-game feed. Keep raw odds private and do not upload them to this public repository or public artifacts.
+4. Request the free first-20% historical CBA sample if the provider makes it available to the account; ingest only after confirming the sample terms allow internal model training.
 
-Do not fabricate CBA market lines or transfer NBA/EPL lines into the CBA model. Keep CBA independent from NBA and football.
+Until the API key is configured, no HoopsAPI CBA odds have been downloaded. Do not claim CBA historical odds have been acquired.
+
+Keep CBA independent from NBA and football. Do not fabricate CBA market lines or transfer other leagues' odds into this model.

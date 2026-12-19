@@ -43,7 +43,8 @@ def simulate_markets(
     total_line: float,
     correlation: float = 0.10,
     n_simulations: int = 200_000,
-) -> dict[str, float | int | list[float]]:
+    residual_pairs: np.ndarray | list[list[float]] | None = None,
+) -> dict[str, float | int | list[float] | str]:
     """Use one coherent simulated score sample and full-stake Asian settlements.
 
     Sign convention: home_spread is added to the home score; negative means
@@ -64,9 +65,20 @@ def simulate_markets(
         [correlation * home_score_std * away_score_std, away_score_std ** 2],
     ]
     rng = np.random.default_rng(seed)
-    scores = rng.multivariate_normal(
-        [expected_home_score, expected_away_score], cov, size=n_simulations
-    )
+    if residual_pairs is not None:
+        residuals = np.asarray(residual_pairs, dtype=float)
+        if residuals.ndim != 2 or residuals.shape[1] != 2 or residuals.shape[0] < 100:
+            raise ValueError("residual_pairs must be an Nx2 array with at least 100 paired holdout residuals")
+        if not np.isfinite(residuals).all():
+            raise ValueError("residual_pairs must contain only finite values")
+        sampled_residuals = residuals[rng.integers(0, len(residuals), size=n_simulations)]
+        scores = np.asarray([expected_home_score, expected_away_score]) + sampled_residuals
+        simulation_method = "paired_empirical_holdout_residuals"
+    else:
+        scores = rng.multivariate_normal(
+            [expected_home_score, expected_away_score], cov, size=n_simulations
+        )
+        simulation_method = "bivariate_normal_fallback"
     scores = np.maximum(np.rint(scores), 0)
     home, away = scores[:, 0], scores[:, 1]
     margin = home - away
@@ -81,6 +93,7 @@ def simulate_markets(
 
     return {
         "simulation_count": int(n_simulations),
+        "simulation_method": simulation_method,
         "random_seed": int(seed),
         "expected_home_score": float(home.mean()),
         "expected_away_score": float(away.mean()),

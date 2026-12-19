@@ -99,7 +99,7 @@ jobs:
           set -euo pipefail
           git -C "$GITHUB_WORKSPACE" config user.name "github-actions[bot]"
           git -C "$GITHUB_WORKSPACE" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$GITHUB_WORKSPACE" add nba-quant-system-v10/data/prediction-archive.sqlite3
+          git -C "$GITHUB_WORKSPACE" add nba-quant-system-v10/data/prediction-archive.sqlite3 nba-quant-system-v10/data/events/predictions nba-quant-system-v10/data/events/settlements
           if git -C "$GITHUB_WORKSPACE" diff --cached --quiet; then
             echo "No new prediction archive output."
             exit 0

@@ -121,10 +121,13 @@ def run_cba_prediction(
         # Archive the score-baseline candidate, but do not issue a betting pick.
         selection = "NO_BET"
         selected = candidate
+        direction_verified = market.direction_verified if market.market == "spread" else None
         decision_reason = (
             "BASELINE_HOLD: CBA score baseline has no historical spread/total odds labels "
             "or out-of-sample betting calibration; diagnostic candidate=" + selected_key
         )
+        if market.market == "spread" and not direction_verified:
+            decision_reason += "; PROVISIONAL_ONLY: spread side mapping has not been independently verified"
         prediction_id = str(uuid.uuid4())
         now = datetime.now(timezone.utc).isoformat()
         prediction = {
@@ -135,6 +138,7 @@ def run_cba_prediction(
             "model_version": model_version,
             "code_commit": code_commit,
             "market": market.market,
+            "direction_verified": direction_verified,
             "selection": selection,
             "line": market.line,
             "odds": selected["odds"] if selected else None,
@@ -166,7 +170,7 @@ def run_cba_prediction(
         store.save_prediction(prediction)
         results.append({"market": market.market, "status": "BASELINE_HOLD",
                         "prediction_id": prediction_id, "selection": selection,
-                        "diagnostic_candidate": selected_key, "reason": decision_reason,
+                        "diagnostic_candidate": selected_key, "direction_verified": direction_verified, "reason": decision_reason,
                         "line": market.line, "simulation": sim,
                         "evaluation": evaluation})
 

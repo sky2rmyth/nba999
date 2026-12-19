@@ -146,7 +146,8 @@ def main():
         "reported_coverage":"1,237,935 matches; 207 top-tier domestic leagues + 20 international tournaments; 1888-2023",
         "retrieved_file":source_path, "sha256":sha256(blob), "bytes":len(blob)
     })
-    frames.append(normalize_schochastics(RAW / "schochastics-results.parquet"))\n    print("Loaded schochastics global results", len(frames[-1]), flush=True)
+    frames.append(normalize_schochastics(RAW / "schochastics-results.parquet"))
+    print("Loaded schochastics global results", len(frames[-1]), flush=True)
 
     # Independently licensed and provenance-documented supplement.
     wfd_url = "https://huggingface.co/datasets/mattcrawford/world-football-match-results/resolve/main/wfd-match-results-v1.0.0.zip"
@@ -165,17 +166,21 @@ def main():
         "reported_coverage":"114,654 matches; 57 competitions; 1888-89 to 2025-26",
         "retrieved_file":name, "sha256":sha256(wfd_blob), "bytes":len(wfd_blob)
     })
-    frames.append(normalize_wfd(RAW / "wfd-matches.csv"))\n    print("Loaded World Football Database supplement", len(frames[-1]), flush=True)
+    frames.append(normalize_wfd(RAW / "wfd-matches.csv"))
+    print("Loaded World Football Database supplement", len(frames[-1]), flush=True)
 
     combined = pd.concat(frames, ignore_index=True)
     # Exact-result dedup only; retain every source ID/URL/license in provenance.
     key = ["date","competition","home_team","away_team","home_goals","away_goals"]
-    combined["dedupe_key"] = combined[key[0]].fillna("").astype(str) + "|" + combined[key[1]].fillna("").astype(str) + "|" + combined[key[2]].fillna("").astype(str) + "|" + combined[key[3]].fillna("").astype(str) + "|" + combined[key[4]].fillna("").astype(str) + "|" + combined[key[5]].fillna("").astype(str)\n    combined["dedupe_key"] = combined["dedupe_key"].str.casefold()\n    print("Combined source rows; applying exact deduplication", len(combined), flush=True)
+    combined["dedupe_key"] = combined[key[0]].fillna("").astype(str) + "|" + combined[key[1]].fillna("").astype(str) + "|" + combined[key[2]].fillna("").astype(str) + "|" + combined[key[3]].fillna("").astype(str) + "|" + combined[key[4]].fillna("").astype(str) + "|" + combined[key[5]].fillna("").astype(str)
+    combined["dedupe_key"] = combined["dedupe_key"].str.casefold()
+    print("Combined source rows; applying exact deduplication", len(combined), flush=True)
     combined = combined.sort_values(["source_id"]).drop_duplicates("dedupe_key", keep="first")
     combined = combined.drop(columns=["dedupe_key"]).sort_values(["date","competition","home_team"], na_position="last")
     combined["home_goals"] = combined["home_goals"].astype("Int64")
     combined["away_goals"] = combined["away_goals"].astype("Int64")
-    print("Writing global Parquet and compressed CSV", len(combined), flush=True)\n    combined.to_parquet(OUT / "football-global-results.parquet", index=False)
+    print("Writing global Parquet and compressed CSV", len(combined), flush=True)
+    combined.to_parquet(OUT / "football-global-results.parquet", index=False)
     combined.to_csv(OUT / "football-global-results.csv.gz", index=False, compression="gzip")
     manifest.update({
         "status":"success", "rows_after_exact_dedup":int(len(combined)),

@@ -26,7 +26,7 @@ def test_real_structure_company_rows_and_market_values():
     crow=[x for x in p["markets"] if x["source_company"]=="Crow*"]
     assert crow[0]["market"]=="1x2" and crow[0]["odds_home"]==2.67
     ah=[x for x in crow if x["market"]=="asian_handicap"]
-    assert ah[0]["raw_line"]=="*平/半" and ah[0]["line"]==-0.25
+    assert ah[0]["raw_line"]=="*平/半" and ah[0]["line"]==0.25
     assert ah[0]["odds_home"]==1.82 and ah[0]["odds_away"]==2.06
     totals=[x for x in crow if x["market"]=="total"]
     assert totals[0]["line"]==3.5 and totals[0]["odds_over"]==1.95

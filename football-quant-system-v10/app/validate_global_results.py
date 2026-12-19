@@ -33,7 +33,7 @@ def validate_frame(df):
     continent=_series(df,"competition_continent").map(norm)
     wfd_id=_series(df,"competition_id").map(norm)
     comp=("SCH:"+level+":"+continent+":"+competition)
-    comp=comp.where(source.eq("schochastics_football_data"),"")
+    comp=comp.where(source.eq("schochastics_football_data") & competition.ne(""),"")
     comp=comp.where(~source.eq("world_football_database"),"")
     comp=comp.mask(source.eq("world_football_database") & wfd_id.ne(""),"WFD:"+wfd_id)
     home=_series(df,"home_team","").fillna("").astype(str).str.strip()
@@ -69,8 +69,8 @@ def validate_frame(df):
       ("season","season"),("stage","round")]:
         out[target]=_series(df,src).where(_series(df,src).notna(),None)
     out["home_team"]=home; out["away_team"]=away
-    out["home_team_id"]=source+":"+home_id.where(home_id.ne(""),"")
-    out["away_team_id"]=source+":"+away_id.where(away_id.ne(""),"")
+    out["home_team_id"]=(source+":"+home_id).where(home_id.ne(""),"")
+    out["away_team_id"]=(source+":"+away_id).where(away_id.ne(""),"")
     out["home_goals"]=hg; out["away_goals"]=ag
     for target,src in [("half_home_goals","half_home_goals"),("half_away_goals","half_away_goals"),
                        ("pen_home","pen_home"),("pen_away","pen_away")]:

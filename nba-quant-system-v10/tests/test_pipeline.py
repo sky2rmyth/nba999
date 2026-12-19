@@ -95,7 +95,7 @@ def test_v11_entrypoint_persists_model_version_audit_and_market_predictions(tmp_
     database = tmp_path / "nba-v11-audit.sqlite"
     result = run_nba_prediction_from_history(
         snapshot(), history_rows(), database_path=str(database),
-        min_training_rows=150, n_simulations=5_000,
+        min_training_rows=150, n_simulations=10_000,
         model_version="NBA-V11-RIDGE-ELO-TEST",
         code_commit="test-commit-nba-v11",
     )
@@ -114,4 +114,4 @@ def test_v11_entrypoint_persists_model_version_audit_and_market_predictions(tmp_
         assert payload["model_audit"]["training_rows"] >= 150
         assert payload["model_audit"]["feature_count"] == 20
         assert payload["model_audit"]["fit_metrics"]["model_family"] == "standardized_ridge"
-        assert payload["simulation"]["simulation_count"] == 5_000
+        assert payload["simulation"]["simulation_count"] == 10_000

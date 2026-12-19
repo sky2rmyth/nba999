@@ -14,11 +14,14 @@ def main():
     parser.add_argument("--output", default=str(ROOT / "data" / "training" / "v11-score-bakeoff.json"))
     args = parser.parse_args()
     games = load_cached_games(args.cache, "nba")
-    x, yh, ya, dates = build_pregame_score_examples(games)
-    if len(x) < 300:
-        raise RuntimeError(f"only {len(x)} leakage-safe examples; need at least 300")
+    x, yh, ya, dates = build_pregame_score_examples(games, include_elo=False)
+    x_elo, yh_elo, ya_elo, dates_elo = build_pregame_score_examples(games, include_elo=True)
+    if len(x) < 300 or len(x_elo) != len(x):
+        raise RuntimeError(f"invalid leakage-safe examples: base={len(x)}, elo={len(x_elo)}")
     split = int(len(x) * 0.8)
-    report = compare_score_regressors(x, yh, ya, split)
+    base_report = compare_score_regressors(x, yh, ya, split)
+    elo_report = compare_score_regressors(x_elo, yh_elo, ya_elo, split)
+    report = {"base_17_features": base_report, "elo_augmented_20_features": elo_report}
     report.update({
         "sport": "nba",
         "model_track": "NBA-V11-EXPERIMENTAL",
@@ -26,7 +29,7 @@ def main():
         "n_examples": int(len(x)),
         "first_test_event": dates[split],
         "last_test_event": dates[-1],
-        "feature_count": int(x.shape[1]),
+        "base_feature_count": int(x.shape[1]),\n        "elo_augmented_feature_count": int(x_elo.shape[1]),
         "same_timestamp_policy": "all games with identical timestamps are forecast before any result at that timestamp is added to team history",
         "market_validation": "NOT_AVAILABLE: score outcomes only; no historical spread/total odds labels in this experiment",
     })

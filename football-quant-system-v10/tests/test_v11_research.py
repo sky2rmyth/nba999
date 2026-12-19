@@ -1,0 +1,36 @@
+import pytest
+from app.v11_research import (fit_time_weighted_strengths, dynamic_goal_rates,
+                              bivariate_poisson_matrix, score_matrix_metrics)
+
+
+def game(day, home, away, hs, aws):
+    return {"sport":"football","event_time":f"2026-01-{day:02d}T12:00:00+00:00",
+            "home_team":home,"away_team":away,"home_score":hs,"away_score":aws}
+
+
+def test_time_decay_excludes_future_and_same_time_rows():
+    rows=[game(1,"A","B",2,0),game(2,"B","A",0,1),game(3,"A","B",5,0)]
+    fitted=fit_time_weighted_strengths(rows,"2026-01-03T12:00:00+00:00",min_team_games=1)
+    assert fitted["historical_game_count"] == 2
+    assert fitted["excluded_future_games"] == 1
+    assert fitted["profiles"]["A"]["games"] == 2
+
+
+def test_dynamic_goal_rates_positive():
+    rows=[game(1,"A","B",2,0),game(2,"B","A",0,1),game(3,"A","B",1,0),game(4,"B","A",1,1)]
+    fitted=fit_time_weighted_strengths(rows,"2026-01-05T12:00:00+00:00",min_team_games=1)
+    home,away=dynamic_goal_rates("A","B",fitted)
+    assert home > 0 and away > 0
+
+
+def test_bivariate_poisson_is_normalized_and_has_draw_probability():
+    matrix=bivariate_poisson_matrix(1.6,1.2,shared_lambda=0.2,max_goals=12)
+    assert sum(map(sum,matrix)) == pytest.approx(1.0)
+    metrics=score_matrix_metrics(matrix)
+    assert metrics["home_win"]+metrics["draw"]+metrics["away_win"] == pytest.approx(1.0)
+    assert metrics["draw"] > 0
+
+
+def test_bivariate_poisson_rejects_invalid_shared_component():
+    with pytest.raises(ValueError):
+        bivariate_poisson_matrix(1.0,1.2,shared_lambda=1.0)

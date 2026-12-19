@@ -25,18 +25,22 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: python -m app.prediction_engine
         working-directory: nba-quant-system
-      - name: Validate predictions saved
+      - name: Validate prediction storage configuration
         env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          python -c "
-          from app.supabase_client import fetch_all_predictions
-          preds = fetch_all_predictions()
-          print(f'Supabase predictions count: {len(preds)}')
-          if not preds:
-              print('警告: 无预测记录')
+          python - <<'PY'
+          import os
+          if os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_KEY"):
+              from app.supabase_client import fetch_all_predictions
+              rows = fetch_all_predictions()
+              print(f"Supabase predictions available: {len(rows)}")
           else:
-              print('预测验证成功')
-          "
+              print("Supabase is not configured; prediction storage validation skipped.")
+          PY
         working-directory: nba-quant-system

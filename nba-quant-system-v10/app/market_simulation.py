@@ -67,8 +67,8 @@ def simulate_markets(
     rng = np.random.default_rng(seed)
     if residual_pairs is not None:
         residuals = np.asarray(residual_pairs, dtype=float)
-        if residuals.ndim != 2 or residuals.shape[1] != 2 or residuals.shape[0] < 100:
-            raise ValueError("residual_pairs must be an Nx2 array with at least 100 paired holdout residuals")
+        if residuals.ndim != 2 or residuals.shape[1] != 2 or residuals.shape[0] < 30:
+            raise ValueError("residual_pairs must be an Nx2 array with at least 30 paired holdout residuals")
         if not np.isfinite(residuals).all():
             raise ValueError("residual_pairs must contain only finite values")
         sampled_residuals = residuals[rng.integers(0, len(residuals), size=n_simulations)]

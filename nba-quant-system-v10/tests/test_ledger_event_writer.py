@@ -52,3 +52,27 @@ def test_verified_result_creates_frozen_spread_settlement(tmp_path):
     assert out["created"] == 1
     item = json.loads(next((root/"data/events/settlements").glob("*.json")).read_text())
     assert item["status"] == "win" and item["selection"] == "AWAY"
+
+def test_v11_nested_prediction_event_matches_verified_result(tmp_path):
+    root = Path(tmp_path)
+    pred_dir = root / "data/events/predictions"
+    pred_dir.mkdir(parents=True)
+    nested = {"sport":"nba","prediction_id":"nba-v11-1","event_id":"729034",
+      "snapshot_id":"titan007-nba-729034","match_number":"NBA-729034",
+      "home_team":"Home","away_team":"Away","model_version":"NBA-V11",
+      "market":"spread","selection":"NO_BET","diagnostic_candidate":"AWAY",
+      "line":-4.5,"decision":"DIRECTIONAL_LEAN_ONLY"}
+    event = {"event_type":"prediction","sport":"nba","event_id":"prediction:nba-v11-1",
+      "prediction_id":"nba-v11-1","snapshot_id":nested["snapshot_id"],
+      "model_version":"NBA-V11","market":"spread","selection":"NO_BET",
+      "decision":"DIRECTIONAL_LEAN_ONLY","simulation":{"runs":10000,"seed":7},
+      "recommendations":[{"market":"spread","selection":"AWAY","decision":"DIRECTIONAL_LEAN_ONLY"}],
+      "prediction":nested}
+    (pred_dir/"nba-v11-1.json").write_text(json.dumps(event),encoding="utf-8")
+    result = {"sport":"nba","status":"final","match_number":"NBA-729034",
+      "home_team":"Home","away_team":"Away","final_score":{"home":100,"away":105},
+      "source_url":"https://example.org/score","verified_at":"2026-12-19T00:00:00Z"}
+    out = settle_result(result,root)
+    assert out["matched_predictions"] == 1
+    item = json.loads(next((root/"data/events/settlements").glob("*.json")).read_text())
+    assert item["status"] == "win" and item["selection"] == "AWAY"

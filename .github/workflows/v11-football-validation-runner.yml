@@ -1,0 +1,32 @@
+name: Football V11 isolated validation runner
+on:
+  push:
+    branches: [v11/nba-experiments]
+    paths:
+      - ".github/workflows/v11-football-validation-runner.yml"
+  workflow_dispatch:
+jobs:
+  validate-football:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: v11/football-experiments
+          path: football-v11
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install football-only dependencies
+        run: pip install -r football-v11/football-quant-system-v10/requirements.txt
+      - name: Run football V11 unit tests
+        working-directory: football-v11/football-quant-system-v10
+        run: PYTHONPATH=. pytest -q tests/test_v11_research.py
+      - name: Run paired chronological football experiment
+        working-directory: football-v11/football-quant-system-v10
+        run: PYTHONPATH=. python -m app.run_v11_research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-v11-walk-forward-report
+          path: football-v11/football-quant-system-v10/data/training/v11-walk-forward-report.json
+          if-no-files-found: error

@@ -28,7 +28,7 @@ def test_validate_game_list_keeps_only_valid_identified_games():
     assert len(rows) == 1
     assert rows[0]["game_id"] == 101
     assert rows[0]["competition"] == "CBA"
-    assert rows[0]["archived"] is False
+    assert "archived" not in rows[0]
 
 
 def test_validate_game_list_rejects_unexpected_schema():

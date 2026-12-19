@@ -90,3 +90,14 @@ Additional links:
 TipsAudit 署名要求：链接至 https://tipsaudit.com 。其数据许可为 CC BY 4.0；原始数据文件保存在 `tipsaudit-1x2-public-ccby.csv`。
 
 训练产物和 walk-forward 指标由 `app/train_model.py` 可重复生成；报告明确区分模型与频率基线，并将 AH、赔率 EV/ROI/CLV 标记为未验证。
+
+
+## 免费全球赛果数据获取任务（2026-12-19）
+
+新增自动获取器：`app/acquire_global_results.py`。它只使用无需付费的数据源：
+1. `schochastics/football-data`：ODC-By，项目说明列出 1,237,935 场、207 个顶级国内联赛和 20 项国际赛事（截至 2023）。保留署名与来源。
+2. World Football Database 开放子集：CC BY 4.0，114,654 场、57 项赛事（1888–89 至 2025–26）。保留署名与逐行来源。
+
+自动任务输出规范化 Parquet、CSV.GZ、原始下载及 SHA-256 manifest 为 GitHub Actions artifact，不把大型原始数据塞入 Git 历史。每周自动更新，也可手动触发。下载完成后才会报告真实入库数量；本次代码提交不等于数据已经下载。
+
+本批数据是赛果数据，不含历史盘口赔率。它能扩展球队攻防强度、进球分布和 1X2 赛果训练样本；不能单独证明亚洲让球、大小球盘口命中率或 ROI。

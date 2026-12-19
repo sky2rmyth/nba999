@@ -65,3 +65,21 @@ def test_nba_v11_runner_normalizes_real_titan007_capture_and_team_names():
     assert first_spread["line"] == -13.0
     assert first_spread["home_odds"] == 1.94
     assert first_spread["direction_verified"] is False
+
+
+def test_nba_v11_production_entry_processes_real_spurs_bulls_page_capture(tmp_path):
+    source = ROOT / "data" / "page-captures" / "729034.json"
+    raw = json.loads(source.read_text(encoding="utf-8"))
+    games = load_cached_games(ROOT / "data" / "training" / "games.jsonl", "nba")
+    database = tmp_path / "nba-spurs-bulls-v11.sqlite3"
+    result = run_capture_payload(raw, games, database_path=str(database), n_simulations=10_000)
+    assert result["sport"] == "nba"
+    assert result["model_version"].startswith("NBA-V11")
+    assert result["event_id"] == "729034"
+    assert result["archive_counts"]["predictions"] >= 80
+    assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
+    with sqlite3.connect(database) as db:
+        snapshot = db.execute("SELECT home_team, away_team FROM page_snapshots").fetchone()
+        count = db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
+    assert snapshot == ("San Antonio Spurs", "Chicago Bulls")
+    assert count >= 80

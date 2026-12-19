@@ -62,3 +62,19 @@ def test_pregame_builder_batches_identical_timestamps():
     assert x[0,0] == pytest.approx(x[1,7])
     assert x[0,7] == pytest.approx(x[1,0])
     assert len(yh)==len(ya)==len(dates)==2
+
+
+def test_elo_augmented_features_add_three_pregame_columns():
+    from app.v11_research import build_pregame_score_examples
+    games=[]
+    for day in range(1,6):
+        games.append({"datetime":f"2026-01-{day:02d}T12:00:00+00:00","home_team":"A","visitor_team":"C",
+                      "home_team_score":100+day,"visitor_team_score":90})
+        games.append({"datetime":f"2026-01-{day:02d}T13:00:00+00:00","home_team":"B","visitor_team":"C",
+                      "home_team_score":80+day,"visitor_team_score":90})
+    games.append({"datetime":"2026-01-07T12:00:00+00:00","home_team":"A","visitor_team":"B",
+                  "home_team_score":110,"visitor_team_score":95})
+    x, yh, ya, dates=build_pregame_score_examples(games,include_elo=True)
+    assert x.shape == (1,20)
+    assert x[0,17] != x[0,18]
+    assert 0 < x[0,19] < 1

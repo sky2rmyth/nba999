@@ -180,7 +180,7 @@ def run_cba_prediction(
 
     # Always archive a score-derived winner direction when no ML market was captured.
     moneyline_result = next((r for r in results if r.get("market") == "moneyline"
-                             and r.get("status") == "BASELINE_HOLD"), None)
+                             and r.get("status") in {"BASELINE_HOLD", "DIRECTIONAL_LEAN_ONLY"}), None)
     if moneyline_result is None:
         results = [r for r in results if not (r.get("market") == "moneyline"
                                                and r.get("status") == "SKIPPED")]
@@ -328,7 +328,7 @@ def run_cba_prediction_from_trained_model(
         min_edge=min_edge, min_ev=min_ev, raw_page_content=raw_page_content,
         code_commit=code_commit, trained_score_parameters=params,
     )
-    result["model_status"] = "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    result["model_status"] = "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     result["trained_model_audit"] = {
         "model_version": bundle.get("model_version"),
         "training_samples": bundle.get("training_samples"),

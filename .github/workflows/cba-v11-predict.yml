@@ -1,4 +1,4 @@
-name: CBA V11 production page-capture prediction
+name: CBA V11 page-capture runner (research; uncalibrated)
 
 on:
   push:

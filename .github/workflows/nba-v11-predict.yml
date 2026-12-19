@@ -1,4 +1,4 @@
-name: NBA V11 production page-capture prediction
+name: NBA V11 page-capture runner (research; uncalibrated)
 
 on:
   push:

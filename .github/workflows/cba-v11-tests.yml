@@ -1,4 +1,4 @@
-name: CBA V10 tests
+name: CBA V11 regression tests
 
 on:
   push:

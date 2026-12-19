@@ -1,4 +1,4 @@
-name: Football V10 tests
+name: Football V11 regression tests
 
 permissions:
   contents: read

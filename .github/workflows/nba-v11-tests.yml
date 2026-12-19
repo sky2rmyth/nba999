@@ -1,4 +1,4 @@
-name: NBA V10 dataset tests
+name: NBA V11 regression tests
 
 on:
   push:

@@ -2,9 +2,10 @@
 from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
-from app.evaluation import settle_prediction, settle_football
-
 SPORT = "football"
+from app.evaluation import settle_prediction
+if SPORT == "football":
+    from app.evaluation import settle_football
 
 def canonical(x):
     return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -132,12 +133,14 @@ def settle_result(result: dict, root: Path) -> dict:
                 selection, parsed_line = _football_selection(market, label, home, away)
                 if not selection: continue
                 line = rec.get("line")
-                if line is None and market == "asian_handicap":
+                if market == "asian_handicap" and parsed_line is not None:
+                    line = parsed_line if selection == "HOME" else -parsed_line
+                elif line is None and market == "asian_handicap":
                     line = rec.get("normalized_home_line", params.get("handicap_home_line", params.get("handicap_home_line_reference")))
-                    if line is None and parsed_line is not None:
-                        line = parsed_line if selection == "HOME" else -parsed_line
-                if line is None and market == "total":
-                    line = params.get("total_line", params.get("total_line_reference", parsed_line))
+                if market == "total" and parsed_line is not None:
+                    line = parsed_line
+                elif line is None and market == "total":
+                    line = params.get("total_line", params.get("total_line_reference"))
                 if market in {"asian_handicap","total"} and line is None: continue
                 status = settle_football(market, selection, float(line) if line is not None else None, hs, aw)
                 item = dict(common_fields,event_id=f"settlement:{pid}:{idx}:{selection}:{line}:{hs}:{aw}",

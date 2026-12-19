@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       capture_path:
-        description: JSON path under nba-quant-system-v10/data/page-captures
+        description: Path relative to package: data/page-captures/<file>.json
         required: true
         type: string
       first_season:
@@ -48,7 +48,7 @@ jobs:
       - name: Run NBA V10 capture prediction
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-          GITHUB_SHA: ${{ github.sha }}
+          CODE_COMMIT: ${{ github.sha }}
         run: >
           python -m scripts.run_prediction
           --capture "${{ inputs.capture_path }}"

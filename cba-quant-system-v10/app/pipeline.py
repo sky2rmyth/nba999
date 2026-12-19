@@ -24,9 +24,9 @@ def run_cba_prediction(
     snapshot_payload: dict[str, Any],
     team_profiles: dict[str, TeamProfile],
     *,
-    league_pace: float,
-    league_offensive_rating: float,
-    home_court_points: float,
+    league_pace: float | None,
+    league_offensive_rating: float | None,
+    home_court_points: float | None,
     database_path: str,
     model_version: str = "CBA-V10.1",
     n_simulations: int = 200_000,
@@ -47,6 +47,8 @@ def run_cba_prediction(
     if trained_score_parameters is None:
         if snapshot.home_team not in team_profiles or snapshot.away_team not in team_profiles:
             raise ValueError("missing CBA TeamProfile; refusing to invent team statistics")
+        if league_pace is None or league_offensive_rating is None or home_court_points is None:
+            raise ValueError("league pace, offensive rating and home-court points are required for the CBA baseline")
         params = estimate_score_parameters(
             team_profiles[snapshot.home_team], team_profiles[snapshot.away_team],
             league_pace, league_offensive_rating, home_court_points,
@@ -336,4 +338,71 @@ def run_cba_prediction_from_trained_model(
         "holdout": holdout, "feature_audit": feature_audit,
         "probability_calibration": "NOT_AVAILABLE: historical market odds labels are absent",
     }
+    return result
+
+
+
+def run_cba_prediction_from_history_v11(
+    snapshot_payload: dict[str, Any],
+    historical_games: list[dict[str, Any]],
+    *,
+    database_path: str,
+    min_training_rows: int = 150,
+    model_version: str = "CBA-V11-RIDGE-ELO-EXPERIMENTAL",
+    n_simulations: int = 200_000,
+    min_edge: float = 0.02,
+    min_ev: float = 0.01,
+    raw_page_content: str | None = None,
+    code_commit: str | None = None,
+) -> dict[str, Any]:
+    """V11 CBA score-only candidate: standardized Ridge + Elo, isolated from NBA."""
+    from .train_history import final, game_time
+    from .v11_research import (
+        build_pregame_score_examples, build_live_score_features,
+        fit_v11_ridge_score_models,
+    )
+    snapshot = validate_page_snapshot(snapshot_payload)
+    if snapshot.sport != "cba":
+        raise ValueError("CBA V11 history pipeline accepts CBA snapshots only")
+    event_time = datetime.fromisoformat(snapshot.event_time.replace("Z", "+00:00"))
+    if event_time.tzinfo is None:
+        event_time = event_time.replace(tzinfo=timezone.utc)
+    pregame = []
+    for game in historical_games:
+        if not final(game):
+            continue
+        when = game_time(game)
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        if when < event_time:
+            pregame.append(game)
+    x_rows, home_y, away_y, dates = build_pregame_score_examples(pregame, include_elo=True)
+    if len(x_rows) < min_training_rows:
+        raise ValueError(f"only {len(x_rows)} leakage-safe CBA V11 rows; need {min_training_rows}")
+    x = np.asarray(x_rows, dtype=float)
+    home_model, away_model, home_std, away_std, corr, fit_metrics, paired_residuals = (
+        fit_v11_ridge_score_models(x, home_y, away_y, alpha=12.0)
+    )
+    live_x, feature_audit = build_live_score_features(
+        historical_games, snapshot.home_team, snapshot.away_team,
+        event_time.isoformat(), home_advantage=55.0,
+    )
+    params = ScoreParameters(
+        expected_home_score=float(home_model.predict(live_x)[0]),
+        expected_away_score=float(away_model.predict(live_x)[0]),
+        home_score_std=home_std, away_score_std=away_std,
+        score_correlation=corr, projected_pace=0.0,
+    )
+    result = run_cba_prediction(
+        snapshot_payload, {}, league_pace=None, league_offensive_rating=None,
+        home_court_points=None, database_path=database_path,
+        model_version=model_version, n_simulations=n_simulations,
+        min_edge=min_edge, min_ev=min_ev, raw_page_content=raw_page_content,
+        code_commit=code_commit, trained_score_parameters=params,
+    )
+    result["model_fit_metrics"] = fit_metrics
+    result["feature_audit"] = feature_audit
+    result["training_rows"] = int(len(x))
+    result["feature_contract"] = "17 rolling score features + home Elo + away Elo + Elo home-win probability"
+    result["pace_note"] = "No possessions source used; V11 score regression predicts points directly."
     return result

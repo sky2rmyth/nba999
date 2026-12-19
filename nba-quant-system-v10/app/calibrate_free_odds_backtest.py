@@ -72,16 +72,24 @@ def line_profit(hs,aw,line,market,side,price):
 
 def add(acc,p):
     acc["bets"]+=1; acc["profit"]+=p
+    acc.setdefault("profit_samples",[]).append(float(p))
     if p>1e-9:acc["wins"]+=1
     elif p< -1e-9:acc["losses"]+=1
     else:acc["pushes"]+=1
 
 def finish(a):
     n=a["wins"]+a["losses"]
+    profits=np.asarray(a.get("profit_samples",[]),dtype=float)
+    roi_ci=None
+    if len(profits)>=30:
+        rng=np.random.default_rng(20261219)
+        samples=rng.integers(0,len(profits),size=(2000,len(profits)))
+        means=profits[samples].mean(axis=1)
+        roi_ci=[float(np.quantile(means,0.025)),float(np.quantile(means,0.975))]
     return {"bets":a["bets"],"wins":a["wins"],"losses":a["losses"],"pushes":a["pushes"],
       "decisive_hit_rate":a["wins"]/n if n else None,
       "flat_stake_roi":a["profit"]/a["bets"] if a["bets"] else None,
-      "profit_units":a["profit"]}
+      "flat_stake_roi_95_ci":roi_ci,"profit_units":a["profit"]}
 
 
 def probability_quality(probabilities, labels, bins=10):
@@ -138,7 +146,7 @@ def main():
         raw_acc={"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0}
         fav_acc={"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0}
         cal_acc={"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0}
-        raw_probs=[]; cal_probs=[]; labels=[]
+        raw_probs=[]; cal_probs=[]; market_probs=[]; labels=[]
         for r in test:
             pbase,pp=raw_base_probability(r,market)
             pcal=sigmoid(float(cal.predict_proba([[logit(pbase)]])[0][1]))
@@ -160,7 +168,16 @@ def main():
                 pass
             # Outcome for the base side, with quarter-line pushes excluded from hit-rate.
             y=base_result(r,market)
+            if market in ("ML","Spread"):
+                inv_home=1.0/float(source["price_home"])
+                inv_away=1.0/float(source["price_away"])
+                market_base_probability=inv_home/(inv_home+inv_away)
+            else:
+                inv_over=1.0/float(source["price_over"])
+                inv_under=1.0/float(source["price_under"])
+                market_base_probability=inv_over/(inv_over+inv_under)
             labels.append(y); raw_probs.append(pbase); cal_probs.append(pcal)
+            market_probs.append(market_base_probability)
             # Raw model and market favourite profits are already independently settled.
             add(raw_acc,float(r["actual_profit_units"]))
             add(fav_acc,float(r["market_favourite_profit_units"]))
@@ -197,6 +214,7 @@ def main():
         labels_arr=np.asarray([labels[i] for i in valid],float)
         raw_arr=np.asarray([raw_probs[i] for i in valid],float)
         cal_arr=np.asarray([cal_probs[i] for i in valid],float)
+        market_arr=np.asarray([market_probs[i] for i in valid],float)
         report["markets"][market]={
           "calibration_rows":len(train),"test_rows":len(test),
           "calibrator":{"type":"Platt logistic","slope":float(cal.coef_[0][0]),"intercept":float(cal.intercept_[0])},
@@ -204,6 +222,7 @@ def main():
           "test_conditional_brier_calibrated":float(np.mean((cal_arr-labels_arr)**2)),
           "raw_probability_quality":probability_quality(raw_arr,labels_arr),
           "calibrated_probability_quality":probability_quality(cal_arr,labels_arr),
+          "no_vig_market_probability_quality":probability_quality(market_arr,labels_arr),
           "raw_model_test":finish(raw_acc),"market_favourite_test":finish(fav_acc),
           "calibrated_model_test":finish(cal_acc)}
     (DATA/"nba-calibrated-market-backtest.csv").write_text("",encoding="utf-8")

@@ -50,6 +50,10 @@ def append_event(event: dict, data_dir: Path) -> dict:
 def _norm_team(x):
     return re.sub(r"[ \t\r\n·.()（）_-]+", "", str(x or "")).casefold()
 
+def _same_team(left, right):
+    a, b = _norm_team(left), _norm_team(right)
+    return bool(a and b and (a == b or (len(a) >= 4 and a in b) or (len(b) >= 4 and b in a)))
+
 def _match(pred, result):
     keys = {str(result.get("match_number") or ""), str(result.get("match_id") or ""), str(result.get("event_id") or "")}
     pkeys = {str(pred.get("match_number") or ""), str(pred.get("match_id") or ""), str(pred.get("event_id") or "")}
@@ -57,8 +61,8 @@ def _match(pred, result):
         # NBA Titan event id is prefixed into snapshot/event ids.
         snap = str(pred.get("snapshot_id") or "")
         if not any(k and k in snap for k in keys): return False
-    return (_norm_team(pred.get("home_team")) == _norm_team(result.get("home_team"))
-            and _norm_team(pred.get("away_team")) == _norm_team(result.get("away_team")))
+    return (_same_team(pred.get("home_team"), result.get("home_team"))
+            and _same_team(pred.get("away_team"), result.get("away_team")))
 
 def _football_selection(market, label, home, away):
     s = str(label or "")

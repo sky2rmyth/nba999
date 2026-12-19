@@ -127,10 +127,10 @@
       "r2": 0.2268104912977701,
       "test_samples": 1069
     },
-    "residual_correlation": 0.37548542972000953
+    "residual_correlation": 0.37548542972000964
   },
   "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
-  "created_at": "2026-12-19T06:29:03.528205+00:00",
+  "created_at": "2026-12-19T06:31:05.761475+00:00",
   "limitations": [
     "No historical odds labels: no ATS/total betting probabilities or ROI claims.",
     "Features use only games completed before each tip-off."

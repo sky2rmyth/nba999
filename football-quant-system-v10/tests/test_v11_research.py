@@ -34,3 +34,11 @@ def test_bivariate_poisson_is_normalized_and_has_draw_probability():
 def test_bivariate_poisson_rejects_invalid_shared_component():
     with pytest.raises(ValueError):
         bivariate_poisson_matrix(1.0,1.2,shared_lambda=1.0)
+
+
+def test_paired_bootstrap_reports_uncertainty():
+    from app.run_v11_research import _paired_bootstrap
+    result=_paired_bootstrap([-0.01]*40,seed=7,iterations=200)
+    assert result["n"]==40
+    assert result["mean"]==pytest.approx(-0.01)
+    assert result["ci_95"][1] < 0

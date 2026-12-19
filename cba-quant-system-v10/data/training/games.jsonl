@@ -4632,6 +4632,7 @@
 {"game_id": 17090, "date": "2025-01-25T11:35:00+00:00", "home_team": "北京控股", "away_team": "山东高速", "home_score": 103.0, "away_score": 104.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17091, "date": "2025-01-25T11:35:00+00:00", "home_team": "上海久事", "away_team": "南京同曦宙光", "home_score": 112.0, "away_score": 89.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17092, "date": "2025-01-25T11:35:00+00:00", "home_team": "深圳马可波罗", "away_team": "新疆广汇能源", "home_score": 118.0, "away_score": 109.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17093, "date": "2025-01-25T11:35:00+00:00", "home_team": "天津先行者", "away_team": "四川锦城", "home_score": 97.0, "away_score": 84.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17094, "date": "2025-02-26T03:00:00+00:00", "home_team": "上海久事", "away_team": "山西汾酒", "home_score": 100.0, "away_score": 93.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17095, "date": "2025-02-27T11:35:00+00:00", "home_team": "北京首钢", "away_team": "上海久事", "home_score": 108.0, "away_score": 98.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17098, "date": "2025-03-02T11:30:00+00:00", "home_team": "北方明星队", "away_team": "南方明星队", "home_score": 159.0, "away_score": 136.0, "season": 2024, "season_type": "all_star"}
@@ -4642,6 +4643,7 @@
 {"game_id": 17103, "date": "2025-03-05T11:35:00+00:00", "home_team": "浙江浙商证券", "away_team": "山西汾酒", "home_score": 98.0, "away_score": 100.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17104, "date": "2025-03-05T11:35:00+00:00", "home_team": "长白山恩都里", "away_team": "四川锦城", "home_score": 118.0, "away_score": 102.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17105, "date": "2025-03-05T11:35:00+00:00", "home_team": "青岛崂山啤酒", "away_team": "广州智都集团", "home_score": 126.0, "away_score": 80.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17106, "date": "2025-03-05T11:35:00+00:00", "home_team": "天津先行者", "away_team": "上海久事", "home_score": 113.0, "away_score": 126.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17107, "date": "2025-03-06T11:35:00+00:00", "home_team": "北京控股", "away_team": "浙江稠州金租", "home_score": 129.0, "away_score": 127.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17108, "date": "2025-03-06T11:35:00+00:00", "home_team": "江苏肯帝亚", "away_team": "深圳马可波罗", "home_score": 109.0, "away_score": 115.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17109, "date": "2025-03-07T11:35:00+00:00", "home_team": "宁波町渥", "away_team": "福建晋江文旅", "home_score": 110.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
@@ -4653,10 +4655,12 @@
 {"game_id": 17115, "date": "2025-03-08T11:35:00+00:00", "home_team": "北京控股", "away_team": "山东高速", "home_score": 114.0, "away_score": 118.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17116, "date": "2025-03-08T11:35:00+00:00", "home_team": "广州智都集团", "away_team": "深圳马可波罗", "home_score": 86.0, "away_score": 104.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17117, "date": "2025-03-08T11:35:00+00:00", "home_team": "江苏肯帝亚", "away_team": "新疆广汇能源", "home_score": 79.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17118, "date": "2025-03-08T11:35:00+00:00", "home_team": "浙江稠州金租", "away_team": "天津先行者", "home_score": 128.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17119, "date": "2025-03-09T11:35:00+00:00", "home_team": "辽宁本钢", "away_team": "长白山恩都里", "home_score": 112.0, "away_score": 99.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17120, "date": "2025-03-09T11:35:00+00:00", "home_team": "南京同曦宙光", "away_team": "浙江浙商证券", "home_score": 98.0, "away_score": 105.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17121, "date": "2025-03-10T11:35:00+00:00", "home_team": "北京控股", "away_team": "青岛崂山啤酒", "home_score": 95.0, "away_score": 89.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17122, "date": "2025-03-10T11:35:00+00:00", "home_team": "广州智都集团", "away_team": "福建晋江文旅", "home_score": 109.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17123, "date": "2025-03-10T11:35:00+00:00", "home_team": "宁波町渥", "away_team": "天津先行者", "home_score": 124.0, "away_score": 116.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17124, "date": "2025-03-10T11:35:00+00:00", "home_team": "上海久事", "away_team": "山东高速", "home_score": 102.0, "away_score": 83.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17125, "date": "2025-03-10T11:35:00+00:00", "home_team": "山西汾酒", "away_team": "江苏肯帝亚", "home_score": 93.0, "away_score": 83.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17126, "date": "2025-03-10T11:35:00+00:00", "home_team": "四川锦城", "away_team": "深圳马可波罗", "home_score": 97.0, "away_score": 105.0, "season": 2024, "season_type": "regular"}
@@ -4668,6 +4672,7 @@
 {"game_id": 17132, "date": "2025-03-12T11:35:00+00:00", "home_team": "福建晋江文旅", "away_team": "宁波町渥", "home_score": 116.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17133, "date": "2025-03-12T11:35:00+00:00", "home_team": "广东东阳光", "away_team": "四川锦城", "home_score": 101.0, "away_score": 73.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17134, "date": "2025-03-12T11:35:00+00:00", "home_team": "上海久事", "away_team": "浙江稠州金租", "home_score": 97.0, "away_score": 99.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17135, "date": "2025-03-12T11:35:00+00:00", "home_team": "天津先行者", "away_team": "广州智都集团", "home_score": 87.0, "away_score": 96.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17136, "date": "2025-03-12T12:00:00+00:00", "home_team": "新疆广汇能源", "away_team": "深圳马可波罗", "home_score": 118.0, "away_score": 102.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17137, "date": "2025-03-13T11:35:00+00:00", "home_team": "江苏肯帝亚", "away_team": "北京控股", "home_score": 95.0, "away_score": 96.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17138, "date": "2025-03-13T11:35:00+00:00", "home_team": "山东高速", "away_team": "山西汾酒", "home_score": 119.0, "away_score": 120.0, "season": 2024, "season_type": "regular"}
@@ -4677,14 +4682,14 @@
 {"game_id": 17142, "date": "2025-03-14T11:35:00+00:00", "home_team": "广州智都集团", "away_team": "四川锦城", "home_score": 87.0, "away_score": 79.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17143, "date": "2025-03-14T11:35:00+00:00", "home_team": "长白山恩都里", "away_team": "上海久事", "home_score": 127.0, "away_score": 133.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17144, "date": "2025-03-14T11:35:00+00:00", "home_team": "南京同曦宙光", "away_team": "浙江稠州金租", "home_score": 99.0, "away_score": 93.0, "season": 2024, "season_type": "regular"}
-{"game_id": 17145, "date": "2025-03-15T11:35:00+00:00", "home_team": "北京控股", "away_team": "天津滨海云商", "home_score": 99.0, "away_score": 96.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17145, "date": "2025-03-15T11:35:00+00:00", "home_team": "北京控股", "away_team": "天津先行者", "home_score": 99.0, "away_score": 96.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17146, "date": "2025-03-15T11:35:00+00:00", "home_team": "江苏肯帝亚", "away_team": "辽宁本钢", "home_score": 88.0, "away_score": 94.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17147, "date": "2025-03-15T11:35:00+00:00", "home_team": "山西汾酒", "away_team": "青岛崂山啤酒", "home_score": 140.0, "away_score": 131.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17148, "date": "2025-03-15T11:35:00+00:00", "home_team": "深圳马可波罗", "away_team": "山东高速", "home_score": 100.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17149, "date": "2025-03-16T11:35:00+00:00", "home_team": "广州智都集团", "away_team": "新疆广汇能源", "home_score": 80.0, "away_score": 116.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17150, "date": "2025-03-16T11:35:00+00:00", "home_team": "四川锦城", "away_team": "南京同曦宙光", "home_score": 128.0, "away_score": 124.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17151, "date": "2025-03-16T11:35:00+00:00", "home_team": "浙江稠州金租", "away_team": "广东东阳光", "home_score": 111.0, "away_score": 118.0, "season": 2024, "season_type": "regular"}
-{"game_id": 17152, "date": "2025-03-17T11:35:00+00:00", "home_team": "北京首钢", "away_team": "天津滨海云商", "home_score": 113.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17152, "date": "2025-03-17T11:35:00+00:00", "home_team": "北京首钢", "away_team": "天津先行者", "home_score": 113.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17153, "date": "2025-03-17T11:35:00+00:00", "home_team": "福建晋江文旅", "away_team": "山西汾酒", "home_score": 120.0, "away_score": 112.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17154, "date": "2025-03-17T11:35:00+00:00", "home_team": "浙江浙商证券", "away_team": "上海久事", "home_score": 114.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17155, "date": "2025-03-17T11:35:00+00:00", "home_team": "辽宁本钢", "away_team": "长白山恩都里", "home_score": 136.0, "away_score": 99.0, "season": 2024, "season_type": "regular"}
@@ -4700,7 +4705,7 @@
 {"game_id": 17165, "date": "2025-03-19T11:35:00+00:00", "home_team": "青岛崂山啤酒", "away_team": "江苏肯帝亚", "home_score": 115.0, "away_score": 95.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17166, "date": "2025-03-19T11:35:00+00:00", "home_team": "山东高速", "away_team": "广州智都集团", "home_score": 98.0, "away_score": 77.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17167, "date": "2025-03-20T11:35:00+00:00", "home_team": "山西汾酒", "away_team": "四川锦城", "home_score": 120.0, "away_score": 99.0, "season": 2024, "season_type": "regular"}
-{"game_id": 17168, "date": "2025-03-20T11:35:00+00:00", "home_team": "天津滨海云商", "away_team": "浙江浙商证券", "home_score": 103.0, "away_score": 109.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17168, "date": "2025-03-20T11:35:00+00:00", "home_team": "天津先行者", "away_team": "浙江浙商证券", "home_score": 103.0, "away_score": 109.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17169, "date": "2025-03-21T11:35:00+00:00", "home_team": "长白山恩都里", "away_team": "青岛崂山啤酒", "home_score": 88.0, "away_score": 95.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17170, "date": "2025-03-21T11:35:00+00:00", "home_team": "辽宁本钢", "away_team": "广州智都集团", "home_score": 135.0, "away_score": 108.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17171, "date": "2025-03-21T11:35:00+00:00", "home_team": "山东高速", "away_team": "江苏肯帝亚", "home_score": 102.0, "away_score": 83.0, "season": 2024, "season_type": "regular"}
@@ -4709,7 +4714,7 @@
 {"game_id": 17174, "date": "2025-03-21T11:35:00+00:00", "home_team": "南京同曦宙光", "away_team": "福建晋江文旅", "home_score": 136.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17175, "date": "2025-03-22T11:35:00+00:00", "home_team": "宁波町渥", "away_team": "广东东阳光", "home_score": 92.0, "away_score": 112.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17176, "date": "2025-03-22T11:35:00+00:00", "home_team": "山西汾酒", "away_team": "浙江浙商证券", "home_score": 107.0, "away_score": 110.0, "season": 2024, "season_type": "regular"}
-{"game_id": 17177, "date": "2025-03-22T11:35:00+00:00", "home_team": "浙江稠州金租", "away_team": "天津滨海云商", "home_score": 118.0, "away_score": 107.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17177, "date": "2025-03-22T11:35:00+00:00", "home_team": "浙江稠州金租", "away_team": "天津先行者", "home_score": 118.0, "away_score": 107.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17178, "date": "2025-03-22T12:00:00+00:00", "home_team": "新疆广汇能源", "away_team": "四川锦城", "home_score": 115.0, "away_score": 86.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17179, "date": "2025-03-23T11:35:00+00:00", "home_team": "上海久事", "away_team": "辽宁本钢", "home_score": 110.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17180, "date": "2025-03-23T11:35:00+00:00", "home_team": "深圳马可波罗", "away_team": "福建晋江文旅", "home_score": 105.0, "away_score": 131.0, "season": 2024, "season_type": "regular"}
@@ -4719,7 +4724,7 @@
 {"game_id": 17184, "date": "2025-03-24T11:35:00+00:00", "home_team": "青岛崂山啤酒", "away_team": "新疆广汇能源", "home_score": 106.0, "away_score": 82.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17185, "date": "2025-03-24T11:35:00+00:00", "home_team": "四川锦城", "away_team": "山东高速", "home_score": 80.0, "away_score": 105.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17186, "date": "2025-03-24T11:35:00+00:00", "home_team": "浙江稠州金租", "away_team": "江苏肯帝亚", "home_score": 95.0, "away_score": 85.0, "season": 2024, "season_type": "regular"}
-{"game_id": 17187, "date": "2025-03-25T11:35:00+00:00", "home_team": "宁波町渥", "away_team": "天津滨海云商", "home_score": 104.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
+{"game_id": 17187, "date": "2025-03-25T11:35:00+00:00", "home_team": "宁波町渥", "away_team": "天津先行者", "home_score": 104.0, "away_score": 111.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17188, "date": "2025-03-25T11:35:00+00:00", "home_team": "南京同曦宙光", "away_team": "北京首钢", "home_score": 98.0, "away_score": 101.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17189, "date": "2025-03-26T11:35:00+00:00", "home_team": "北京控股", "away_team": "辽宁本钢", "home_score": 100.0, "away_score": 115.0, "season": 2024, "season_type": "regular"}
 {"game_id": 17190, "date": "2025-03-26T11:35:00+00:00", "home_team": "青岛崂山啤酒", "away_team": "上海久事", "home_score": 119.0, "away_score": 107.0, "season": 2024, "season_type": "regular"}
@@ -5404,3 +5409,10 @@
 {"game_id": 27104, "date": "2026-12-16T11:35:00+00:00", "home_team": "江苏肯帝亚", "away_team": "浙江浙商证券", "home_score": 77.0, "away_score": 87.0, "season": 2026, "season_type": "regular"}
 {"game_id": 32274, "date": "2026-12-17T11:35:00+00:00", "home_team": "福建晋江文旅", "away_team": "北京控股", "home_score": 82.0, "away_score": 98.0, "season": 2026, "season_type": "regular"}
 {"game_id": 32275, "date": "2026-12-17T11:35:00+00:00", "home_team": "广东东阳光", "away_team": "浙江稠州金租", "home_score": 55.0, "away_score": 79.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37417, "date": "2026-12-18T11:35:00+00:00", "home_team": "江苏肯帝亚", "away_team": "辽宁本钢", "home_score": 95.0, "away_score": 87.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37418, "date": "2026-12-18T11:35:00+00:00", "home_team": "青岛崂山啤酒", "away_team": "深圳马可波罗", "home_score": 95.0, "away_score": 76.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37419, "date": "2026-12-18T11:35:00+00:00", "home_team": "山东高速", "away_team": "广州智都集团", "home_score": 98.0, "away_score": 92.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37420, "date": "2026-12-18T11:35:00+00:00", "home_team": "南京同曦宙光", "away_team": "上海久事", "home_score": 98.0, "away_score": 104.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37421, "date": "2026-12-18T11:35:00+00:00", "home_team": "山西汾酒", "away_team": "长白山恩都里", "home_score": 106.0, "away_score": 81.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37422, "date": "2026-12-18T11:35:00+00:00", "home_team": "天津先行者", "away_team": "北京首钢", "home_score": 88.0, "away_score": 101.0, "season": 2026, "season_type": "regular"}
+{"game_id": 37423, "date": "2026-12-18T12:00:00+00:00", "home_team": "新疆广汇能源", "away_team": "宁波町渥", "home_score": 79.0, "away_score": 85.0, "season": 2026, "season_type": "regular"}

@@ -34,3 +34,22 @@ def test_cba_candidate_benchmark():
     result=compare_score_regressors(x,y+100,y+95,60)
     assert result["protocol"]=="chronological_holdout_no_shuffle"
     assert len(result["results"])==4
+
+
+def test_pregame_builder_batches_identical_timestamps():
+    from app.v11_research import build_pregame_score_examples
+    games=[]
+    for day in range(1,6):
+        games.append({"datetime":f"2026-01-{day:02d}T12:00:00+00:00","home_team":"A","visitor_team":"C",
+                      "home_team_score":100+day,"visitor_team_score":90})
+        games.append({"datetime":f"2026-01-{day:02d}T13:00:00+00:00","home_team":"B","visitor_team":"C",
+                      "home_team_score":80+day,"visitor_team_score":90})
+    games.extend([
+        {"datetime":"2026-01-07T12:00:00+00:00","home_team":"A","visitor_team":"B","home_team_score":110,"visitor_team_score":95},
+        {"datetime":"2026-01-07T12:00:00+00:00","home_team":"B","visitor_team":"A","home_team_score":96,"visitor_team_score":109},
+    ])
+    x, yh, ya, dates=build_pregame_score_examples(games)
+    assert x.shape == (2,17)
+    assert x[0,0] == pytest.approx(x[1,7])
+    assert x[0,7] == pytest.approx(x[1,0])
+    assert len(yh)==len(ya)==len(dates)==2

@@ -33,13 +33,11 @@ def test_pipeline_archives_snapshot_and_both_market_evaluations(tmp_path):
         n_simulations=10_000, raw_page_content="raw CBA page",
     )
     assert result["archive_counts"] == {"snapshots": 1, "predictions": 3, "settlements": 0}
-    assert [x["market"] for x in result["results"]] == ["spread", "total"]
+    assert [x["market"] for x in result["results"]] == ["spread", "total", "moneyline"]
     assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert result["model_status"] == "SCORE_BASELINE_NOT_BETTING_CALIBRATED"
-    assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
-    assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
     assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["results"][0]["simulation"]["spread_line_parts"] == [-5.0, -4.5]

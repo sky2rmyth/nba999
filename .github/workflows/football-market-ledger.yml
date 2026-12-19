@@ -1,5 +1,4 @@
 name: Football append-only market history ledger
-
 on:
   push:
     branches: [v10/football-independent]
@@ -7,10 +6,8 @@ on:
       - "football-quant-system-v10/data/page-captures/**/*.json"
       - "football-quant-system-v10/data/page-captures/*.json"
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
   group: football-market-history-ledger
   cancel-in-progress: false
@@ -21,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: v10/football-independent, fetch-depth: 0}
       - name: Sync latest branch state
-        run: git pull --ff-only origin v10/football
+        run: git pull --ff-only origin v10/football-independent
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: Import all football page captures idempotently
@@ -41,5 +38,5 @@ jobs:
           git add football-quant-system-v10/data/market-history
           if git diff --cached --quiet; then echo "No new observations."; exit 0; fi
           git commit -m "Append football page captures to market history"
-          git pull --rebase origin v10/football
+          git pull --rebase origin v10/football-independent
           git push origin HEAD:v10/football-independent

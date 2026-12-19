@@ -136,6 +136,58 @@ def load_analysis_feedback_pool():
     }
 
 
+
+
+def build_live_features(games, home_team, away_team, event_time):
+    """Build the training-identical 17-feature vector from strictly pre-tip CBA games."""
+    target = event_time if isinstance(event_time, datetime) else datetime.fromisoformat(str(event_time).replace("Z", "+00:00"))
+    if target.tzinfo is None:
+        target = target.replace(tzinfo=timezone.utc)
+    history = defaultdict(lambda: deque(maxlen=10))
+    last = {}
+    excluded_future = 0
+    for game in sorted(games, key=game_time):
+        if not final(game):
+            continue
+        dt = game_time(game)
+        if dt >= target:
+            excluded_future += 1
+            continue
+        home = team_name(game.get("home_team"))
+        away = team_name(game.get("visitor_team"))
+        hs, aws = float(game["home_team_score"]), float(game["visitor_team_score"])
+        history[home].append({"pf": hs, "pa": aws, "win": float(hs > aws)})
+        history[away].append({"pf": aws, "pa": hs, "win": float(aws > hs)})
+        last[home] = dt
+        last[away] = dt
+
+    def form(team):
+        rows = list(history[team])
+        if len(rows) < 5:
+            return None
+        r5, r10 = rows[-5:], rows[-10:]
+        rest = (target.date() - last[team].date()).days if team in last else 7
+        return {
+            "pf5": float(np.mean([x["pf"] for x in r5])),
+            "pa5": float(np.mean([x["pa"] for x in r5])),
+            "pf10": float(np.mean([x["pf"] for x in r10])),
+            "pa10": float(np.mean([x["pa"] for x in r10])),
+            "win10": float(np.mean([x["win"] for x in r10])),
+            "rest": float(min(max(rest, 0), 7)),
+            "games": float(len(rows)),
+        }
+    h, a = form(home_team), form(away_team)
+    if h is None or a is None:
+        raise ValueError("insufficient pregame CBA history: each team needs at least five completed games")
+    vector = [[h["pf5"], h["pa5"], h["pf10"], h["pa10"], h["win10"], h["rest"], h["games"],
+               a["pf5"], a["pa5"], a["pf10"], a["pa10"], a["win10"], a["rest"], a["games"],
+               h["pf5"]-a["pf5"], h["pa5"]-a["pa5"], h["win10"]-a["win10"]]]
+    return np.asarray(vector, dtype=float), {
+        "as_of": target.isoformat(), "excluded_future_or_same_time_games": excluded_future,
+        "home_history_games": len(history[home_team]), "away_history_games": len(history[away_team]),
+    }
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--sport",choices=("nba","cba"),required=True)

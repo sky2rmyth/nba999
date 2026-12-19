@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: nba-market-history-ledger
+  cancel-in-progress: false
+
 jobs:
   append-ledger:
     runs-on: ubuntu-latest

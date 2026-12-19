@@ -101,7 +101,9 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         store.save_prediction(pred)
         results.append({"market":market.market,"status":"DIRECTIONAL_LEAN_ONLY","selection":pred["selection"],"recommendation_status":gate["status"],
                         "diagnostic_candidate":candidate,"direction_verified":direction_verified,"reason":hold_reason,
-                        "prediction_id":pred["prediction_id"],"evaluation":evaluation})
+                        "prediction_id":pred["prediction_id"],"line":market.line,
+                        "source_label":market.source_label,"source_company":market.source_company,
+                        "period":market.period,"timing":market.timing,"evaluation":evaluation})
 
     # Always retain an explicit 1X2 direction even when the captured page has no usable 1X2 odds.
     one_x_two_result = next((r for r in results if r.get("market") == "1x2"

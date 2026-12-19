@@ -162,6 +162,7 @@ def run_nba_prediction_from_history(
                     ),
                 )["selection"]
         selection = candidate
+        chosen = next((s for s in evaluation["sides"] if s["selection"] == candidate), None)
         chosen_probability = chosen["probability"] if chosen else 0.0
         gate = evaluate_direction(probability=chosen_probability, decimal_odds=chosen["odds"] if chosen else None)
         direction_verified = market.direction_verified if market.market == "spread" else None
@@ -171,7 +172,6 @@ def run_nba_prediction_from_history(
         )
         if market.market == "spread" and not direction_verified:
             reason += "; PROVISIONAL_ONLY: spread side mapping has not been independently verified"
-        chosen = next((s for s in evaluation["sides"] if s["selection"] == candidate), None)
         prediction_id = str(uuid.uuid4())
         now = datetime.now(timezone.utc).isoformat()
         prediction = {
@@ -208,7 +208,7 @@ def run_nba_prediction_from_history(
 
     # Always archive a score-derived winner direction, even when the page has no ML odds.
     moneyline_result = next((r for r in results if r.get("market") == "moneyline"
-                             and r.get("status") == "BASELINE_HOLD"), None)
+                             and r.get("status") in {"BASELINE_HOLD", "DIRECTIONAL_LEAN_ONLY"}), None)
     if moneyline_result is None:
         results = [r for r in results if not (r.get("market") == "moneyline"
                                                and r.get("status") == "SKIPPED")]

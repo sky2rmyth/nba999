@@ -64,6 +64,7 @@ def vector(hf,af):
 def update_history(day_games,hist,last):
     # All games on the date are applied after predictions/features for that date.
     for g in day_games:
+        day=g["_dt"].date()
         h=g["home_team"]; a=g["away_team"]
         hs=float(g["home_score"]); aws=float(g["away_score"])
         hist[h].append({"pf":hs,"pa":aws,"win":float(hs>aws)})

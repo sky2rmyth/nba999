@@ -50,9 +50,9 @@ def run_cba_prediction(
 
     results: list[dict[str, Any]] = []
     for index, market in enumerate(snapshot.markets):
-        if market.market == "moneyline":
+        if market.market == "moneyline" and (market.home_odds is None or market.away_odds is None):
             results.append({"market": "moneyline", "status": "SKIPPED",
-                            "reason": "moneyline simulation is not implemented in CBA V10.1"})
+                            "reason": "both home and away moneyline odds are required"})
             continue
         if market.market == "spread" and not market.direction_verified:
             results.append({"market": "spread", "status": "SKIPPED",
@@ -73,7 +73,18 @@ def run_cba_prediction(
             market.line if market.market == "total" else 0.0,
             n_simulations=n_simulations,
         )
-        if market.market == "spread":
+        if market.market == "moneyline":
+            evaluation = evaluate_spread(
+                {"home_cover_probability": sim["home_win_probability"],
+                 "away_cover_probability": sim["away_win_probability"],
+                 "spread_push_probability": 0.0},
+                market.home_odds, market.away_odds,
+                min_edge=min_edge, min_ev=min_ev)
+            for side in evaluation["sides"]:
+                side["selection"] = {"A": "HOME", "B": "AWAY"}.get(side["selection"], side["selection"])
+            if evaluation["decision"] in {"A", "B"}:
+                evaluation["decision"] = {"A": "HOME", "B": "AWAY"}[evaluation["decision"]]
+        elif market.market == "spread":
             evaluation = evaluate_spread(sim, market.home_odds, market.away_odds,
                                          min_edge=min_edge, min_ev=min_ev)
             side_map = {"A": "HOME", "B": "AWAY"}

@@ -1,0 +1,1 @@
+This marker triggers the separate football V11 CI job. Football source data and model code remain on v11/football-experiments.

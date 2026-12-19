@@ -7,6 +7,7 @@ on:
       - "nba-quant-system-v10/app/acquire_free_odds_sample.py"
       - "nba-quant-system-v10/app/audit_free_odds_baseline.py"
       - "nba-quant-system-v10/app/backtest_free_odds_sample.py"
+      - "nba-quant-system-v10/app/calibrate_free_odds_backtest.py"
       - "nba-quant-system-v10/data/training/completed-games-cache.jsonl"
   workflow_dispatch:
   schedule:
@@ -30,6 +31,8 @@ jobs:
         run: python nba-quant-system-v10/app/audit_free_odds_baseline.py --sport nba
       - name: Run pre-sample-only chronological model backtest
         run: python nba-quant-system-v10/app/backtest_free_odds_sample.py --sport nba
+      - name: Calibrate market probabilities on first half; test on second half
+        run: python nba-quant-system-v10/app/calibrate_free_odds_backtest.py --sport nba
       - name: Upload sport-specific odds archive
         uses: actions/upload-artifact@v4
         with:

@@ -1,5 +1,9 @@
 name: CBA V10 — private free closing-odds collector
 on:
+  push:
+    branches: [v10/cba-independent]
+    paths:
+      - .github/workflows/cba-hoopsapi-private-collector.yml
   workflow_dispatch:
   schedule:
     - cron: "30 18 * * *"

@@ -136,8 +136,9 @@ def main():
                 evh=pcal*ph-1; eva=(1-pcal)*pa-1
                 pick="home" if evh>=eva else "away"
                 price=ph if pick=="home" else pa
-                profit=price-1 if r["actual_home_score"]>r["actual_away_score"] and pick=="home" else (
-                    price-1 if r["actual_home_score"]<r["actual_away_score"] and pick=="away" else -1.0)
+                actual_home=float(r["actual_home_score"]); actual_away=float(r["actual_away_score"])
+                profit=price-1 if actual_home>actual_away and pick=="home" else (
+                    price-1 if actual_home<actual_away and pick=="away" else -1.0)
             elif market=="Spread":
                 line=float(r["line"]); ph=float(source["price_home"]); pa=float(source["price_away"])
                 home_probs=(pcal_full,pp,pother_full); away_probs=(pother_full,pp,pcal_full)

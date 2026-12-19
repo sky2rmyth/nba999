@@ -96,6 +96,39 @@ def fit(X,y,cut):
     return m,{"mae":float(mean_absolute_error(actual,p)),"rmse":float(math.sqrt(mean_squared_error(actual,p))),
               "r2":float(r2_score(actual,p)) if len(actual)>1 else None,"test_samples":int(len(actual))}
 
+
+
+def load_analysis_feedback_pool():
+    """Read prior match-analysis records without leaking uncalibrated picks into score fitting."""
+    import glob
+    paths = sorted(glob.glob(str(ROOT / "data" / "training" / "analysis-feedback-*.jsonl")))
+    rows, malformed = [], 0
+    for path in paths:
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    malformed += 1
+    unique = {}
+    for row in rows:
+        key = (row.get("sport"), row.get("match_id"))
+        if key not in unique:
+            unique[key] = row
+    records = list(unique.values())
+    return {
+        "files": [Path(p).name for p in paths],
+        "record_count": len(records),
+        "result_known_count": sum(r.get("label_status") == "result_known" for r in records),
+        "prediction_missing_count": sum(r.get("label_status") == "result_known_prediction_missing" for r in records),
+        "production_calibration_eligible_count": sum(r.get("production_model_fit_eligible") is True for r in records),
+        "malformed_lines": malformed,
+        "policy": "Feedback records are ingested for audit and future market calibration; only explicitly eligible production probabilities may fit a betting calibrator. They are not added to score-model fitting.",
+    }
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--sport",choices=("nba","cba"),required=True)
@@ -123,6 +156,7 @@ def main():
     metrics={"sport":a.sport,"model_version":bundle["model_version"],"source":bundle["source"],
              "api_games_fetched":len(games),"usable_pregame_rows":n,"first_event":dates[0],"last_event":dates[-1],
              "feature_count":len(FEATURES),"target":["home_score","away_score"],"market_labels_available":False,
+             "analysis_feedback_pool":load_analysis_feedback_pool(),
              "walk_forward_folds":folds,"final_holdout":{"train_samples":hold,"test_samples":n-hold,"home_score":hmx,"away_score":amx},
              "status":"TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED","created_at":datetime.now(timezone.utc).isoformat(),
              "limitations":["No historical odds labels: no ATS/total betting probabilities or ROI claims.","Features use only games completed before each tip-off."]}

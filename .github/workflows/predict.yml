@@ -78,7 +78,9 @@ jobs:
             fi
             for file in "${changed[@]}"; do
               [[ "${file}" == *.json && "${file}" != *.smoke.json ]] || continue
-              captures+=("${file#nba-quant-system-v10/}")
+              relative="${file#nba-quant-system-v10/}"
+              [[ -f "${relative}" ]] || continue
+              captures+=("${relative}")
             done
           fi
           if [[ ${#captures[@]} -eq 0 ]]; then

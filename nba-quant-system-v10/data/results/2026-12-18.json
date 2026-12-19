@@ -1,0 +1,78 @@
+{
+  "sport": "nba",
+  "result_source": "NBA.com official schedule and game summaries",
+  "results": [
+    {
+      "sport": "nba",
+      "status": "final",
+      "match_number": "NBA-00000001",
+      "home_team": "Toronto Raptors",
+      "away_team": "Golden State Warriors",
+      "final_score": {
+        "home": 115,
+        "away": 112
+      },
+      "source_url": "https://www.nba.com/schedule",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "NBA.com official schedule"
+    },
+    {
+      "sport": "nba",
+      "status": "final",
+      "match_number": "NBA-00000002",
+      "home_team": "Boston Celtics",
+      "away_team": "Utah Jazz",
+      "final_score": {
+        "home": 144,
+        "away": 129
+      },
+      "source_url": "https://www.nba.com/schedule",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "NBA.com official schedule"
+    },
+    {
+      "sport": "nba",
+      "status": "final",
+      "match_number": "NBA-00000003",
+      "home_team": "Minnesota Timberwolves",
+      "away_team": "Los Angeles Lakers",
+      "final_score": {
+        "home": 116,
+        "away": 131
+      },
+      "source_url": "https://www.nba.com/schedule",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "NBA.com official schedule"
+    },
+    {
+      "sport": "nba",
+      "status": "final",
+      "match_number": "NBA-00000004",
+      "home_team": "Memphis Grizzlies",
+      "away_team": "Houston Rockets",
+      "final_score": {
+        "home": 104,
+        "away": 131
+      },
+      "source_url": "https://www.nba.com/schedule",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "NBA.com official schedule"
+    },
+    {
+      "sport": "nba",
+      "status": "final",
+      "match_number": "NBA-00000005",
+      "home_team": "San Antonio Spurs",
+      "away_team": "Chicago Bulls",
+      "final_score": {
+        "home": 107,
+        "away": 111
+      },
+      "source_url": "https://www.nba.com/schedule",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "NBA.com official schedule"
+    }
+  ],
+  "settlement_import_version": "v1-frozen-line-settlement",
+  "training_refresh_version": "v2-settlement-report"
+}

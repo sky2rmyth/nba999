@@ -1,0 +1,138 @@
+{
+  "sport": "cba",
+  "model_version": "CBA-SCORE-V1",
+  "source": "BALLDONTLIE completed games API",
+  "api_games_fetched": 5406,
+  "usable_pregame_rows": 5341,
+  "first_event": "2015-11-29T08:00:00+00:00",
+  "last_event": "2026-12-17T11:35:00+00:00",
+  "feature_count": 17,
+  "target": [
+    "home_score",
+    "away_score"
+  ],
+  "market_labels_available": false,
+  "analysis_feedback_pool": {
+    "files": [
+      "analysis-feedback-2026-12-18.jsonl"
+    ],
+    "record_count": 6,
+    "result_known_count": 2,
+    "prediction_missing_count": 0,
+    "production_calibration_eligible_count": 0,
+    "malformed_lines": 0,
+    "settlement_ledger": {
+      "file": "settlement-ledger.jsonl",
+      "event_count": 4,
+      "unique_prediction_count": 4,
+      "market_counts": {
+        "spread": 3,
+        "total": 1
+      },
+      "status_counts": {
+        "loss": 1,
+        "win": 3
+      },
+      "probability_observation_count": 0,
+      "production_calibration_eligible_count": 0,
+      "diagnostic_only_count": 4,
+      "malformed_lines": 0,
+      "usage": "Verified outcomes are available for postgame evaluation; only explicitly production-calibrated probabilities may fit betting calibrators. Never use result fields as pregame features."
+    },
+    "policy": "Feedback records are ingested for audit and future market calibration; only explicitly eligible production probabilities may fit a betting calibrator. They are not added to score-model fitting."
+  },
+  "error_analysis_pool": {
+    "files": [
+      "error-analysis-2026-12-18.jsonl"
+    ],
+    "record_count": 2,
+    "market_counts": {
+      "spread": 2
+    },
+    "root_cause_confirmed_count": 0,
+    "control_sample_count": 2,
+    "malformed_lines": 0,
+    "usage": "postgame diagnostic and future model-improvement evidence only; never a pregame feature or direct score-model label"
+  },
+  "walk_forward_folds": [
+    {
+      "train_samples": 2937,
+      "validation_samples": 427,
+      "home": {
+        "mae": 11.334800124978113,
+        "rmse": 14.683841531788019,
+        "residual_std": 14.671465777628935,
+        "r2": 0.16488604628985903,
+        "test_samples": 427
+      },
+      "away": {
+        "mae": 11.777850957330315,
+        "rmse": 15.48645272250215,
+        "residual_std": 15.493256601288817,
+        "r2": 0.14407341150872544,
+        "test_samples": 427
+      }
+    },
+    {
+      "train_samples": 3471,
+      "validation_samples": 427,
+      "home": {
+        "mae": 10.613837847317221,
+        "rmse": 13.78295748882915,
+        "residual_std": 13.462386219387303,
+        "r2": 0.030797514475674914,
+        "test_samples": 427
+      },
+      "away": {
+        "mae": 10.234847992240644,
+        "rmse": 12.903625880484645,
+        "residual_std": 12.918722013115408,
+        "r2": 0.1356753185601849,
+        "test_samples": 427
+      }
+    },
+    {
+      "train_samples": 4005,
+      "validation_samples": 267,
+      "home": {
+        "mae": 12.301852483380374,
+        "rmse": 15.294409301762038,
+        "residual_std": 15.286793390374243,
+        "r2": 0.17615354637455138,
+        "test_samples": 267
+      },
+      "away": {
+        "mae": 10.648148141317806,
+        "rmse": 13.629931020665477,
+        "residual_std": 13.63885724773436,
+        "r2": 0.18538292043500448,
+        "test_samples": 267
+      }
+    }
+  ],
+  "final_holdout": {
+    "train_samples": 4272,
+    "test_samples": 1069,
+    "home_score": {
+      "mae": 10.324485377362162,
+      "rmse": 12.9254477638917,
+      "residual_std": 12.841035756032598,
+      "r2": 0.2825010726089099,
+      "test_samples": 1069
+    },
+    "away_score": {
+      "mae": 10.379987795875046,
+      "rmse": 12.853840061617344,
+      "residual_std": 12.46801093011182,
+      "r2": 0.2268104912977701,
+      "test_samples": 1069
+    },
+    "residual_correlation": 0.37548542972000964
+  },
+  "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
+  "created_at": "2026-12-19T06:31:05.761475+00:00",
+  "limitations": [
+    "No historical odds labels: no ATS/total betting probabilities or ROI claims.",
+    "Features use only games completed before each tip-off."
+  ]
+}

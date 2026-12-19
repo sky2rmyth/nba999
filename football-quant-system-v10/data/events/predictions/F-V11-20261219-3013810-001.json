@@ -1,0 +1,101 @@
+{
+  "prediction_id": "F-V11-20261219-3013810-001",
+  "event_id": "prediction:F-V11-20261219-3013810-001",
+  "ledger_event_id": "prediction:F-V11-20261219-3013810-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "model_version": "FOOTBALL-V11-TIME-DECAY-BIVARIATE-POISSON-page-estimate",
+  "captured_at": "2026-12-19T19:49:00+08:00",
+  "event_time": "2026-12-19T21:00:00+08:00",
+  "home_team": "塞维利亚",
+  "away_team": "桑坦德",
+  "competition": "西甲",
+  "match_id": "3013810",
+  "source_url": "https://zq.titan007.com/analysis/3013810sb.htm",
+  "snapshot_id": "titan007-football-3013810-20261219194900",
+  "snapshot_path": "football-quant-system-v10/data/page-captures/2026-12-19/football-3013810-194900.json",
+  "status": "pre_match_unsettled",
+  "confidence": "low",
+  "probabilities": {
+    "source": "100000-run provisional independent-Poisson proxy based on page home/away scoring and conceding rates; not V11 calibrated production probabilities",
+    "home_win": 0.60402,
+    "draw": 0.20879,
+    "away_win": 0.18719,
+    "over_3_25_full_win": 0.37663,
+    "over_3_25_half_loss": 0.22286,
+    "under_3_25_full_win": 0.40051,
+    "under_3_25_half_loss": 0.22286,
+    "home_minus_1_25_full_win": 0.37097,
+    "home_minus_1_25_half_loss": 0.23305,
+    "home_minus_1_25_loss": 0.39598
+  },
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "塞维利亚主胜",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": 0.60402,
+      "reason": "模型代理估计主胜约60.4%；赔率已压低，尚未证明相对市场存在正期望。"
+    },
+    {
+      "market": "asian_handicap",
+      "line": -1.25,
+      "selection": "桑坦德 +1.25",
+      "decision": "PASS",
+      "probability": 0.62903,
+      "reason": "主队净胜不足2球概率约62.9%（含主队净胜1球时受让方半赢）；让球方向按主队让球标准化，未达到已验证价值门槛。"
+    },
+    {
+      "market": "total",
+      "line": 3.25,
+      "selection": "小于3.25",
+      "decision": "PASS",
+      "probability": 0.40051,
+      "reason": "小3.25全赢约40.1%，总进球恰好3球约22.3%为半输；市场价格与概率优势不足。"
+    }
+  ],
+  "selection": "胜平负方向：塞维利亚主胜；让球方向：桑坦德 +1.25；大小球方向：小3.25。三市场均未获生产级校准，亚洲让球及大小球PASS。",
+  "consistency_check": {
+    "status": "passed",
+    "rule": "主胜与客队受让+1.25可同时成立；净胜1球时客队受让为半赢。总进球市场单独结算。",
+    "handicap_mapping": "页面主队塞维利亚由初盘让一球升至即时让一/球半；对应客队受让一/球半。"
+  },
+  "simulation": {
+    "executed": true,
+    "method": "100000-run independent Poisson proxy; provisional lambdas from page rates",
+    "runs": 100000,
+    "random_seed": 3013810,
+    "lambda_home": 2.05,
+    "lambda_away": 1.05,
+    "expected_home_goals": 2.05015,
+    "expected_away_goals": 1.05307,
+    "expected_total_goals": 3.10322,
+    "top_scores": [
+      {
+        "score": "2-1",
+        "probability": 0.09878
+      },
+      {
+        "score": "1-1",
+        "probability": 0.09638
+      },
+      {
+        "score": "2-0",
+        "probability": 0.09495
+      },
+      {
+        "score": "1-0",
+        "probability": 0.09134
+      }
+    ],
+    "qualification": "This is a reproducible proxy simulation, not a verified run of the repository's V11 bivariate-Poisson production pipeline."
+  },
+  "limitations": [
+    "V11 market calibration audit is NOT PROMOTED; market baseline outperformed Platt-calibrated V11 in the audited EPL holdout.",
+    "This fixture has not been run through the full repository V11 inference pipeline.",
+    "The simulation is an explicitly labelled independent-Poisson proxy, not a bivariate-Poisson V11 output.",
+    "Injury data is page-reported and not independently verified.",
+    "Page table includes some inconsistent/ambiguous team-season summary fields; primary venue scoring/conceding rates were used conservatively."
+  ],
+  "prediction_summary": "Provisional direction: Sevilla win; Racing Santander +1.25; Under 3.25. Only 1X2 is a low-confidence lean; Asian handicap and total are PASS. Not a calibrated production recommendation."
+}

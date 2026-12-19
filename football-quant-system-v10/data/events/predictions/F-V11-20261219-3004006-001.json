@@ -1,0 +1,94 @@
+{
+  "prediction_id": "F-V11-20261219-3004006-001",
+  "event_id": "prediction:F-V11-20261219-3004006-001",
+  "ledger_event_id": "prediction:F-V11-20261219-3004006-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "model_version": "FOOTBALL-V11-shadow-page-review-unvalidated",
+  "captured_at": "2026-12-19T21:56:00+08:00",
+  "event_time": "2026-12-19T23:00:00+08:00",
+  "home_team": "曼城",
+  "away_team": "赫尔城",
+  "competition": "英超",
+  "round": 16,
+  "match_id": "3004006",
+  "source_url": "https://zq.titan007.com/analysis/3004006sb.htm",
+  "snapshot_id": "titan007-football-3004006-20261219-2156-page-analysis",
+  "snapshot_path": "football-quant-system-v10/data/page-captures/2026-12-19/football-3004006-2156-page-analysis.json",
+  "decision": "LEAN_LOW_CONFIDENCE",
+  "selection": "胜平负：曼城主胜（方向倾向）；亚洲让球：PASS；大小球3/3.5：PASS",
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "曼城主胜",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": null,
+      "reason": "主胜赔率总体下降，客胜赔率抬高，市场支持主队；但未完成V11正式推理及概率校准。"
+    },
+    {
+      "market": "asian_handicap",
+      "line": -2.5,
+      "selection": "曼城-2.5",
+      "decision": "PASS",
+      "probability": null,
+      "reason": "主流盘口由-2/2.5升至-2.5，但曼城近期防守及净胜球稳定性不足以证明深盘覆盖价值；升盘不等于必然赢盘。"
+    },
+    {
+      "market": "total",
+      "line": 3.25,
+      "selection": "大3/3.5或小3/3.5",
+      "decision": "PASS",
+      "probability": null,
+      "reason": "主流总进球维持3/3.5，页面近期进球走势和防守数据存在相反信号，缺少可验证模型分布及价格优势，不强行选边。"
+    }
+  ],
+  "probabilities": {
+    "status": "not_provided",
+    "reason": "本次仅完成页面提取与V11 Shadow方向审阅；未执行V11生产推理/模拟及校准，不编造概率。"
+  },
+  "score_prediction": {
+    "main": "2-0",
+    "alternatives": [
+      "3-1",
+      "2-1"
+    ],
+    "status": "qualitative_not_calibrated"
+  },
+  "simulation": {
+    "executed": false,
+    "runs": 0,
+    "method": "none"
+  },
+  "market_review": {
+    "orientation": "已核验曼城为主队、赫尔城为客队；主队让球。",
+    "opening": {
+      "asian_handicap": "主流曼城-2/2.5",
+      "total_goals": "3/3.5",
+      "example_1x2": {
+        "home": 1.23,
+        "draw": 7,
+        "away": 12
+      }
+    },
+    "current": {
+      "asian_handicap": "主流曼城-2.5",
+      "total_goals": "3/3.5",
+      "example_1x2": {
+        "home": 1.21,
+        "draw": 7.2,
+        "away": 13.5
+      }
+    },
+    "movement_summary": "主流亚洲盘升至曼城-2.5；欧赔主胜略降、平/客胜上升；总进球维持3/3.5。"
+  },
+  "consistency_check": "胜平负、亚洲让球、大小球独立判断；不根据升盘机械推荐主让或大球，也不为平衡方向而反向推荐受让/小球。",
+  "limitations": [
+    "V11足球分支状态文件明确V11候选模型仍为实验状态，V10.2仍是生产基线。",
+    "本次没有运行V11时间衰减攻防模型或双变量泊松推理。",
+    "本次没有执行Monte Carlo模拟，模拟次数为0。",
+    "本场没有校准概率，不得视为已验证模型投注优势。",
+    "页面伤停和部分基本面为站内赛前摘要，未独立核验官方首发。",
+    "赛前页面快照时间为2026-12-19 21:33:30，盘口可能继续变化。"
+  ],
+  "status": "pre_match_unsettled"
+}

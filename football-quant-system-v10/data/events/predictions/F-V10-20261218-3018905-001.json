@@ -1,0 +1,200 @@
+{
+  "event_id": "prediction:F-V10-20261218-3018905-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "prediction_id": "F-V10-20261218-3018905-001",
+  "model_family": "FOOTBALL_V10_INDEPENDENT",
+  "model_version": "football-v10-independent-poisson-mc-sample",
+  "model_status": "EXPERIMENTAL_PREMATCH_FORECAST",
+  "production_status": "BASELINE_NOT_MARKET_CALIBRATED",
+  "event_id_source": "titan007",
+  "match_id": "3018905",
+  "snapshot_id": "titan007-football-3018905-20261218164702",
+  "event_time": "2026-12-19T03:30:00+08:00",
+  "captured_at": "2026-12-18T16:47:02+08:00",
+  "competition": "德甲",
+  "round": "2026-2027赛季第14轮",
+  "home_team": "拜仁慕尼黑",
+  "away_team": "云达不莱梅",
+  "source_url": "https://zq.titan007.com/analysis/3018905sb.htm",
+  "page_snapshot": {
+    "venue": "安联球场",
+    "weather": "多云，4-5℃",
+    "home_rank": 4,
+    "away_rank": 7,
+    "page_form_summary": "拜仁近10场4胜3平3负；不莱梅近10场3胜3平4负；双方均处两连败。",
+    "h2h_summary": "拜仁近8次交锋7胜1负。",
+    "home_home_record": "6场4胜2平0负",
+    "home_home_goals_for": 22,
+    "home_home_goals_against": 5,
+    "home_home_avg_goals_for": 3.67,
+    "home_home_avg_goals_against": 0.83,
+    "away_away_record": "6场1胜2平3负",
+    "away_away_goals_for": 8,
+    "away_away_goals_against": 12,
+    "away_away_avg_goals_for": 1.33,
+    "away_away_avg_goals_against": 2,
+    "home_recent_six_goals_for": 7,
+    "home_recent_six_goals_against": 7,
+    "away_recent_six_goals_for": 10,
+    "away_recent_six_goals_against": 9,
+    "injury_notes": "页面简报称拜仁凯恩、穆西亚拉、诺伊尔、基米希等多人缺阵；不莱梅中后场多人伤缺且马可芬德停赛。伤停未独立核实。"
+  },
+  "page_extraction": {
+    "home_away_orientation_verified": true,
+    "asian_handicap_orientation": "拜仁主让；云达不莱梅客受让",
+    "opening_asian_handicap_range": "拜仁约-2.5至-3.0",
+    "current_asian_handicap_range": "拜仁约-1.5至-1.75",
+    "opening_total": 4,
+    "current_total": "3.5/4.0",
+    "one_x_two_current_reference": {
+      "home": "1.32-1.37",
+      "draw": "5.50-6.30",
+      "away": "7.00-8.20"
+    },
+    "market_movement": "亚洲让球显著退盘；大小球由4降至3.5/4；拜仁仍为明显热门。"
+  },
+  "analysis": {
+    "market_read": "主队强势但深盘退盘，市场对拜仁大胜信心下降；总进球线回落反映对进球预期有所降温。",
+    "team_read": "拜仁主场场均进球3.67且场均失球0.83；不莱梅客场场均进球1.33、场均失球2.00。两队近期均有波动。",
+    "injury_adjustment": "拜仁多名核心球员伤停消息使进攻组织与终结能力需折价，避免直接沿用主场3.67的进球均值。",
+    "conclusion": "拜仁胜面高，但当前深让盘不支持追主队；大小球退盘后，实验模型倾向小3.75，须满足水位条件。",
+    "limitations": [
+      "页面伤停为赛前简报，未独立核实",
+      "当前页面公司盘口存在-1.5与-1.75分歧，按区间分析",
+      "泊松参数为本场透明实验估计，并非已完成联赛专项市场校准的生产参数",
+      "亚洲让球与大小球历史赔率训练样本尚未达到正式验证要求"
+    ]
+  },
+  "simulation": {
+    "method": "independent_poisson_monte_carlo",
+    "runs": 500000,
+    "seed": 3018905,
+    "parameters": {
+      "lambda_home": 2.55,
+      "lambda_away": 0.95,
+      "total_expected_goals": 3.5,
+      "lambda_home_basis": "拜仁主场进球与不莱梅客场失球数据的综合估计，并对拜仁核心攻击组织球员缺阵作折价",
+      "lambda_away_basis": "不莱梅客场进球与拜仁主场失球数据的综合估计",
+      "parameter_status": "experimental_manual_adjustment_not_league_market_calibrated",
+      "handicap_home_line_reference": -1.5,
+      "total_line_reference": 3.75
+    },
+    "outputs": {
+      "home_win": 0.720142,
+      "draw": 0.161354,
+      "away_win": 0.118504,
+      "home_win_by_2_or_more": 0.502938,
+      "home_win_by_exactly_1": 0.217204,
+      "home_win_by_3_or_more": 0.297086,
+      "away_plus_1_75_full_win": 0.497062,
+      "away_plus_1_75_half_loss": 0.205852,
+      "away_plus_1_75_full_loss": 0.297086,
+      "under_3_75_full_win": 0.535988,
+      "under_3_75_half_loss": 0.18986,
+      "under_3_75_full_loss": 0.274152,
+      "over_3_75_full_win": 0.274152,
+      "over_3_75_half_win": 0.18986,
+      "btts_yes": 0.565458,
+      "mean_home_goals": 2.550802,
+      "mean_away_goals": 0.949972,
+      "mean_total_goals": 3.500774
+    },
+    "top_scorelines": [
+      {
+        "score": "2-0",
+        "probability": 0.097892
+      },
+      {
+        "score": "2-1",
+        "probability": 0.093568
+      },
+      {
+        "score": "3-0",
+        "probability": 0.083226
+      },
+      {
+        "score": "3-1",
+        "probability": 0.07962
+      },
+      {
+        "score": "1-0",
+        "probability": 0.077222
+      },
+      {
+        "score": "1-1",
+        "probability": 0.072884
+      },
+      {
+        "score": "4-0",
+        "probability": 0.053666
+      },
+      {
+        "score": "4-1",
+        "probability": 0.050336
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "拜仁慕尼黑胜",
+      "decision": "WATCH_ONLY",
+      "model_probability": 0.720142,
+      "market_reference_odds_range": "1.32-1.37",
+      "rationale": "方向明确但市场赔率偏低；模型概率未覆盖赔率所需胜率，不建议独赢追低赔。"
+    },
+    {
+      "market": "asian_handicap",
+      "selection": "云达不莱梅 +1.75",
+      "decision": "PASS",
+      "model_probability_components": {
+        "full_win": 0.497062,
+        "half_loss": 0.205852,
+        "full_loss": 0.297086
+      },
+      "rationale": "拜仁净胜2球及以上概率约50.3%；受让方的赔率门槛与盘口-1.5/-1.75分歧下没有可靠优势，不强推。"
+    },
+    {
+      "market": "total",
+      "selection": "小于3.75球",
+      "decision": "SAMPLE_LEAN",
+      "model_probability_components": {
+        "full_win": 0.535988,
+        "half_loss_at_4": 0.18986,
+        "full_loss_at_5_plus": 0.274152
+      },
+      "reference_hk_odds_for_ev": 0.9,
+      "expected_roi_at_reference_hk_odds": 0.1133,
+      "price_condition": "仅在亚洲盘小3.75香港水位不低于0.90时保留样本倾向；低于该价PASS。",
+      "rationale": "模拟下小3球全赢概率53.6%，4球输半；按参考水位0.90估算正期望，但参数未经德甲盘口专项校准，属低信心样本倾向。"
+    },
+    {
+      "market": "btts",
+      "selection": "双方进球 YES",
+      "decision": "WATCH_ONLY",
+      "model_probability": 0.565458,
+      "rationale": "模型概率略高于五成，但未取得可靠对应价格，暂不推荐。"
+    }
+  ],
+  "prediction": {
+    "final_direction": "拜仁胜面明显；不追拜仁低赔或深盘；样本倾向全场小3.75（需水位达标）",
+    "predicted_score": "2-0",
+    "alternative_scores": [
+      "2-1",
+      "3-0",
+      "3-1"
+    ],
+    "confidence": "LOW_TO_MODERATE",
+    "status": "pre_match_unsettled",
+    "sample_only": true
+  },
+  "settlement": {
+    "status": "pending",
+    "final_score": null,
+    "half_time_score": null,
+    "asian_handicap_result": null,
+    "total_result": null,
+    "btts_result": null
+  }
+}

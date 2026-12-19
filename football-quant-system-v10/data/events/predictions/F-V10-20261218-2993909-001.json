@@ -1,0 +1,88 @@
+{
+  "event_id": "prediction:F-V10-20261218-2993909-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "prediction_id": "F-V10-20261218-2993909-001",
+  "snapshot_id": "titan007-football-2993909-20261218164700",
+  "model_version": "football-v10-poisson-market-blend-preliminary",
+  "event_time": "2026-12-19T01:30:00+08:00",
+  "home_team": "弗洛西诺尼",
+  "away_team": "拉齐奥",
+  "source_url": "https://zq.titan007.com/analysis/2993909sb.htm",
+  "captured_at": "2026-12-18T16:47:00+08:00",
+  "market": "multi_market_pre_match",
+  "selection": "PASS",
+  "decision": "PASS",
+  "simulation": {
+    "method": "independent_poisson_monte_carlo",
+    "runs": 200000,
+    "seed": 20261218,
+    "parameters": {
+      "lambda_home": 1.8,
+      "lambda_away": 1.84,
+      "goal_expectation_basis": "home/away scoring and conceding rates shown on Titan007 page; preliminary, not calibrated",
+      "total_line": 3.5,
+      "market_consensus_1x2_no_vig": {
+        "home": 0.3049,
+        "draw": 0.2384,
+        "away": 0.4567
+      }
+    },
+    "outputs": {
+      "home_win": 0.384,
+      "draw": 0.2186,
+      "away_win": 0.3975,
+      "over_3_5": 0.4948,
+      "under_3_5": 0.5052,
+      "mean_home_goals": 1.8027,
+      "mean_away_goals": 1.8389
+    }
+  },
+  "recommendations": [
+    {
+      "market": "1x2",
+      "lean": "拉齐奥不败方向",
+      "model_probabilities": {
+        "home": 0.384,
+        "draw": 0.2186,
+        "away": 0.3975
+      },
+      "market_consensus_no_vig": {
+        "home": 0.3049,
+        "draw": 0.2384,
+        "away": 0.4567
+      },
+      "decision": "PASS",
+      "reason": "市场客胜倾向已反映在赔率中，暂未见足够正期望优势"
+    },
+    {
+      "market": "asian_handicap",
+      "lean": null,
+      "decision": "PASS",
+      "reason": "Titan007星号让球方向尚未通过独立交叉核验，不允许据此推荐主客让球"
+    },
+    {
+      "market": "total",
+      "line": 3.5,
+      "model_probabilities": {
+        "over": 0.4948,
+        "under": 0.5052
+      },
+      "decision": "PASS",
+      "reason": "大小球概率接近五五开，赔率优势不足"
+    }
+  ],
+  "limitations": [
+    "Asian handicap direction not independently verified",
+    "Historical results not extracted in this capture",
+    "Poisson rates are preliminary and have not passed walk-forward calibration",
+    "No stake sizing or bet placement"
+  ],
+  "prediction": {
+    "match": "弗洛西诺尼 vs 拉齐奥",
+    "analysis_summary": "1X2 market leans Lazio; Poisson simulation is near-balanced. Asian handicap direction unresolved. Total 3.5 is close to 50/50.",
+    "final_recommendation": "全场PASS；不推荐亚洲让球，不追客胜低赔，不碰大小3.5",
+    "confidence": "low_to_medium",
+    "status": "pre_match_unsettled"
+  }
+}

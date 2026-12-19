@@ -1,0 +1,203 @@
+{
+  "event_id": "prediction:F-V10-20261218-2996249-SAMPLE-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "prediction_id": "F-V10-20261218-2996249-SAMPLE-001",
+  "model_family": "FOOTBALL_V10_INDEPENDENT",
+  "model_version": "football-v10-independent-poisson-experimental",
+  "model_status": "EXPERIMENTAL_SAMPLE_FORECAST",
+  "production_status": "NOT_PRODUCTION_VALIDATED",
+  "event_id_source": "titan007",
+  "match_id": "2996249",
+  "snapshot_id": "titan007-football-2996249-20261218201659",
+  "event_time": "2026-12-19T03:00:00+08:00",
+  "captured_at": "2026-12-18T20:16:59+08:00",
+  "archived_at": "2026-12-18T22:10:00+08:00",
+  "competition": "荷甲",
+  "round": "第17轮",
+  "home_team": "特尔斯达",
+  "away_team": "威廉二世",
+  "source_url": "https://zq.titan007.com/analysis/2996249sb.htm",
+  "source_page_title": "特尔斯达 VS 威廉二世(2026-2027赛季荷甲)-数据分析-新球体育-球探体育",
+  "page_snapshot": {
+    "weather": "多云，8-9℃",
+    "page_updated_at": "2026/12/18 20:16:59",
+    "home_rank": 16,
+    "away_rank": "垫底",
+    "home_season_goals_for": 21,
+    "home_season_goals_against": 34,
+    "away_season_goals_for": 14,
+    "away_season_goals_against": 43,
+    "home_home_avg_goals_for": 1.75,
+    "home_home_avg_goals_against": 2.63,
+    "away_away_avg_goals_for": 1,
+    "away_away_avg_goals_against": 3.25,
+    "injury_notes": "页面赛前简报称特尔斯达前锋多人缺阵；威廉二世门将及后卫多人伤缺，未独立核实。"
+  },
+  "odds_snapshot": {
+    "source": "Titan007",
+    "opening": {
+      "one_x_two_consensus_range": {
+        "home": "1.65-1.73",
+        "draw": "3.73-4.30",
+        "away": "3.68-4.25"
+      },
+      "asian_handicap": {
+        "selection": "特尔斯达 -0.75",
+        "line": -0.75
+      },
+      "total": {
+        "line": 3
+      }
+    },
+    "current": {
+      "one_x_two_consensus_range": {
+        "home": "1.63-1.69",
+        "draw": "3.68-4.10",
+        "away": "4.15-5.00"
+      },
+      "asian_handicap": {
+        "selection": "特尔斯达 -0.75",
+        "line": -0.75,
+        "away_selection": "威廉二世 +0.75",
+        "reference_away_hk_odds": 1.01
+      },
+      "total": {
+        "line": 2.75,
+        "under_hk_odds_reference": 0.96
+      }
+    },
+    "market_movement": "主胜赔率下调、客胜赔率上调；亚洲让球维持主让0.75；大小球由3降至2.75。"
+  },
+  "analysis": {
+    "summary": "主队基本面和主场进球能力占优，但双方防守均不稳；客队进攻偏弱。市场支持主队但未升盘，大小球退盘。模型认为主队有胜面，但让球盘存在客队受让的实验性价格价值。",
+    "home_away_orientation_verified": true,
+    "handicap_orientation": "特尔斯达主让0.75，威廉二世客受让0.75",
+    "limitations": [
+      "伤停来自页面简报，未独立核实",
+      "球队统计口径和样本量受页面数据限制",
+      "泊松参数为实验估计，未通过荷甲专项walk-forward校准",
+      "不代表正式V10生产模型或已验证盈利策略"
+    ]
+  },
+  "simulation": {
+    "method": "independent_poisson_monte_carlo",
+    "runs_reported": 500000,
+    "seed": null,
+    "parameters": {
+      "lambda_home": 1.72,
+      "lambda_away": 1.08,
+      "total_expected_goals": 2.8,
+      "parameter_status": "experimental_estimates_not_calibrated"
+    },
+    "outputs_reported": {
+      "home_win": 0.5233,
+      "draw": 0.2392,
+      "away_win": 0.2376,
+      "home_win_by_2_or_more": 0.2858,
+      "home_win_by_exactly_1": 0.2374,
+      "away_plus_0_75_full_win": 0.4767,
+      "away_plus_0_75_half_loss": 0.2374,
+      "away_plus_0_75_full_loss": 0.2858,
+      "under_2_75_full_win": 0.4689,
+      "exactly_3_goals_half_loss_for_under_2_75": 0.2227,
+      "over_2_75_full_win": 0.3085,
+      "btts_yes": 0.5436,
+      "first_half_home_win": 0.3901,
+      "first_half_draw": 0.3977,
+      "first_half_away_win": 0.2122,
+      "first_half_under_1_5": 0.6389
+    },
+    "top_scorelines": [
+      {
+        "score": "1-1",
+        "probability": 0.1135
+      },
+      {
+        "score": "1-0",
+        "probability": 0.1049
+      },
+      {
+        "score": "2-1",
+        "probability": 0.0974
+      },
+      {
+        "score": "2-0",
+        "probability": 0.0891
+      },
+      {
+        "score": "0-1",
+        "probability": 0.0656
+      }
+    ],
+    "provenance_note": "本记录保留此前对话报告的500,000次模拟输出；本次归档没有独立重跑或取得随机种子/运行日志，因此运行次数和输出未经GitHub运行日志独立验证。"
+  },
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "特尔斯达胜",
+      "decision": "WATCH_ONLY",
+      "model_probability": 0.5233,
+      "rationale": "主胜为胜平负最高概率方向，但与市场价格比较未显示足够优势，不列主推。"
+    },
+    {
+      "market": "asian_handicap",
+      "selection": "威廉二世 +0.75",
+      "decision": "EXPERIMENTAL_SAMPLE_LEAN",
+      "reference_hk_odds": 1.01,
+      "probability_components": {
+        "full_win": 0.4767,
+        "half_loss": 0.2374,
+        "full_loss": 0.2858
+      },
+      "expected_roi_estimate": 0.077,
+      "rationale": "实验分布下受让0.75的赔付结构显示小幅正期望；未校准，不作为正式V10强推。"
+    },
+    {
+      "market": "total",
+      "selection": "小于2.75球",
+      "decision": "EXPERIMENTAL_SAMPLE_LEAN",
+      "reference_hk_odds": 0.96,
+      "probability_components": {
+        "full_win": 0.4689,
+        "half_loss": 0.2227,
+        "full_loss": 0.3085
+      },
+      "rationale": "实验分布下小2.75存在小幅价格空间；需注意3球为输半。"
+    },
+    {
+      "market": "btts",
+      "selection": "双方进球 YES",
+      "decision": "WATCH_ONLY",
+      "model_probability": 0.5436,
+      "rationale": "概率略高于五成，缺少足够赔率与校准依据。"
+    },
+    {
+      "market": "first_half_total",
+      "selection": "半场小于1.5球",
+      "decision": "WATCH_ONLY",
+      "model_probability": 0.6389,
+      "rationale": "实验模型概率倾向小球，缺少已核验的对应即时赔率。"
+    }
+  ],
+  "prediction": {
+    "final_direction": "主队胜面较高；盘口价值倾向威廉二世受让+0.75及全场小2.75",
+    "predicted_score": "1-1",
+    "alternative_scores": [
+      "1-0",
+      "2-1"
+    ],
+    "confidence": "LOW_TO_MODERATE",
+    "status": "pre_match_unsettled",
+    "formal_v10_recommendation": "NOT_VALIDATED",
+    "sample_only": true
+  },
+  "settlement": {
+    "status": "pending",
+    "final_score": null,
+    "half_time_score": null,
+    "asian_handicap_result": null,
+    "total_result": null,
+    "btts_result": null
+  }
+}

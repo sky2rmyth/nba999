@@ -1,0 +1,101 @@
+{
+  "event_id": "prediction:F-V10-20261218-2993909-002-correction",
+  "event_type": "prediction",
+  "sport": "football",
+  "prediction_id": "F-V10-20261218-2993909-002",
+  "supersedes_prediction_id": "F-V10-20261218-2993909-001",
+  "snapshot_id": "titan007-football-2993909-20261218164700",
+  "model_version": "football-v10-poisson-splitstats-corrected-ah-sign",
+  "event_time": "2026-12-19T01:30:00+08:00",
+  "home_team": "弗洛西诺尼",
+  "away_team": "拉齐奥",
+  "market": "pre_match_multi_market",
+  "selection": "弗洛西诺尼 +0.25",
+  "decision": "LEAN_LOW_CONFIDENCE",
+  "simulation": {
+    "method": "poisson_monte_carlo",
+    "runs": 200000,
+    "seed": 20261218,
+    "parameters": {
+      "lambda_home": 1.795,
+      "lambda_away": 1.84,
+      "lambda_home_basis": "mean(home home GF 2.88, Lazio away GA 0.71)",
+      "lambda_away_basis": "mean(Lazio away GF 2.43, Frosinone home GA 1.25)",
+      "handicap_home_line": 0.25,
+      "handicap_raw": "*平/半",
+      "handicap_convention": "Titan007 leading star on this page indicates home team receives handicap; corrected parser sign",
+      "total_line": 3.5
+    },
+    "outputs": {
+      "home_win": 0.382795,
+      "draw": 0.21739,
+      "away_win": 0.399815,
+      "home_plus_0_25_not_lose": 0.600185,
+      "over_3_5": 0.492655,
+      "under_3_5": 0.507345,
+      "mean_home_goals": 1.79753,
+      "mean_away_goals": 1.83889
+    }
+  },
+  "recommendations": [
+    {
+      "market": "asian_handicap",
+      "selection": "弗洛西诺尼 +0.25",
+      "probability_not_lose": 0.600185,
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "price_condition": "香港盘水位不低于0.82（十进制赔率不低于1.82）",
+      "reason": "模型估计主胜38.3%、平局21.7%；主队受让平/半有约60.0%不败概率。按HK 0.85估算仅有小幅正期望，不能重注。"
+    },
+    {
+      "market": "1x2",
+      "selection": "弗洛西诺尼主胜",
+      "model_probability": 0.382795,
+      "market_no_vig_probability": 0.3034,
+      "fair_odds": 2.612,
+      "market_average_odds": 3.1,
+      "decision": "WATCH_ONLY",
+      "reason": "模型与欧赔市场分歧明显，理论赔率差较大，但模型未完成校准，且与亚洲盘市场信号存在冲突。"
+    },
+    {
+      "market": "total",
+      "selection": "小于3.5",
+      "model_probability": 0.507345,
+      "decision": "PASS",
+      "reason": "仅略高于五成，缺少赔率优势。"
+    }
+  ],
+  "prediction": {
+    "final_recommendation": "主推倾向弗洛西诺尼受让+0.25，低信心、小注条件；主胜仅观察；大小3.5不下注。",
+    "confidence": "low_to_medium",
+    "top_scorelines": [
+      {
+        "score": "1-1",
+        "probability": 0.0871
+      },
+      {
+        "score": "1-2",
+        "probability": 0.0802
+      },
+      {
+        "score": "2-1",
+        "probability": 0.0782
+      },
+      {
+        "score": "2-2",
+        "probability": 0.072
+      }
+    ],
+    "goal_bands": {
+      "0-1": 0.1223,
+      "2-3": 0.3855,
+      "4-6": 0.416,
+      "7+": 0.0762
+    }
+  },
+  "limitations": [
+    "Model is uncalibrated and not yet walk-forward validated",
+    "Handicap side interpretation corrected using the page's team handicap context; keep source raw label",
+    "Current injuries and future fixture congestion are contextual, not separately quantified",
+    "Do not treat this as a high-confidence betting edge"
+  ]
+}

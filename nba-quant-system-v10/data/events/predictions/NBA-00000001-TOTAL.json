@@ -1,0 +1,59 @@
+{
+  "sport": "nba",
+  "event_id": "728433:total",
+  "match_number": "NBA-00000001",
+  "snapshot_id": "titan007-nba-728433-20261218T222200+0800",
+  "model_name": "NBA-V10-independent",
+  "model_version": "NBA-V10.2-SCORE-BASELINE-MANUAL-DIAGNOSTIC",
+  "predicted_at": "2026-12-18T22:22:00+08:00",
+  "simulation": {
+    "runs": 200000,
+    "seed": 728433,
+    "source": "manual_scenario_sensitivity_not_pipeline_output",
+    "scenario_weighting": "50% Curry active / 50% Curry inactive (assumption, not an estimated availability probability)",
+    "expected_home_score": 108.99,
+    "expected_away_score": 111.2,
+    "expected_total": 220.19,
+    "expected_home_margin": -2.21,
+    "standard_deviation_home": 11.8,
+    "standard_deviation_away": 12,
+    "correlation": 0.1,
+    "diagnostic_probabilities": {
+      "toronto_cover_minus_1_5": 0.4151,
+      "golden_state_cover_plus_1_5": 0.5849,
+      "over_223_5": 0.4235,
+      "under_223_5": 0.5765,
+      "over_222_5": 0.4461,
+      "under_222_5": 0.5539
+    },
+    "note": "Scenario-only Monte Carlo constructed from page summary and explicit Curry availability branches; not the trained NBA V10 score pipeline, not calibrated and not eligible for betting recommendation."
+  },
+  "analysis_summary": "Page-only baseline: Toronto's home advantage is offset by major absences including Scottie Barnes; Golden State's Stephen Curry is officially questionable, with Draymond Green and De'Anthony Melton also questionable. Market total generally rose from opening levels around 220.5-223.5 toward 223.5, but score projection is highly sensitive to Curry status. Spread sign is not verified against historical ATS labels. Official NBA V10 release gate blocks calibrated ATS/total probabilities and betting picks until correct historical market labels and out-of-sample calibration exist.",
+  "code_commit": null,
+  "event_type": "prediction",
+  "prediction_id": "NBA-00000001-TOTAL",
+  "market": "total",
+  "line": 223.5,
+  "selection": "NO_BET",
+  "decision": "NO_BET",
+  "odds": null,
+  "model_probability": null,
+  "market_probability": null,
+  "edge": null,
+  "expected_value": null,
+  "diagnostic_candidate": "UNDER 223.5",
+  "diagnostic_probability": 0.5765,
+  "decision_reason": "BASELINE_HOLD: score-only scenario diagnostic is not calibrated against historical total-line outcomes; Curry availability materially changes the projection. No EV-qualified official recommendation.",
+  "recommendations": [
+    {
+      "selection": "OVER 223.5",
+      "status": "PASS",
+      "reason": "market moved upward but simulated scenario probability is below a validated edge threshold"
+    },
+    {
+      "selection": "UNDER 223.5",
+      "status": "PASS",
+      "reason": "diagnostic lean only; high Curry-status sensitivity and no out-of-sample total calibration"
+    }
+  ]
+}

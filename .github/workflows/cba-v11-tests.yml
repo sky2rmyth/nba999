@@ -1,0 +1,26 @@
+name: CBA V10 tests
+
+on:
+  push:
+    branches: [v10/cba-independent]
+    paths:
+      - "cba-quant-system-v10/**"
+      - ".github/workflows/cba-v10-tests.yml"
+  pull_request:
+    paths:
+      - "cba-quant-system-v10/**"
+      - ".github/workflows/cba-v10-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cba-quant-system-v10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q

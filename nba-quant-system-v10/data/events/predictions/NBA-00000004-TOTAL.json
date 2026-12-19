@@ -1,0 +1,61 @@
+{
+  "sport": "nba",
+  "match_number": "NBA-00000004",
+  "snapshot_id": "titan007-nba-729033-20261218T223500+0800",
+  "model_name": "NBA-V10-independent",
+  "model_version": "NBA-V10.2-SCORE-BASELINE-MANUAL-DIAGNOSTIC",
+  "predicted_at": "2026-12-18T22:35:00+08:00",
+  "simulation": {
+    "runs": 200000,
+    "seed": 729033,
+    "source": "manual_score_scenario_monte_carlo_not_pipeline_output",
+    "scenario_weighting": "50% matchup-specific season home/away scoring-allowance baseline / 50% last-10 scoring-allowance baseline; assumption, not learned model weighting",
+    "expected_home_score": 112.2,
+    "expected_away_score": 113.1,
+    "expected_total": 225.3,
+    "expected_home_margin": -0.9,
+    "standard_deviation_home": 11.8,
+    "standard_deviation_away": 12,
+    "correlation": 0.1,
+    "diagnostic_probabilities": {
+      "memphis_plus_4_5_cover": 0.589375,
+      "houston_minus_4_5_cover": 0.410625,
+      "over_221_5": 0.586325,
+      "under_221_5": 0.413675,
+      "over_222_5": 0.564145,
+      "under_222_5": 0.435855,
+      "over_223_5": 0.542,
+      "under_223_5": 0.458
+    },
+    "note": "Reproducible scenario-only Monte Carlo executed in this conversation. Not the trained NBA V10 score pipeline, not calibrated, and not eligible for betting recommendation."
+  },
+  "code_commit": null,
+  "odds": null,
+  "model_probability": null,
+  "market_probability": null,
+  "edge": null,
+  "expected_value": null,
+  "event_id": "729033:total",
+  "event_type": "prediction",
+  "prediction_id": "NBA-00000004-TOTAL",
+  "market": "total",
+  "line": 222.5,
+  "selection": "NO_BET",
+  "decision": "NO_BET",
+  "diagnostic_candidate": "OVER 222.5",
+  "diagnostic_probability": 0.564145,
+  "decision_reason": "BASELINE_HOLD: scenario-only total probability is not calibrated against historical totals; market has moved down and no EV-qualified recommendation is available.",
+  "analysis_summary": "Scenario-only mean total 225.3; over frequency at 222.5 is 56.41%, with live market totals 221.5–223.5. No historical total-market labels or calibration.",
+  "recommendations": [
+    {
+      "selection": "OVER 222.5",
+      "status": "PASS",
+      "reason": "diagnostic lean only; no calibrated total probability or EV"
+    },
+    {
+      "selection": "UNDER 222.5",
+      "status": "PASS",
+      "reason": "no validated probability advantage"
+    }
+  ]
+}

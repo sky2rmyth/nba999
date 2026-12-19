@@ -1,0 +1,146 @@
+{
+  "snapshot_id": "titan007-football-3004006-20261219-2156-page-analysis",
+  "sport": "football",
+  "provider": "Titan007",
+  "source_url": "https://zq.titan007.com/analysis/3004006sb.htm",
+  "source_match_id": "3004006",
+  "captured_at": "2026-12-19T21:56:00+08:00",
+  "page_update_time": "2026-12-19 21:33:30",
+  "competition": "英超",
+  "round": 16,
+  "kickoff_local": "2026-12-19 23:00",
+  "home_team": "曼城",
+  "away_team": "赫尔城",
+  "venue": "伊蒂哈德球场",
+  "weather": "微雨，5–6℃",
+  "direction_verified": true,
+  "orientation": "曼城主队且主让；赫尔城客队受让。",
+  "opening": {
+    "asian_handicap": "主流曼城-2/2.5",
+    "total_goals": "3/3.5",
+    "one_x_two": {
+      "home": 1.23,
+      "draw": 7,
+      "away": 12
+    }
+  },
+  "current": {
+    "asian_handicap": "主流曼城-2.5",
+    "total_goals": "3/3.5",
+    "one_x_two": {
+      "home": 1.21,
+      "draw": 7.2,
+      "away": 13.5
+    }
+  },
+  "team_stats": {
+    "home": {
+      "rank": 2,
+      "goals_for": 30,
+      "goals_against": 20,
+      "avg_goals_for": 2,
+      "avg_goals_against": 1.33,
+      "home_wins_pct": 62,
+      "home_goals_for": 17,
+      "home_goals_against": 11,
+      "recent6_goals_for": 10,
+      "recent6_goals_against": 10,
+      "recent6_totals": [
+        "大",
+        "小",
+        "小",
+        "小",
+        "小",
+        "小"
+      ]
+    },
+    "away": {
+      "rank": 6,
+      "goals_for": 21,
+      "goals_against": 14,
+      "avg_goals_for": 1.4,
+      "avg_goals_against": 0.93,
+      "away_wins_pct": 42,
+      "recent6_goals_for": 10,
+      "recent6_goals_against": 4,
+      "recent6_totals": [
+        "小",
+        "小",
+        "小",
+        "大",
+        "大",
+        "小"
+      ]
+    }
+  },
+  "extracted_market_rows": [
+    {
+      "company": "澳*",
+      "opening": {
+        "home": 1.13,
+        "draw": 7,
+        "away": 12,
+        "handicap": "曼城-3",
+        "over": 0.81,
+        "total": 3.5,
+        "under": 0.81
+      },
+      "current": {
+        "home": 1.11,
+        "draw": 7.1,
+        "away": 14,
+        "handicap": "曼城-3",
+        "over": 0.91,
+        "total": 3.25,
+        "under": 0.91
+      }
+    },
+    {
+      "company": "Crow*",
+      "opening": {
+        "home": 1.23,
+        "draw": 7,
+        "away": 12,
+        "handicap": "曼城-2/2.5",
+        "over": 1.02,
+        "total": 3.25,
+        "under": 1.02
+      },
+      "current": {
+        "home": 1.21,
+        "draw": 7.2,
+        "away": 13.5,
+        "handicap": "曼城-2.5",
+        "over": 0.93,
+        "total": 3.25,
+        "under": 0.93
+      }
+    },
+    {
+      "company": "36*",
+      "opening": {
+        "home": 1.2,
+        "draw": 6.25,
+        "away": 11,
+        "handicap": "曼城-2.5/3",
+        "over": 1.03,
+        "total": 3.25,
+        "under": 1.03
+      },
+      "current": {
+        "home": 1.18,
+        "draw": 7,
+        "away": 11,
+        "handicap": "曼城-3",
+        "over": 0.9,
+        "total": 3.25,
+        "under": 0.9
+      }
+    }
+  ],
+  "extraction_notes": [
+    "不同公司盘口存在差异，表内以代表性公司展示，不能将单一公司视为全市场统一盘口。",
+    "亚盘原始列已按主客队及让球标签核对，曼城为让球方。",
+    "未将盘位升降直接转换为投注方向。"
+  ]
+}

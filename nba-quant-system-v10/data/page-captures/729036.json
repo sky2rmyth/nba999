@@ -1,0 +1,354 @@
+{
+  "sport": "nba",
+  "competition": "NBA",
+  "event_id": "729036",
+  "match_number": "NBA-00000007",
+  "captured_at": "2026-12-19T21:23:16+08:00",
+  "source_url": "https://nba.titan007.com/analysis/729036.htm",
+  "page_title": "丹佛掘金 VS 洛杉矶湖人(2026-2027赛季NBA)-数据分析-新球体育-球探体育",
+  "page_update_time": "2026-12-19 21:23:16",
+  "home_team": "丹佛掘金",
+  "away_team": "洛杉矶湖人",
+  "tipoff": "2026-12-20 10:00 +08:00",
+  "raw_handicap_convention": "Titan007 page displays unsigned handicap magnitude in this matchup. Away Lakers are the market favorite: away-side HK odds are consistently shorter than home-side odds and Lakers have 21-6 record vs Denver 14-11. Therefore signed home handicap is encoded as positive home points (home +2.5 to +5.5); the runner contract stores the negated signed input to normalize home_spread positive. This is an inferred sign and direction_verified remains false pending independent historical ATS sign audit.",
+  "companies": [
+    [
+      "Crow*",
+      -3.5,
+      232,
+      -5.5,
+      233.5,
+      0.96,
+      0.9,
+      0.98,
+      0.88,
+      0.94,
+      0.9,
+      0.92,
+      0.92
+    ],
+    [
+      "澳*",
+      -4.5,
+      232.5,
+      -5.5,
+      233.5,
+      0.87,
+      0.85,
+      0.88,
+      0.84,
+      0.9,
+      0.82,
+      0.85,
+      0.87
+    ],
+    [
+      "易*",
+      -4,
+      232,
+      -5,
+      233.5,
+      0.92,
+      0.97,
+      0.91,
+      0.99,
+      0.94,
+      0.93,
+      0.92,
+      0.95
+    ],
+    [
+      "36*",
+      -3.5,
+      231.5,
+      -5.5,
+      233.5,
+      0.91,
+      0.91,
+      0.93,
+      0.89,
+      0.89,
+      0.93,
+      0.91,
+      0.91
+    ],
+    [
+      "伟*",
+      -2.5,
+      231.5,
+      -5.5,
+      232.5,
+      0.8,
+      0.95,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.8,
+      0.95
+    ],
+    [
+      "威*",
+      -3.5,
+      231.5,
+      -5.5,
+      232.5,
+      0.91,
+      0.91,
+      0.91,
+      0.91,
+      0.91,
+      0.91,
+      0.8,
+      0.95
+    ],
+    [
+      "Interwet*",
+      -3.5,
+      230.5,
+      -5.5,
+      232.5,
+      0.85,
+      0.85,
+      0.9,
+      0.9,
+      0.8,
+      0.9,
+      0.85,
+      0.95
+    ],
+    [
+      "立*",
+      -3.5,
+      231.5,
+      -5.5,
+      233.5,
+      0.91,
+      0.85,
+      0.91,
+      0.85,
+      0.85,
+      0.91,
+      0.85,
+      0.91
+    ],
+    [
+      "12*",
+      -3.5,
+      231.5,
+      -5,
+      234,
+      0.91,
+      0.91,
+      0.92,
+      0.96,
+      0.84,
+      0.96,
+      0.93,
+      0.93
+    ],
+    [
+      "利*",
+      -3,
+      231.5,
+      -5,
+      233.5,
+      0.9,
+      0.96,
+      0.9,
+      0.98,
+      0.92,
+      0.92,
+      0.9,
+      0.96
+    ],
+    [
+      "BWi*",
+      -2.5,
+      231.5,
+      -5.5,
+      233.5,
+      0.9,
+      0.93,
+      0.95,
+      0.88,
+      0.9,
+      0.9,
+      0.9,
+      0.93
+    ]
+  ],
+  "team_stats": {
+    "nuggets": {
+      "record": "14-11",
+      "ppg": 115.5,
+      "opp_ppg": 116.2,
+      "net": -0.7,
+      "home_record": "5-5",
+      "home_ppg": 116.7,
+      "home_opp_ppg": 118.2,
+      "away_record": "9-6",
+      "last6": "3-3",
+      "last6_ppg": 117.8,
+      "last6_opp_ppg": 119.8,
+      "last10_ppg": 113,
+      "last10_opp_ppg": 118,
+      "fg_pct": 48.4,
+      "three_pct": 34.5,
+      "rebounds": 40.9,
+      "assists": 27.7,
+      "steals": 8.8,
+      "turnovers": 13.2
+    },
+    "lakers": {
+      "record": "21-6",
+      "ppg": 117.8,
+      "opp_ppg": 112.1,
+      "net": 5.7,
+      "away_record": "12-3",
+      "home_record": "9-3",
+      "last6": "5-1",
+      "last6_ppg": 121.3,
+      "last6_opp_ppg": 115.5,
+      "last10_ppg": 114,
+      "last10_opp_ppg": 109,
+      "fg_pct": 48.1,
+      "three_pct": 36.3,
+      "rebounds": 41.5,
+      "assists": 24.6,
+      "steals": 10.4,
+      "turnovers": 15.3
+    }
+  },
+  "recent_games": {
+    "nuggets": [
+      [
+        "2026-12-18",
+        "DEN",
+        115,
+        "ATL",
+        122
+      ],
+      [
+        "2026-12-16",
+        "POR",
+        111,
+        "DEN",
+        120
+      ],
+      [
+        "2026-12-13",
+        "UTA",
+        123,
+        "DEN",
+        137
+      ],
+      [
+        "2026-12-11",
+        "GSW",
+        142,
+        "DEN",
+        117
+      ],
+      [
+        "2026-12-07",
+        "DEN",
+        115,
+        "SAC",
+        102
+      ],
+      [
+        "2026-12-03",
+        "PHI",
+        119,
+        "DEN",
+        103
+      ]
+    ],
+    "lakers": [
+      [
+        "2026-12-19",
+        "MIN",
+        116,
+        "LAL",
+        131
+      ],
+      [
+        "2026-12-17",
+        "MIN",
+        118,
+        "LAL",
+        121
+      ],
+      [
+        "2026-12-15",
+        "LAL",
+        111,
+        "NOP",
+        103
+      ],
+      [
+        "2026-12-11",
+        "LAL",
+        119,
+        "UTA",
+        120
+      ],
+      [
+        "2026-12-07",
+        "OKC",
+        113,
+        "LAL",
+        117
+      ],
+      [
+        "2026-12-03",
+        "NOP",
+        123,
+        "LAL",
+        129
+      ]
+    ]
+  },
+  "head_to_head": {
+    "last10_nuggets_wins": 6,
+    "lakers_wins": 4,
+    "nuggets_ats_win_rate": 0.4,
+    "over_rate": 0.3
+  },
+  "injury_page_extract": {
+    "nuggets": [
+      {
+        "player": "特雷冯·布拉齐尔",
+        "reason": "拇指受伤",
+        "status": "页面标注缺阵1周"
+      }
+    ],
+    "lakers": []
+  },
+  "expected_lineups": {
+    "nuggets": [
+      "巴格利三世",
+      "卡梅隆·约翰逊",
+      "约基奇",
+      "C.布劳恩",
+      "J.穆雷"
+    ],
+    "lakers": [
+      "凯斯勒",
+      "拉拉维亚",
+      "里夫斯",
+      "格莱姆斯",
+      "塞布尔"
+    ]
+  },
+  "missing_fields": [
+    "moneyline_odds_not_present_in_main_analysis_table",
+    "official_starting_lineups_not_confirmed",
+    "Lakers_injury_table_empty_but_absence_of_list_does_not_confirm_full_health",
+    "spread_home_side_sign_inferred_from_odds_and_team_strength_not_independently_verified",
+    "player_level_advanced_metrics_not_encoded_in_score_model"
+  ],
+  "market_observation_count": 44,
+  "source_note": "Manually transcribed from Titan007 page 729036. Company schema [company, signed_spread_input, opening_total, signed_live_spread_input, live_total, opening_home_HK_odds, opening_away_HK_odds, live_home_HK_odds, live_away_HK_odds, opening_over_HK_odds, opening_under_HK_odds, live_over_HK_odds, live_under_HK_odds]. Displayed raw handicap magnitudes are positive but the signed input is negative because Denver is assessed as home underdog; normalize runner converts to home + points. Direction remains provisional. Page last updated 2026-12-19 21:23:16."
+}

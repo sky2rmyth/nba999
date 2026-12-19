@@ -1,0 +1,44 @@
+name: CBA V10 — private free closing-odds collector
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 18 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: cba-hoopsapi-private-collector
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v10/cba-independent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check private credentials
+        id: creds
+        shell: bash
+        env:
+          HOOPSAPI_KEY: \${{ secrets.HOOPSAPI_KEY }}
+          SUPABASE_URL: \${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: \${{ secrets.SUPABASE_KEY }}
+        run: |
+          if [[ -n "$HOOPSAPI_KEY" && -n "$SUPABASE_URL" && -n "$SUPABASE_KEY" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Add HOOPSAPI_KEY, SUPABASE_URL and SUPABASE_KEY repository Actions secrets to activate private CBA odds collection."
+          fi
+      - name: Collect up to nine archived CBA games (10 requests/day maximum)
+        if: steps.creds.outputs.ready == 'true'
+        run: python cba-quant-system-v10/app/hoopsapi_cba_collector.py --max-details 9
+        env:
+          HOOPSAPI_KEY: \${{ secrets.HOOPSAPI_KEY }}
+          SUPABASE_URL: \${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: \${{ secrets.SUPABASE_KEY }}
+      - name: Report skipped setup
+        if: steps.creds.outputs.ready != 'true'
+        run: echo "CBA collector installed but inactive until the three private secrets are configured."

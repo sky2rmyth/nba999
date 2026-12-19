@@ -27,3 +27,16 @@ def test_cba_import_rejects_incomplete_or_duplicate_team_rows():
     duplicate[1]["team"] = "广东"
     with pytest.raises(ValueError):
         normalize(duplicate)
+
+def test_cba_rolling_four_factor_vector_excludes_same_time_and_future():
+    from app.import_cba_boxscores import rolling_four_factor_vector
+    rows=[]
+    for day in range(1,7):
+        for team in ("广东","浙江"):
+            rows.append({"sport":"cba","team":team,"event_time":f"2026-01-{day:02d}T10:00:00+00:00",
+                         "efg_pct":0.52,"tov_pct":0.13,"orb_pct":0.24,"ft_rate":0.28})
+    x,audit=rolling_four_factor_vector(rows,"广东","浙江","2026-01-06T10:00:00+00:00")
+    assert x.shape==(8,)
+    assert audit["feature_count"]==8
+    assert audit["home"]["games"]==5
+    assert audit["home"]["last_event_time"].startswith("2026-01-05")

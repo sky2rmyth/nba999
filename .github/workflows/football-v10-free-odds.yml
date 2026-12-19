@@ -1,0 +1,25 @@
+name: FOOTBALL V10 — acquire free licensed historical odds
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * 1"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and validate CC BY 4.0 sample
+        run: python football-quant-system-v10/app/acquire_free_odds_sample.py --sport football
+      - name: Upload sport-specific odds archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-v10-free-closing-odds-${{ github.run_id }}
+          path: football-quant-system-v10/data/historical_odds/
+          retention-days: 90
+          if-no-files-found: error

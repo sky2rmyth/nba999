@@ -86,3 +86,18 @@ def test_pipeline_can_fit_only_pre_event_history(tmp_path):
     assert result["historical_fit"]["historical_game_count"] == 6
     assert result["historical_fit"]["excluded_future_games"] == 1
     assert result["historical_fit"]["teams_fitted"] == ["广东", "浙江"]
+
+
+def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):
+    data = snapshot()
+    data["markets"].append({"market":"moneyline","line":0,"home_odds":1.65,"away_odds":2.30})
+    result = run_cba_prediction(
+        data, profiles(), league_pace=93, league_offensive_rating=108,
+        home_court_points=3, database_path=str(tmp_path / "cba-ml.sqlite"),
+        n_simulations=10_000,
+    )
+    ml = next(x for x in result["results"] if x["market"] == "moneyline")
+    assert ml["status"] == "BASELINE_HOLD"
+    assert ml["selection"] == "NO_BET"
+    assert ml["diagnostic_candidate"] in {"HOME", "AWAY", "NO_BET"}
+    assert result["archive_counts"]["predictions"] == 3

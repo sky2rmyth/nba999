@@ -34,6 +34,12 @@ Football-Data 的官方政策同时允许个人手动研究、个人投注及私
 - https://footiqo.com/premium/historical-football-odds/
 
 执行规则：只通过官方免费样本/购买后的文件导入，不对 Footiqo 网站做自动抓取；免费样本仅用于字段与覆盖检查，不默认视为完整训练集。
+### Footiqo 数据许可复核补充（2026-12-19）
+
+已检查官方《Dataset Licence & Data Access Policy》（更新于 2026-10-08）：许可明确适用于付费数据、免费可下载样本及公开统计表导出。通过官方授权下载/导出取得的数据，可用于个人非商业研究、内部分析、统计分析、预测模型开发测试、回测及机器学习实验；允许将已合法下载的文件自动导入 Python/R/SQL 做私人分析。禁止转售、再分发、公开上传完整数据/实质性数据集，亦禁止未经书面授权自动抓取网页、自动批量下载或访问私有接口。
+
+官方政策：https://footiqo.com/dataset-licence/ 。因此免费 50 场赔率样本也可用于私人 ML 验证，但它只是样本，不能代表完整联赛历史覆盖。样本必须由用户通过官网正常下载流程手动取得；本项目只处理用户提供的本地文件，不自动登录、抓取或下载。付费数据在购买前仍需先核对目标联赛/赛季/公司/市场覆盖表，避免把总体覆盖数字误认为每个联赛均有同等覆盖。
+
 ## 导入规范
 将获得授权的数据转换成项目 canonical CSV：
 - matches.csv：source_id, competition_id, event_id, event_time, home_team, away_team, home_score, away_score；可选 season, half_home_score, half_away_score, neutral_venue, stage。

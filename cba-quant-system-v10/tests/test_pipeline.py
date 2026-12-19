@@ -141,3 +141,44 @@ def test_trained_cba_model_is_used_by_live_pipeline(tmp_path):
     assert result["trained_model_audit"]["model_version"] == "CBA-SCORE-TEST"
     assert result["results"][0]["simulation"]["expected_home_score"] > 0
     assert result["archive_counts"]["predictions"] == 3
+
+def test_cba_v11_entrypoint_persists_model_version_audit_and_predictions(tmp_path):
+    import json
+    import sqlite3
+    from datetime import datetime, timedelta, timezone
+    from app.pipeline import run_cba_prediction_from_history_v11
+
+    games = []
+    start = datetime(2026, 1, 1, 12, 0, tzinfo=timezone(timedelta(hours=8)))
+    for day in range(210):
+        games.append({
+            "sport": "cba", "event_id": f"cba-v11-history-{day}",
+            "datetime": (start + timedelta(days=day)).isoformat(),
+            "status": "Final", "home_team": "广东", "visitor_team": "浙江",
+            "home_team_score": 98 + day % 13, "visitor_team_score": 94 + day % 11,
+        })
+    data = snapshot()
+    data["event_time"] = "2026-12-20T19:35:00+08:00"
+    database = tmp_path / "cba-v11-audit.sqlite"
+    result = run_cba_prediction_from_history_v11(
+        data, games, database_path=str(database), min_training_rows=150,
+        n_simulations=5_000, model_version="CBA-V11-RIDGE-ELO-TEST",
+        code_commit="test-commit-cba-v11",
+    )
+    assert result["model_version"] == "CBA-V11-RIDGE-ELO-TEST"
+    assert result["training_rows"] >= 150
+    with sqlite3.connect(database) as db:
+        rows = db.execute(
+            "SELECT model_name, model_version, code_commit, market, prediction_json FROM predictions ORDER BY market"
+        ).fetchall()
+    assert len(rows) == 3
+    for model_name, version, commit, market, raw in rows:
+        payload = json.loads(raw)
+        assert model_name == "CBA-V11-independent"
+        assert version == "CBA-V11-RIDGE-ELO-TEST"
+        assert commit == "test-commit-cba-v11"
+        assert payload["market"] == market
+        assert payload["model_audit"]["training_rows"] >= 150
+        assert payload["model_audit"]["feature_count"] == 20
+        assert payload["model_audit"]["fit_metrics"]["model_family"] == "standardized_ridge"
+        assert payload["simulation"]["simulation_count"] == 5_000

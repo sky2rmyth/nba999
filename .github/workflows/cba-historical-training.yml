@@ -6,6 +6,7 @@ on:
       - v10/cba-independent
     paths:
       - "cba-quant-system-v10/app/train_history.py"
+      - "cba-quant-system-v10/data/training/completed-games-cache.jsonl"
       - "cba-quant-system-v10/data/training/analysis-feedback-*.jsonl"
       - "cba-quant-system-v10/data/training/error-analysis-*.jsonl"
       - "cba-quant-system-v10/data/history/settlement-ledger.jsonl"
@@ -36,9 +37,9 @@ jobs:
       - name: Install training dependencies
         run: pip install -r requirements.txt
         working-directory: cba-quant-system-v10
-      - name: Verify free local completed-game dataset
+      - name: Verify immutable raw free local completed-game dataset
         run: |
-          test -s cba-quant-system-v10/data/training/games.jsonl
+          test -s cba-quant-system-v10/data/training/completed-games-cache.jsonl
           echo "Using the checked-in completed-game cache; no paid API or API key."
       - name: Train score baseline from local cache only
         run: |

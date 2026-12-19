@@ -93,8 +93,15 @@ def make_examples(games):
 def fit(X,y,cut):
     m=HistGradientBoostingRegressor(max_iter=250,learning_rate=.05,max_leaf_nodes=15,l2_regularization=2,random_state=42)
     m.fit(X[:cut],y[:cut]); p=m.predict(X[cut:]); actual=y[cut:]
-    return m,{"mae":float(mean_absolute_error(actual,p)),"rmse":float(math.sqrt(mean_squared_error(actual,p))),
-              "r2":float(r2_score(actual,p)) if len(actual)>1 else None,"test_samples":int(len(actual))}
+    residual = actual - p
+    metrics = {"mae":float(mean_absolute_error(actual,p)),
+               "rmse":float(math.sqrt(mean_squared_error(actual,p))),
+               "residual_std":float(np.std(residual,ddof=1)) if len(residual)>1 else float(np.std(residual)),
+               "r2":float(r2_score(actual,p)) if len(actual)>1 else None,
+               "test_samples":int(len(actual))}
+    # Keep the chronological holdout metrics above, then refit the deployable model on all eligible pre-event rows.
+    m.fit(X,y)
+    return m,metrics
 
 
 
@@ -146,6 +153,13 @@ def main():
             _,hm=fit(X[:end],yh[:end],cut); _,am=fit(X[:end],ya[:end],cut)
             folds.append({"train_samples":cut,"validation_samples":end-cut,"home":hm,"away":am})
     hm,hmx=fit(X,yh,hold); am,amx=fit(X,ya,hold)
+    # Correlation is estimated only on the untouched chronological holdout residuals.
+    hval=HistGradientBoostingRegressor(max_iter=250,learning_rate=.05,max_leaf_nodes=15,l2_regularization=2,random_state=42).fit(X[:hold],yh[:hold])
+    aval=HistGradientBoostingRegressor(max_iter=250,learning_rate=.05,max_leaf_nodes=15,l2_regularization=2,random_state=42).fit(X[:hold],ya[:hold])
+    hres=yh[hold:]-hval.predict(X[hold:]); ares=ya[hold:]-aval.predict(X[hold:])
+    residual_correlation=float(np.corrcoef(hres,ares)[0,1]) if len(hres)>1 and np.std(hres)>1e-9 and np.std(ares)>1e-9 else 0.0
+    if not math.isfinite(residual_correlation): residual_correlation=0.0
+    residual_correlation=float(np.clip(residual_correlation,-0.8,0.8))
     data=ROOT/"data"/"training"; models=ROOT/"models"; data.mkdir(parents=True,exist_ok=True); models.mkdir(parents=True,exist_ok=True)
     with (data/"games.jsonl").open("w",encoding="utf-8") as f:
         for row in rows:f.write(json.dumps(row,ensure_ascii=False)+"\n")
@@ -157,7 +171,8 @@ def main():
              "api_games_fetched":len(games),"usable_pregame_rows":n,"first_event":dates[0],"last_event":dates[-1],
              "feature_count":len(FEATURES),"target":["home_score","away_score"],"market_labels_available":False,
              "analysis_feedback_pool":load_analysis_feedback_pool(),
-             "walk_forward_folds":folds,"final_holdout":{"train_samples":hold,"test_samples":n-hold,"home_score":hmx,"away_score":amx},
+             "walk_forward_folds":folds,"final_holdout":{"train_samples":hold,"test_samples":n-hold,"home_score":hmx,"away_score":amx,
+             "residual_correlation":residual_correlation},
              "status":"TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED","created_at":datetime.now(timezone.utc).isoformat(),
              "limitations":["No historical odds labels: no ATS/total betting probabilities or ROI claims.","Features use only games completed before each tip-off."]}
     (models/"training_metrics.json").write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

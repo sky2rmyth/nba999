@@ -70,3 +70,33 @@ def test_elo_augmented_features_add_three_pregame_columns():
     assert x.shape == (1,20)
     assert x[0,17] != x[0,18]
     assert 0 < x[0,19] < 1
+
+
+def test_live_feature_builder_matches_20_column_contract_and_excludes_future():
+    from app.v11_research import build_live_score_features
+    games=[]
+    for day in range(1,6):
+        games.append({"datetime":f"2026-01-{day:02d}T12:00:00+00:00","home_team":"A","visitor_team":"C",
+                      "home_team_score":100+day,"visitor_team_score":90})
+        games.append({"datetime":f"2026-01-{day:02d}T13:00:00+00:00","home_team":"B","visitor_team":"C",
+                      "home_team_score":80+day,"visitor_team_score":90})
+    games.append({"datetime":"2026-01-07T12:00:00+00:00","home_team":"A","visitor_team":"B",
+                  "home_team_score":110,"visitor_team_score":95})
+    x,audit=build_live_score_features(games,"A","B","2026-01-07T12:00:00+00:00")
+    assert x.shape==(1,20)
+    assert audit["excluded_future_games"]==1
+    assert audit["feature_count"]==20
+
+
+def test_v11_ridge_score_fitter_uses_paired_validation_residuals():
+    from app.v11_research import fit_v11_ridge_score_models
+    rng=np.random.default_rng(17)
+    x=rng.normal(size=(250,20))
+    home=110+2*x[:,0]-x[:,17]*0.01+rng.normal(0,5,250)
+    away=108+1.5*x[:,1]+rng.normal(0,5,250)
+    hm,am,hs,aws,corr,metrics,residuals=fit_v11_ridge_score_models(x,home,away)
+    assert hm.predict(x[:3]).shape==(3,)
+    assert am.predict(x[:3]).shape==(3,)
+    assert hs>=5 and aws>=5
+    assert residuals.shape==(50,2)
+    assert metrics["feature_count"]==20

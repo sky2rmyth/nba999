@@ -1,0 +1,119 @@
+{
+  "snapshot_id": "titan007-football-3013810-20261219194900",
+  "sport": "football",
+  "competition": "西甲",
+  "competition_code": "ESP1",
+  "season": "2026-2027",
+  "stage": "第17轮",
+  "leg": null,
+  "neutral_venue": false,
+  "venue": "皮斯胡安球场",
+  "event_id": "3013810",
+  "event_time": "2026-12-19T21:00:00+08:00",
+  "captured_at": "2026-12-19T19:49:00+08:00",
+  "home_team": "塞维利亚",
+  "away_team": "桑坦德",
+  "source_url": "https://zq.titan007.com/analysis/3013810sb.htm",
+  "raw_excerpt": "西甲第17轮，塞维利亚主场对桑坦德。页面更新时间2026/12/19 10:47:06。皇冠初盘欧赔1.51/4.90/5.70，亚洲主让一球，大小球3；即时欧赔1.44/5.20/6.40，亚洲主让一/球半，大小球3/3.5。澳*即时欧赔1.35/5.00/5.70，主让球半，大小球3/3.5。塞维利亚主场场均进球1.75、失球1.13；桑坦德客场场均进球1.25、失球2.63。页面赛前简报报告双方均有伤停。",
+  "markets": [
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.51,
+      "odds_draw": 4.9,
+      "odds_away": 5.7,
+      "source_company": "Crow*",
+      "source_label": "Crow*初盘",
+      "timing": "opening",
+      "direction_verified": true,
+      "source_row": [
+        "1.51",
+        "4.90",
+        "5.70"
+      ]
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.44,
+      "odds_draw": 5.2,
+      "odds_away": 6.4,
+      "source_company": "Crow*",
+      "source_label": "Crow*即时",
+      "timing": "live",
+      "direction_verified": true,
+      "source_row": [
+        "1.44",
+        "5.20",
+        "6.40"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "line": -1,
+      "raw_line": 1,
+      "source_company": "Crow*",
+      "source_label": "Crow*初盘主让一球",
+      "timing": "opening",
+      "direction_verified": true,
+      "source_row": [
+        "主队",
+        "1.025",
+        "一球",
+        "0.825"
+      ]
+    },
+    {
+      "market": "asian_handicap",
+      "line": -1.25,
+      "raw_line": 1.25,
+      "source_company": "Crow*",
+      "source_label": "Crow*即时主让一/球半",
+      "timing": "live",
+      "direction_verified": true,
+      "source_row": [
+        "主队",
+        "1.10",
+        "一/球半",
+        "0.75"
+      ]
+    },
+    {
+      "market": "total",
+      "line": 3,
+      "odds_over": 0.86,
+      "odds_under": 1,
+      "source_company": "Crow*",
+      "source_label": "Crow*初盘大小3",
+      "timing": "opening",
+      "direction_verified": true,
+      "source_row": [
+        "大0.86",
+        "3",
+        "小1.00"
+      ]
+    },
+    {
+      "market": "total",
+      "line": 3.25,
+      "odds_over": 0.84,
+      "odds_under": 1.04,
+      "source_company": "Crow*",
+      "source_label": "Crow*即时大小3/3.5",
+      "timing": "live",
+      "direction_verified": true,
+      "source_row": [
+        "大0.84",
+        "3/3.5",
+        "小1.04"
+      ]
+    }
+  ],
+  "missing_fields": [
+    "可核验的逐场近期xG/xGA",
+    "完整且独立验证的伤停名单",
+    "全公司逐笔盘口时间序列",
+    "经过该联赛滚动回测校准的本场模型概率"
+  ],
+  "historical_results": []
+}

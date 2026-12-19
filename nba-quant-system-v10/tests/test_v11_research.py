@@ -34,7 +34,7 @@ def test_rapm_and_score_bakeoff_are_finite():
     y = x[:,0] - x[:,1]
     model = fit_rapm(x, y, alpha=1)
     assert model.predict(x[:2]).shape == (2,)
-    report = compare_score_regressors(x, y + 100, y + 95, 60)
+    report = compare_score_regressors(x, y + 100, y + 95, 64)
     assert report["protocol"] == "chronological_holdout_plus_three_expanding_forward_folds"
     assert set(report["results"]) == {"ridge","extra_trees","random_forest","hist_gradient_boosting"}
     assert len(report["forward_folds"]) == 3

@@ -5,6 +5,8 @@ on:
       - v10/football-independent
     paths:
       - "football-quant-system-v10/app/train_model.py"
+      - "football-quant-system-v10/data/training/analysis-feedback-*.jsonl"
+      - "football-quant-system-v10/data/training/error-analysis-*.jsonl"
       - ".github/workflows/football-v10-training.yml"
   workflow_dispatch:
 permissions:

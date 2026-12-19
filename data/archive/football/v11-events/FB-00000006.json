@@ -1,0 +1,116 @@
+{
+  "match_code": "FB-00000006",
+  "sport": "FOOTBALL",
+  "competition": "英超",
+  "round": 16,
+  "source": {
+    "provider": "Titan007",
+    "source_match_id": "3004005",
+    "url": "https://zq.titan007.com/analysis/3004005sb.htm",
+    "page_update_time": "2026-12-19 21:42:41",
+    "captured_at": "2026-12-19T22:12:00+08:00"
+  },
+  "teams": {
+    "home": "利物浦",
+    "away": "托特纳姆热刺"
+  },
+  "kickoff_local": "2026-12-20 01:30 +08:00",
+  "venue": "安菲尔德球场",
+  "weather": "微雨，6–7℃",
+  "team_stats": {
+    "home": {
+      "played": 15,
+      "record": "7胜5平3负",
+      "goals_for": 21,
+      "goals_against": 15,
+      "home_played": 8,
+      "home_record": "3胜3平2负",
+      "home_goals_for": 10,
+      "home_goals_against": 7,
+      "home_avg_for": 1.25,
+      "home_avg_against": 0.88,
+      "recent6_goals_for": 10,
+      "recent6_goals_against": 6
+    },
+    "away": {
+      "played": 15,
+      "record": "5胜5平5负",
+      "goals_for": 16,
+      "goals_against": 15,
+      "away_played": 7,
+      "away_record": "2胜2平3负",
+      "away_goals_for": 5,
+      "away_goals_against": 7,
+      "away_avg_for": 0.71,
+      "away_avg_against": 1,
+      "recent6_goals_for": 6,
+      "recent6_goals_against": 5
+    }
+  },
+  "injury_summary": {
+    "home": "页面简报称范戴克、赫拉芬贝赫、布拉德利等缺阵；未独立核验最终首发。",
+    "away": "页面简报称穆德里克、西蒙斯、理查利森等缺阵；未独立核验最终首发。"
+  },
+  "market_review": {
+    "orientation": "已核验利物浦主队、主让；热刺客队、客受让。",
+    "asian_handicap": {
+      "opening": "主流利物浦-0.5，个别公司-0.75",
+      "current": "主流利物浦-0.5",
+      "movement": "主流盘维持半球，未形成一致升盘；主队水位/欧赔主胜走高，支持力度减弱。"
+    },
+    "european_odds": {
+      "opening": "代表性1.81/4.15/4.00",
+      "current": "代表性1.91/3.90/3.80",
+      "movement": "主胜升价、平/客胜降价，市场对主队信心边际回落。"
+    },
+    "totals": {
+      "opening": "3.0",
+      "current": "主流3/3.5",
+      "movement": "总球线升至3/3.5，但即时大小球水位约大1.01/小0.88，升盘并非大球低水确认。"
+    }
+  },
+  "model_version": "FOOTBALL-V11-shadow-experimental",
+  "prediction_status": "DIRECTIONAL_REVIEW_NOT_PRODUCTION_INFERENCE",
+  "model_output": {
+    "probabilities": null,
+    "simulation_status": "NOT_EXECUTED",
+    "simulation_runs": 0,
+    "reason": "当前连接仓库未验证到可执行V11生产推理入口；不伪造V11概率或模拟。"
+  },
+  "market_decisions": {
+    "one_x_two": {
+      "selection": "利物浦胜",
+      "direction": "主胜",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability_pct": null,
+      "reason": "主场基本面和赛季整体数据占优，但欧赔主胜由约1.81升至1.91，价格支持减弱。"
+    },
+    "asian_handicap": {
+      "selection": "利物浦-0.5",
+      "direction": "主队让球",
+      "decision": "PASS",
+      "probability_pct": null,
+      "reason": "半球等同要求主胜；欧赔走弱且没有一致升盘，主胜倾向不足以证明让球有价值。反向受让也缺少充分优势，不强行反推。"
+    },
+    "total_goals": {
+      "selection": "小3.25",
+      "direction": "小球",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability_pct": null,
+      "reason": "两队近期失球偏低，热刺客场进球产量低；但盘口从3升至3/3.5，升盘与小球低水形成分歧，需防止市场诱导，不能升为强推。"
+    }
+  },
+  "scoreline_reference": [
+    "1-1",
+    "2-1",
+    "1-0"
+  ],
+  "conclusion": "方向排序：利物浦胜（倾向）> 小3.25（低信心）; 亚洲让球PASS。主队胜球与穿盘严格分开。以上为V11 shadow方向审阅，不是V11生产模型概率或模拟结果。",
+  "limitations": [
+    "未调用或执行V11正式推理代码。",
+    "页面伤停简报未独立核实最终首发。",
+    "赔率与盘口存在公司差异；记录的是页面代表性区间。",
+    "概率校准和历史回测尚未通过。"
+  ],
+  "analyzed_at": "2026-12-19T22:12:00+08:00"
+}

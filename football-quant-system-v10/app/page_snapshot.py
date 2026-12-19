@@ -23,7 +23,7 @@ class MarketSnapshot:
     odds_no: float | None = None
     source_label: str | None = None
     source_company: str | None = None
-    raw_line: float | None = None
+    raw_line: str | float | None = None
     source_row: tuple[str, ...] = ()
     period: str = "full_match"
     timing: str = "live"
@@ -110,7 +110,7 @@ def validate_page_snapshot(payload: dict[str, Any]) -> PageSnapshot:
             odds_under=item.get("odds_under"), odds_yes=item.get("odds_yes"),
             odds_no=item.get("odds_no"), source_label=item.get("source_label"),
             source_company=item.get("source_company"),
-            raw_line=None if item.get("raw_line") is None else float(item["raw_line"]),
+            raw_line=item.get("raw_line"),
             source_row=tuple(item.get("source_row", ())),
             period=str(item.get("period", "full_match")),
             timing=timing, direction_verified=verified))

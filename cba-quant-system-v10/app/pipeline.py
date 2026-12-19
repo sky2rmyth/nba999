@@ -174,10 +174,68 @@ def run_cba_prediction(
                         "line": market.line, "simulation": sim,
                         "evaluation": evaluation})
 
+
+    # Always archive a score-derived winner direction when no ML market was captured.
+    moneyline_result = next((r for r in results if r.get("market") == "moneyline"
+                             and r.get("status") == "BASELINE_HOLD"), None)
+    if moneyline_result is None:
+        results = [r for r in results if not (r.get("market") == "moneyline"
+                                               and r.get("status") == "SKIPPED")]
+        winner_sim = simulate_markets(snapshot.event_id, model_version, params, 0.0, 0.0,
+                                      n_simulations=n_simulations)
+        winner_side = ("HOME" if winner_sim["home_win_probability"] >= winner_sim["away_win_probability"]
+                       else "AWAY")
+        winner_probability = winner_sim["home_win_probability"] if winner_side == "HOME" else winner_sim["away_win_probability"]
+        winner_eval = {"decision": "NO_BET", "reason": "no moneyline odds supplied; diagnostic direction only",
+            "sides": [
+                {"selection": "HOME", "probability": winner_sim["home_win_probability"],
+                 "conditional_probability": winner_sim["home_win_probability"], "odds": None,
+                 "fair_market_probability": None, "edge": None, "expected_value": None},
+                {"selection": "AWAY", "probability": winner_sim["away_win_probability"],
+                 "conditional_probability": winner_sim["away_win_probability"], "odds": None,
+                 "fair_market_probability": None, "edge": None, "expected_value": None},
+            ]}
+        winner_id = str(uuid.uuid4())
+        winner_reason = "BASELINE_HOLD: no moneyline odds in page; score-derived winner direction only"
+        store.save_prediction({
+            "prediction_id": winner_id, "snapshot_id": snapshot.snapshot_id,
+            "sport": "cba", "model_name": "CBA-V10-independent",
+            "model_version": model_version, "code_commit": code_commit,
+            "market": "moneyline", "selection": "NO_BET", "line": 0.0,
+            "direction_verified": None, "odds": None, "model_probability": winner_probability,
+            "market_probability": None, "edge": None, "expected_value": None,
+            "decision": "NO_BET", "decision_reason": winner_reason,
+            "simulation_runs": winner_sim["simulation_count"], "random_seed": winner_sim["random_seed"],
+            "predicted_at": datetime.now(timezone.utc).isoformat(),
+            "home_team": snapshot.home_team, "away_team": snapshot.away_team,
+            "simulation": winner_sim, "two_sided_evaluation": winner_eval,
+            "diagnostic_candidate": winner_side, "score_parameters": {
+                "expected_home_score": params.expected_home_score,
+                "expected_away_score": params.expected_away_score,
+                "home_score_std": params.home_score_std,
+                "away_score_std": params.away_score_std,
+                "score_correlation": params.score_correlation,
+                "projected_pace": params.projected_pace},
+            "market_source_label": "model-derived-no-moneyline-price",
+        })
+        results.append({"market": "moneyline", "status": "BASELINE_HOLD",
+            "prediction_id": winner_id, "selection": "NO_BET",
+            "diagnostic_candidate": winner_side, "diagnostic_probability": winner_probability,
+            "direction_verified": None, "line": 0.0, "simulation": winner_sim,
+            "evaluation": winner_eval, "reason": winner_reason})
+        winner_prediction = {"selection": winner_side, "probability": winner_probability,
+                             "status": "DIAGNOSTIC_ONLY_NO_MONEYLINE_ODDS"}
+    else:
+        winner_side = moneyline_result["diagnostic_candidate"]
+        winner_probability = next((x["probability"] for x in moneyline_result["evaluation"]["sides"]
+                                   if x["selection"] == winner_side), None)
+        winner_prediction = {"selection": winner_side, "probability": winner_probability,
+                             "status": "BASELINE_HOLD"}
+
     return {
         "sport": "cba", "event_id": snapshot.event_id,
         "snapshot_id": snapshot.snapshot_id, "model_version": model_version,
-        "database": database_path, "results": results,
+        "database": database_path, "results": results, "winner_prediction": winner_prediction,
         "model_status": "SCORE_BASELINE_NOT_BETTING_CALIBRATED",
         "archive_counts": store.dataset_counts(),
     }

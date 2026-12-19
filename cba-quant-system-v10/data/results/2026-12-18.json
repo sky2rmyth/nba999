@@ -72,5 +72,6 @@
       "verified_at": "2026-12-19T14:00:00+08:00",
       "result_source": "CBA League official website"
     }
-  ]
+  ],
+  "settlement_import_version": "v1-frozen-line-settlement"
 }

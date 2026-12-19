@@ -52,3 +52,26 @@ def test_verified_result_creates_frozen_total_settlement(tmp_path):
     assert out["created"] == 1
     item = json.loads(next((root/"data/events/settlements").glob("*.json")).read_text())
     assert item["status"] == "win" and item["selection"] == "UNDER"
+
+def test_v11_nested_prediction_event_matches_verified_result(tmp_path):
+    root = Path(tmp_path)
+    pred_dir = root / "data/events/predictions"
+    pred_dir.mkdir(parents=True)
+    nested = {"sport":"cba","prediction_id":"cba-v11-1","event_id":"743765",
+      "snapshot_id":"titan007-cba-743765","home_team":"Home","away_team":"Away",
+      "model_version":"CBA-V11","market":"total","selection":"NO_BET",
+      "diagnostic_candidate":"UNDER","line":190.5,"decision":"DIRECTIONAL_LEAN_ONLY"}
+    event = {"event_type":"prediction","sport":"cba","event_id":"prediction:cba-v11-1",
+      "prediction_id":"cba-v11-1","snapshot_id":nested["snapshot_id"],
+      "model_version":"CBA-V11","market":"total","selection":"NO_BET",
+      "decision":"DIRECTIONAL_LEAN_ONLY","simulation":{"runs":10000,"seed":7},
+      "recommendations":[{"market":"total","selection":"UNDER","decision":"DIRECTIONAL_LEAN_ONLY"}],
+      "prediction":nested}
+    (pred_dir/"cba-v11-1.json").write_text(json.dumps(event),encoding="utf-8")
+    result = {"sport":"cba","status":"final","match_id":"743765",
+      "home_team":"Home","away_team":"Away","final_score":{"home":90,"away":95},
+      "source_url":"https://example.org/score","verified_at":"2026-12-19T00:00:00Z"}
+    out = settle_result(result,root)
+    assert out["matched_predictions"] == 1
+    item = json.loads(next((root/"data/events/settlements").glob("*.json")).read_text())
+    assert item["status"] == "win" and item["selection"] == "UNDER"

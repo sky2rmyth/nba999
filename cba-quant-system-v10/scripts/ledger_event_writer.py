@@ -149,6 +149,47 @@ def settle_result(result: dict, root: Path) -> dict:
                     training_role="recommendation_evaluation",production_calibration_eligible=False)
                 target = settle_dir / (re.sub(r"[^A-Za-z0-9_.-]","_",item["event_id"]) + ".json")
                 if not target.exists(): target.write_text(canonical(item)+"\n",encoding="utf-8"); created.append(target.name)
+
+    # Older conversation-recovered samples may predate canonical prediction event files.
+    # Only use this fallback when no canonical prediction event matched this result.
+    if not created:
+        feedback_files = sorted((root / "data" / "training").glob("analysis-feedback-*.jsonl"))
+        for feedback_path in feedback_files:
+            for line_no, line in enumerate(feedback_path.read_text(encoding="utf-8").splitlines(), 1):
+                if not line.strip(): continue
+                try: row = json.loads(line)
+                except json.JSONDecodeError: continue
+                if str(row.get("sport", "")).lower() != SPORT or not _match(row, result): continue
+                for idx, rec in enumerate(row.get("markets") or []):
+                    market = rec.get("market")
+                    selection = str(rec.get("selection") or "").upper()
+                    line_value = rec.get("line")
+                    if market in {"spread", "total"} and line_value is not None and SPORT in {"nba", "cba"}:
+                        status = settle_prediction(market, selection, float(line_value), hs, aw)
+                    elif market == "1x2" and SPORT == "football":
+                        actual = "HOME" if hs > aw else "AWAY" if aw > hs else "DRAW"
+                        status = "win" if selection == actual else "loss"
+                    elif market in {"asian_handicap", "total"} and SPORT == "football" and (market == "total" or line_value is not None):
+                        status = settle_football(market, selection, float(line_value) if line_value is not None else None, hs, aw)
+                    else:
+                        continue
+                    pid = str(row.get("match_id") or f"{SPORT}-feedback-{line_no}")
+                    prediction_id = f"{pid}-{market}-{idx}"
+                    item = {"event_type":"settlement","sport":SPORT,
+                        "event_id":f"settlement:feedback:{prediction_id}:{hs}:{aw}",
+                        "prediction_id":prediction_id,"match_id":pid,
+                        "home_team":row.get("home_team"),"away_team":row.get("away_team"),
+                        "home_score":hs,"away_score":aw,"market":market,"selection":selection,
+                        "line":line_value,"status":status,"source_url":result["source_url"],
+                        "verified_at":result["verified_at"],"result_source":result.get("result_source"),
+                        "result_id":result.get("result_id"),"diagnostic_probability":rec.get("diagnostic_probability"),
+                        "official_decision":rec.get("official_decision") or row.get("official_decision"),
+                        "training_role":"recovered_feedback_sample","production_calibration_eligible":False,
+                        "feedback_source_file":feedback_path.name,"feedback_line":line_no}
+                    target = settle_dir / (re.sub(r"[^A-Za-z0-9_.-]","_",item["event_id"]) + ".json")
+                    if not target.exists():
+                        target.write_text(canonical(item)+"\n",encoding="utf-8")
+                        created.append(target.name)
     return {"matched": 1, "created": len(created), "files": created}
 
 def main():
@@ -157,10 +198,14 @@ def main():
     p.add_argument("--result",type=Path)
     p.add_argument("--data-dir",type=Path,default=Path(__file__).resolve().parents[1]/"data"/"history")
     a=p.parse_args()
+
     if a.result:
-        root=Path(__file__).resolve().parents[1]
-        result=settle_result(json.loads(a.result.read_text(encoding="utf-8")),root)
-        print(json.dumps(result,ensure_ascii=False)); return
+        root = Path(__file__).resolve().parents[1]
+        payload = json.loads(a.result.read_text(encoding="utf-8"))
+        results = payload.get("results") if isinstance(payload, dict) and isinstance(payload.get("results"), list) else [payload]
+        summaries = [settle_result(item, root) for item in results]
+        print(json.dumps({"results":len(results),"summaries":summaries,"created":sum(x.get("created",0) for x in summaries)},ensure_ascii=False))
+        return
     if not a.event: p.error("provide event or --result")
     print(json.dumps(append_event(json.loads(a.event.read_text(encoding="utf-8")),a.data_dir),ensure_ascii=False))
 

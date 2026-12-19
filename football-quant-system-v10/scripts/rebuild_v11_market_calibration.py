@@ -134,13 +134,10 @@ def run(odds_csv: str, output_dir: str, data_dir: str = "data") -> dict[str, Any
     # Load the complete bundled CC0 history once. Per-event filtering below
     # deliberately excludes the entire target calendar day, as production does.
     all_history = load_bundled_history("ENG_PL", "2027-01-01T00:00:00+00:00", data_dir=data_dir)
-    aliases: dict[str, str] = {}
     for game in all_history:
-        for name in (game["home_team"], game["away_team"]):
-            key = team_key(name)
-            if key in aliases and aliases[key] != name:
-                raise ValueError(f"ambiguous historical team alias {key}: {aliases[key]} / {name}")
-            aliases[key] = name
+        game["home_team"] = team_key(game["home_team"])
+        game["away_team"] = team_key(game["away_team"])
+    known_teams = {g[side] for g in all_history for side in ("home_team", "away_team")}
 
     odds_rows = read_odds(odds_csv)
     events: dict[str, dict[str, Any]] = {}
@@ -152,10 +149,10 @@ def run(odds_csv: str, output_dir: str, data_dir: str = "data") -> dict[str, Any
     for event_id, row in sorted(events.items(), key=lambda item: (item[1]["kickoff_utc"], item[0])):
         date = str(row["kickoff_utc"])[:10]
         home_key, away_key = team_key(row["home_team"]), team_key(row["away_team"])
-        if home_key not in aliases or away_key not in aliases:
+        if home_key not in known_teams or away_key not in known_teams:
             skips["team_alias_unmatched"] += 1
             continue
-        home_team, away_team = aliases[home_key], aliases[away_key]
+        home_team, away_team = home_key, away_key
         history = [g for g in all_history if g["event_time"][:10] < date]
         try:
             fitted = fit_time_weighted_strengths(

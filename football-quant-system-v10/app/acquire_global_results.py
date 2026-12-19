@@ -37,16 +37,9 @@ def sha256(blob: bytes) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 def github_parquet_url():
-    api = "https://api.github.com/repos/schochastics/football-data/git/trees/master?recursive=1"
-    req = Request(api, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
-    with urlopen(req, timeout=60) as r:
-        tree = json.load(r)["tree"]
-    matches = [x["path"] for x in tree if x["path"].lower().endswith((".parquet", ".pq")) and "result" in x["path"].lower()]
-    if not matches:
-        raise RuntimeError("No results parquet found in schochastics/football-data tree")
-    # Prefer the single aggregate result file, not split subsets.
-    matches.sort(key=lambda p: (("results" not in p.lower()), len(p)))
-    path = matches[0]
+    # Fixed, verified raw path avoids consuming the unauthenticated GitHub API
+    # rate limit on every scheduled acquisition.
+    path = "data/results/games.parquet"
     return "https://raw.githubusercontent.com/schochastics/football-data/master/" + path, path
 
 def normalize_schochastics(path: Path) -> pd.DataFrame:

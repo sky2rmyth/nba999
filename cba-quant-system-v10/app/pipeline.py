@@ -36,6 +36,7 @@ def run_cba_prediction(
     raw_page_content: str | None = None,
     code_commit: str | None = None,
     trained_score_parameters: ScoreParameters | None = None,
+    model_audit: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run and persist one CBA event snapshot.
 
@@ -139,7 +140,7 @@ def run_cba_prediction(
             "prediction_id": prediction_id,
             "snapshot_id": snapshot.snapshot_id,
             "sport": "cba",
-            "model_name": "CBA-V10-independent",
+            "model_name": "CBA-V11-independent" if model_version.startswith("CBA-V11") else "CBA-V10-independent",
             "model_version": model_version,
             "code_commit": code_commit,
             "market": market.market,
@@ -172,6 +173,7 @@ def run_cba_prediction(
             },
             "market_source_label": market.source_label,
             "market_timing": market.timing,
+            "model_audit": model_audit or {},
         }
         store.save_prediction(prediction)
         results.append({"market": market.market, "status": "DIRECTIONAL_LEAN_ONLY",
@@ -223,6 +225,7 @@ def run_cba_prediction(
                 "score_correlation": params.score_correlation,
                 "projected_pace": params.projected_pace},
             "market_source_label": "model-derived-no-moneyline-price",
+            "model_audit": model_audit or {},
         })
         results.append({"market": "moneyline", "status": "DIRECTIONAL_LEAN_ONLY",
             "prediction_id": winner_id, "selection": winner_side, "recommendation_status": "DIRECTIONAL_LEAN_ONLY",

@@ -105,9 +105,9 @@ def run_nba_prediction_from_history(
     store.save_snapshot(snapshot.to_dict(), raw_page_content)
     results = []
     for market in snapshot.markets:
-        if market.market == "moneyline":
+        if market.market == "moneyline" and (market.home_odds is None or market.away_odds is None):
             results.append({"market": "moneyline", "status": "SKIPPED",
-                            "reason": "moneyline simulation is not implemented in NBA V10.2"})
+                            "reason": "both home and away moneyline odds are required"})
             continue
         if market.market == "spread" and not market.direction_verified:
             results.append({"market": "spread", "status": "SKIPPED",
@@ -129,7 +129,14 @@ def run_nba_prediction_from_history(
             market.line if market.market == "total" else 0.0,
             correlation= corr, n_simulations=n_simulations,
         )
-        if market.market == "spread":
+        if market.market == "moneyline":
+            evaluation = evaluate_two_sides(
+                "moneyline", "HOME", "AWAY",
+                sim["home_win_probability"], sim["away_win_probability"],
+                0.0, market.home_odds, market.away_odds,
+                min_edge=min_edge, min_ev=min_ev,
+            )
+        elif market.market == "spread":
             evaluation = evaluate_two_sides(
                 "spread", "HOME", "AWAY",
                 sim["home_cover_probability"], sim["away_cover_probability"],

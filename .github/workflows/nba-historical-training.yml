@@ -10,17 +10,6 @@ on:
       - "nba-quant-system-v10/data/training/error-analysis-*.jsonl"
       - ".github/workflows/nba-historical-training.yml"
   workflow_dispatch:
-    inputs:
-      first_season:
-        description: First season start year
-        required: true
-        default: "2015"
-        type: string
-      last_season:
-        description: Last season start year
-        required: true
-        default: "2026"
-        type: string
 
 permissions:
   contents: write
@@ -35,38 +24,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: v10/nba-independent
           fetch-depth: 0
       - name: Sync latest branch state
-        run: git pull --ff-only origin "$GITHUB_REF_NAME"
+        run: git pull --ff-only origin v10/nba-independent
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install training dependencies
         run: pip install -r requirements.txt
         working-directory: nba-quant-system-v10
-      - name: Download completed games and train score baseline
-        env:
-          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-          BALLDONTLIE_CBA_API_KEY: ${{ secrets.BALLDONTLIE_CBA_API_KEY }}
-          FIRST_SEASON: ${{ inputs.first_season || '2015' }}
-          LAST_SEASON: ${{ inputs.last_season || '2026' }}
-        run: >
-          python -m app.train_history
-          --sport nba
-          --first-season "$FIRST_SEASON"
-          --last-season "$LAST_SEASON"
-          --request-delay 12.0
-          --cache-if-present
+      - name: Verify free local completed-game dataset
+        run: |
+          test -s nba-quant-system-v10/data/training/games.jsonl
+          echo "Using the checked-in completed-game cache; no paid API or API key."
+      - name: Train score baseline from local cache only
+        run: |
+          python -m app.train_history --sport nba --cache-if-present
         working-directory: nba-quant-system-v10
       - name: Commit dataset, model and metrics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nba-quant-system-v10/data/training nba-quant-system-v10/models
-          git commit -m "train: NBA historical score baseline" || echo "No new training output"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git commit -m "train: NBA free local historical score baseline" || echo "No new training output"
+          git pull --rebase origin v10/nba-independent
+          git push origin "HEAD:v10/nba-independent"
       - name: Upload model artifact
         uses: actions/upload-artifact@v4
         with:

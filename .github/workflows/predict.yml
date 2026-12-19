@@ -1,46 +1,65 @@
-name: predict
+name: NBA V10 page-capture prediction
 
 on:
   workflow_dispatch:
+    inputs:
+      capture_path:
+        description: JSON path under nba-quant-system-v10/data/page-captures
+        required: true
+        type: string
+      first_season:
+        description: First season for recent team form
+        required: true
+        default: "2024"
+        type: string
+      last_season:
+        description: Last season for recent team form
+        required: true
+        default: "2026"
+        type: string
+      simulations:
+        description: Monte Carlo simulations per market
+        required: true
+        default: "200000"
+        type: string
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: nba-v10-prediction-archive
+  cancel-in-progress: false
 
 jobs:
   predict:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nba-quant-system-v10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Install deps
+          python-version: "3.11"
+      - name: Install V10 dependencies
         run: pip install -r requirements.txt
-        working-directory: nba-quant-system
-      - name: Run prediction
+      - name: Run NBA V10 capture prediction
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python -m app.prediction_engine
-        working-directory: nba-quant-system
-      - name: Validate predictions saved
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: >
+          python -m scripts.run_prediction
+          --capture "${{ inputs.capture_path }}"
+          --first-season "${{ inputs.first_season }}"
+          --last-season "${{ inputs.last_season }}"
+          --simulations "${{ inputs.simulations }}"
+      - name: Persist NBA V10 prediction archive
         run: |
-          python -c "
-          from app.supabase_client import fetch_all_predictions
-          preds = fetch_all_predictions()
-          print(f'Supabase predictions count: {len(preds)}')
-          if not preds:
-              print('警告: 无预测记录')
-          else:
-              print('预测验证成功')
-          "
-        working-directory: nba-quant-system
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nba-quant-system-v10/data/prediction-archive.sqlite3
+          git commit -m "archive: NBA V10 page prediction" || echo "No new archive output"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

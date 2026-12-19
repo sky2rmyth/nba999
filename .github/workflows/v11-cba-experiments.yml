@@ -2,14 +2,8 @@ name: CBA V11 research tests
 on:
   push:
     branches: [v11/cba-experiments]
-    paths:
-      - "cba-quant-system-v10/**"
-      - ".github/workflows/v11-cba-experiments.yml"
   pull_request:
     branches: [v11/cba-experiments]
-    paths:
-      - "cba-quant-system-v10/**"
-      - ".github/workflows/v11-cba-experiments.yml"
   workflow_dispatch:
 jobs:
   test:

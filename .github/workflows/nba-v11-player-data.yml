@@ -1,13 +1,6 @@
 name: NBA V11 free player and lineup data sample
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - v11/nba-experiments
-    paths:
-      - "nba-quant-system-v10/app/acquire_nba_player_data.py"
-      - "nba-quant-system-v10/requirements-player-data.txt"
-      - ".github/workflows/nba-v11-player-data.yml"
 permissions:
   contents: read
 jobs:

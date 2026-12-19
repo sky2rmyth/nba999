@@ -1,0 +1,70 @@
+{
+  "snapshot_id": "titan007-football-2993912-20261219-page-analysis",
+  "sport": "football",
+  "competition": "意甲",
+  "competition_code": "ITA1",
+  "season": "2026-2027",
+  "stage": "第16轮",
+  "event_id": "2993912",
+  "event_time": "2026-12-19T22:00:00+08:00",
+  "captured_date": "2026-12-19",
+  "home_team": "萨索洛",
+  "away_team": "帕尔马",
+  "venue": "马佩体育场",
+  "source_url": "https://zq.titan007.com/analysis/2993912sb.htm",
+  "raw_excerpt": "Titan007页面：意甲第16轮，萨索洛主场对帕尔马。主流亚洲盘初盘主让半球/一球，部分公司即时退至主让半球，少数仍为半球/一球；主流总进球盘由2.5/3降至2.5。主流欧赔主胜约1.80-1.86、平约3.50-3.81、客胜约3.67-4.63。页面赛季数据：萨索洛主场场均进球1.43、失球2.29；帕尔马客场场均进球0.71、失球1.86。页面更新标注2026/12/19 10:47:07。",
+  "markets": [
+    {
+      "market": "1x2",
+      "timing": "live",
+      "odds_home": 1.82,
+      "odds_draw": 3.75,
+      "odds_away": 4.45,
+      "source_company": "Crow*",
+      "direction_verified": true,
+      "notes": "Crow*即时欧赔；页面其他公司即时价有差异"
+    },
+    {
+      "market": "asian_handicap",
+      "timing": "opening",
+      "line": -0.75,
+      "raw_line": "主让半/一",
+      "source_company": "澳*",
+      "direction_verified": true
+    },
+    {
+      "market": "asian_handicap",
+      "timing": "live",
+      "line": -0.5,
+      "raw_line": "主让半球",
+      "source_company": "澳*",
+      "direction_verified": true,
+      "notes": "多数主流公司退至主让半球；部分公司仍为主让半/一"
+    },
+    {
+      "market": "total",
+      "timing": "opening",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "source_company": "澳*",
+      "direction_verified": true
+    },
+    {
+      "market": "total",
+      "timing": "live",
+      "line": 2.5,
+      "raw_line": "2.5",
+      "source_company": "澳*",
+      "direction_verified": true
+    }
+  ],
+  "missing_fields": [
+    "完整逐场近期xG/xGA",
+    "独立核验的伤停名单",
+    "全公司逐笔盘口时间序列",
+    "本场V11生产管线原生概率与校准结果",
+    "真实运行模拟的随机种子及输出"
+  ],
+  "historical_results": [],
+  "capture_quality": "页面结构化文本核验；不是原始HTML归档"
+}

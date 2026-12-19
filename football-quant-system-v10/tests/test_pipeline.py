@@ -31,6 +31,8 @@ def test_football_pipeline_fits_prehistory_simulates_and_archives(tmp_path):
     assert result["results"][1]["status"]=="BASELINE_HOLD"
     assert result["results"][0]["selection"]=="NO_BET"
     assert result["results"][1]["selection"]=="NO_BET"
+    assert result["results"][0]["diagnostic_candidate"] in {"HOME", "DRAW", "AWAY"}
+    assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert result["status"]=="BASELINE_HOLD_NOT_CALIBRATED"
     assert result["results"][2]["status"]=="SKIPPED"
 

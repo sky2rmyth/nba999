@@ -61,13 +61,52 @@ def fetch_game(game_id: str, output: Path, delay_seconds: float = 1.2) -> Path:
     return dest
 
 
+
+def discover_game_ids(season: str, season_type: str = "Regular Season") -> list[str]:
+    """Discover all game IDs for a season using LeagueGameFinder."""
+    try:
+        from nba_api.stats.endpoints import LeagueGameFinder
+    except ImportError as exc:
+        raise RuntimeError("Install requirements-player-data.txt to discover NBA games") from exc
+    last_error = None
+    for attempt in range(3):
+        try:
+            finder = LeagueGameFinder(
+                player_or_team_abbreviation="T",
+                season_nullable=season,
+                season_type_nullable=season_type,
+                league_id_nullable="00",
+                timeout=60,
+            )
+            frame = finder.league_game_finder_results.get_data_frame()
+            if frame.empty:
+                return []
+            ids = sorted({str(value).zfill(10) for value in frame["GAME_ID"].dropna().tolist()})
+            return ids
+        except Exception as exc:
+            last_error = f"{type(exc).__name__}: {exc}"
+            if attempt < 2:
+                time.sleep(2 ** (attempt + 1))
+    raise RuntimeError(f"NBA game discovery failed for {season}: {last_error}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--game-id", action="append", required=True, help="10-digit NBA game ID; repeat for multiple games")
+    ap.add_argument("--game-id", action="append", default=[], help="10-digit NBA game ID; repeat for multiple games")
+    ap.add_argument("--season", action="append", default=[], help="NBA season such as 2025-26; repeat for multiple seasons")
+    ap.add_argument("--season-type", choices=("Regular Season","Playoffs","Pre Season"), default="Regular Season")
     ap.add_argument("--output", default="data/player_data/nba")
     ap.add_argument("--delay", type=float, default=1.2)
     args = ap.parse_args()
-    for game_id in args.game_id:
+    game_ids = list(args.game_id)
+    for season in args.season:
+        discovered = discover_game_ids(season, args.season_type)
+        print(f"{season} {args.season_type}: discovered {len(discovered)} unique games")
+        game_ids.extend(discovered)
+    game_ids = sorted(set(game_ids))
+    if not game_ids:
+        ap.error("provide at least one --game-id or --season")
+    for game_id in game_ids:
         path = fetch_game(game_id, Path(args.output), args.delay)
         print(path)
 

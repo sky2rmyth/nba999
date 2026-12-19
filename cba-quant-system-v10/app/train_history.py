@@ -64,6 +64,34 @@ def fetch_games(sport, first, last, delay):
         print(f"{sport.upper()} season {season}: unique completed games={len(games)}")
     return sorted(games.values(),key=game_time)
 
+
+def load_cached_games(path, sport):
+    """Rehydrate the previously verified completed-game cache for fast retraining."""
+    cached = []
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            home = row.get("home_team")
+            away = row.get("away_team") or row.get("visitor_team")
+            date = row.get("datetime") or row.get("date")
+            if not home or not away or not date:
+                continue
+            cached.append({
+                "id": row.get("game_id", row.get("id")),
+                "datetime": date,
+                "status": "Final",
+                "home_team": home,
+                "visitor_team": away,
+                "home_team_score": row.get("home_score", row.get("home_team_score")),
+                "visitor_team_score": row.get("away_score", row.get("visitor_team_score")),
+                "season": row.get("season"),
+                "season_type": row.get("season_type"),
+            })
+    return sorted([g for g in cached if final(g)], key=game_time)
+
+
 def make_examples(games):
     hist=defaultdict(lambda:deque(maxlen=10)); last={}
     X=[]; yh=[]; ya=[]; dates=[]; rows=[]
@@ -221,8 +249,15 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--sport",choices=("nba","cba"),required=True)
     ap.add_argument("--first-season",type=int,default=2015); ap.add_argument("--last-season",type=int,default=2026)
-    ap.add_argument("--request-delay",type=float,default=1.0); a=ap.parse_args()
-    games=fetch_games(a.sport,a.first_season,a.last_season,a.request_delay)
+    ap.add_argument("--request-delay",type=float,default=1.0)
+    ap.add_argument("--cache-if-present",action="store_true",help="use verified local completed-game cache to avoid slow full API pagination")
+    a=ap.parse_args()
+    cache_path=ROOT/"data"/"training"/"games.jsonl"
+    if a.cache_if_present and cache_path.exists():
+        games=load_cached_games(cache_path,a.sport)
+        print(f"Loaded {len(games)} completed games from local cache: {cache_path}")
+    else:
+        games=fetch_games(a.sport,a.first_season,a.last_season,a.request_delay)
     X,yh,ya,dates,rows=make_examples(games)
     if len(X)<150: raise RuntimeError(f"Only {len(X)} usable rows; need >=150 for a first training run")
     X=np.asarray(X,float); yh=np.asarray(yh,float); ya=np.asarray(ya,float); n=len(X); hold=int(n*.8)

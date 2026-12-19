@@ -59,3 +59,27 @@ def test_verified_result_settles_recommendations_and_quarter_line(tmp_path):
     assert by_market["asian_handicap"]["status"] == "half_win"
     assert by_market["total"]["line"] == 1.75
     assert by_market["total"]["status"] == "half_loss"
+
+def test_v11_nested_prediction_event_matches_verified_result(tmp_path):
+    root = Path(tmp_path)
+    pred_dir = root / "data/events/predictions"
+    pred_dir.mkdir(parents=True)
+    nested = {"sport":"football","prediction_id":"football-v11-1","event_id":"F-101",
+      "snapshot_id":"football-snap-F-101","home_team":"Home","away_team":"Away",
+      "model_version":"FOOTBALL-V11","market":"total","selection":"UNDER",
+      "line":2.5,"decision":"DIRECTIONAL_LEAN_ONLY"}
+    event = {"event_type":"prediction","sport":"football","event_id":"prediction:football-v11-1",
+      "prediction_id":"football-v11-1","snapshot_id":nested["snapshot_id"],
+      "model_version":"FOOTBALL-V11","market":"total","selection":"UNDER",
+      "decision":"DIRECTIONAL_LEAN_ONLY","simulation":{"runs":10000,"seed":7,"parameters":{}},
+      "recommendations":[{"market":"total","selection":"UNDER","decision":"DIRECTIONAL_LEAN_ONLY"}],
+      "prediction":nested}
+    (pred_dir/"football-v11-1.json").write_text(json.dumps(event),encoding="utf-8")
+    result = {"sport":"football","status":"final","match_id":"F-101",
+      "home_team":"Home","away_team":"Away","final_score":{"home":1,"away":0},
+      "source_url":"https://example.org/score","verified_at":"2026-12-19T00:00:00Z"}
+    out = settle_result(result,root)
+    assert out["matched_predictions"] == 1
+    item = json.loads(next((root/"data/events/settlements").glob("*.json")).read_text())
+    assert item["market"] == "total" and item["selection"] == "UNDER"
+    assert item["line"] == 2.5 and item["status"] == "win"

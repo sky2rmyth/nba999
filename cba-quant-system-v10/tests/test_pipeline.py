@@ -32,12 +32,16 @@ def test_pipeline_archives_snapshot_and_both_market_evaluations(tmp_path):
         home_court_points=3, database_path=str(tmp_path / "cba.sqlite"),
         n_simulations=10_000, raw_page_content="raw CBA page",
     )
-    assert result["archive_counts"] == {"snapshots": 1, "predictions": 2, "settlements": 0}
+    assert result["archive_counts"] == {"snapshots": 1, "predictions": 3, "settlements": 0}
     assert [x["market"] for x in result["results"]] == ["spread", "total"]
     assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
     assert result["model_status"] == "SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
+    assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
+    assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
+    assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["results"][0]["simulation"]["spread_line_parts"] == [-5.0, -4.5]
     assert result["results"][1]["simulation"]["total_line_parts"] == [190.0, 190.5]
     assert all(x["selection"] == "NO_BET" for x in result["results"])
@@ -65,7 +69,7 @@ def test_unverified_handicap_keeps_provisional_diagnostic_direction(tmp_path):
     assert spread["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert spread["direction_verified"] is False
     assert "PROVISIONAL_ONLY" in spread["reason"]
-    assert result["archive_counts"]["predictions"] == 2
+    assert result["archive_counts"]["predictions"] == 3
 
 
 def test_pipeline_can_fit_only_pre_event_history(tmp_path):
@@ -138,4 +142,4 @@ def test_trained_cba_model_is_used_by_live_pipeline(tmp_path):
     assert result["model_status"] == "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"
     assert result["trained_model_audit"]["model_version"] == "CBA-SCORE-TEST"
     assert result["results"][0]["simulation"]["expected_home_score"] > 0
-    assert result["archive_counts"]["predictions"] == 2
+    assert result["archive_counts"]["predictions"] == 3

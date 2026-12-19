@@ -19,5 +19,10 @@ The audit settles the shortest-price side per bookmaker and market using the pub
 
 This is a descriptive favourite baseline, not an independent model prediction. Multiple bookmaker rows for the same match are correlated. The 231 events are the effective event sample, not 5,151 independent matches. The positive totals point estimate is not a proven edge and needs event-level uncertainty intervals and more seasons.
 
-## V11 status
-The football V11 XGBoost/LightGBM score-goal holdout does not yet consume this odds sample. Do not interpret the favourite baseline as football model calibration. Next step is to generate strictly pre-kickoff V11 1X2/AH/total probabilities on these exact 231 fixtures, compare them with no-vig market probabilities, and calibrate on earlier dates only before scoring the untouched later dates. Asian quarter-line settlement must retain push/half-win/half-loss states.
+## V11 status — reconstructed market validation completed
+
+The V11 time-decayed attack/defence + bivariate-Poisson model has now been reconstructed on these 231 fixtures using the 2,253-row bundled OpenFootball CC0 history, with all target-day results excluded. A single Bet365 closing quote per event-market was used, and Platt calibration was fitted on the first 70% of chronological events before scoring the later 30%.
+
+See [FOOTBALL-V11-RECONSTRUCTED-CALIBRATION.md](FOOTBALL-V11-RECONSTRUCTED-CALIBRATION.md) for full Brier, Log Loss, ECE, event-bootstrap uncertainty and returns.
+
+**Promotion remains blocked.** The no-vig market beats Platt calibration on Brier and Log Loss in all three markets in this holdout. All paired Brier confidence intervals cross zero; 1X2 ROI is negative, and Asian handicap/totals ROI is inconclusive. This is research-only, one competition, closing odds only, and not a validated betting edge.

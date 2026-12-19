@@ -25,4 +25,4 @@ jobs:
           cache: pip
           cache-dependency-path: nba-quant-system-v10/requirements.txt
       - run: pip install -r requirements.txt
-      - run: pytest -q tests/test_v11_research.py
+      - run: PYTHONPATH=. pytest -q tests/test_v11_research.py

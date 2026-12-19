@@ -100,7 +100,26 @@ def run_cba_prediction(
                                         min_edge=min_edge, min_ev=min_ev)
             side_map = {"A": "OVER", "B": "UNDER"}
 
+        if market.market == "spread":
+            side_map = {"A": "HOME", "B": "AWAY"}
+        elif market.market == "total":
+            side_map = {"A": "OVER", "B": "UNDER"}
+        else:
+            side_map = {}
+        for side in evaluation.get("sides", []):
+            side["selection"] = side_map.get(side["selection"], side["selection"])
+        evaluation["decision"] = side_map.get(evaluation["decision"], evaluation["decision"])
         selected_key = evaluation["decision"]
+        if selected_key == "NO_BET":
+            sides = evaluation.get("sides", [])
+            if sides:
+                selected_key = max(
+                    sides,
+                    key=lambda side: (
+                        side.get("conditional_probability", side.get("probability", 0.0)),
+                        side.get("probability", 0.0),
+                    ),
+                )["selection"]
         candidate = next((s for s in evaluation["sides"] if s["selection"] == selected_key), None)
         # Historical CBA odds/market labels are not yet available for calibration.
         # Archive the score-baseline candidate, but do not issue a betting pick.

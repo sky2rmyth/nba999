@@ -18,85 +18,77 @@ OUT.mkdir(parents=True,exist_ok=True)
 def norm(v):
     if pd.isna(v): return ""
     s=unicodedata.normalize("NFKC",str(v)).casefold().strip()
-    return re.sub(r"\s+"," ",s)
-
-def source_competition_id(row):
-    source=row["source_id"]
-    if source=="world_football_database":
-        cid=norm(row.get("competition_id"))
-        return f"WFD:{cid}" if cid else ""
-    if source=="schochastics_football_data":
-        comp=norm(row.get("competition"))
-        level=norm(row.get("competition_level"))
-        continent=norm(row.get("competition_continent"))
-        if not comp: return ""
-        return "SCH:"+":".join(x for x in (level,continent,comp) if x)
-    return ""
+    return re.sub(r"[^\\w\\s]+"," ",s).strip()
+    
+def _series(df,name,default=None):
+    if name in df.columns: return df[name]
+    return pd.Series([default]*len(df),index=df.index)
 
 def validate_frame(df):
-    rows=[]
-    for _,r in df.iterrows():
-        source=str(r.get("source_id") or "")
-        date=pd.to_datetime(r.get("date"),errors="coerce")
-        home="" if pd.isna(r.get("home_team")) else str(r.get("home_team")).strip()
-        away="" if pd.isna(r.get("away_team")) else str(r.get("away_team")).strip()
-        comp=source_competition_id(r)
-        try:
-            hg=int(r.get("home_goals")); ag=int(r.get("away_goals"))
-            score_ok=hg>=0 and ag>=0 and float(r.get("home_goals"))==hg and float(r.get("away_goals"))==ag
-        except (TypeError,ValueError,OverflowError):
-            hg=ag=None; score_ok=False
-        reasons=[]
-        if pd.isna(date): reasons.append("INVALID_DATE")
-        if not comp: reasons.append("MISSING_COMPETITION_ID")
-        if not home: reasons.append("MISSING_HOME_TEAM")
-        if not away: reasons.append("MISSING_AWAY_TEAM")
-        if not score_ok: reasons.append("INVALID_SCORE")
-        # Explicitly preserve result scope. schochastics codebook: F=90', E=ET, P=pens.
-        ft=norm(r.get("full_time"))
-        if source=="schochastics_football_data":
-            scope={"f":"REGULATION_90","e":"EXTRA_TIME","p":"PENALTY_SHOOTOUT"}.get(ft,"UNKNOWN")
-        else:
-            has_pen=not pd.isna(r.get("pen_home")) or not pd.isna(r.get("pen_away"))
-            scope="PENALTY_SHOOTOUT" if has_pen else "FINAL_SCORE_SCOPE_UNVERIFIED"
-        home_id="" if pd.isna(r.get("home_team_id")) else str(r.get("home_team_id")).strip()
-        away_id="" if pd.isna(r.get("away_team_id")) else str(r.get("away_team_id")).strip()
-        event_id=f"{source}:{r.get('source_row_id')}"
-        rec={
-            "event_id":event_id,"date":"" if pd.isna(date) else date.strftime("%Y-%m-%d"),
-            "time_precision":"DATE_ONLY","competition_id":comp,
-            "competition_raw":None if pd.isna(r.get("competition")) else str(r.get("competition")),
-            "competition_level":None if pd.isna(r.get("competition_level")) else str(r.get("competition_level")),
-            "competition_continent":None if pd.isna(r.get("competition_continent")) else str(r.get("competition_continent")),
-            "country":None if pd.isna(r.get("country")) else str(r.get("country")),
-            "season":None if pd.isna(r.get("season")) else str(r.get("season")),
-            "stage":None if pd.isna(r.get("round")) else str(r.get("round")),
-            "home_team":home,"away_team":away,
-            "home_team_id":f"{source}:{home_id}" if home_id else "",
-            "away_team_id":f"{source}:{away_id}" if away_id else "",
-            "home_goals":hg,"away_goals":ag,
-            "half_home_goals":None if pd.isna(r.get("ht_home_goals")) else int(r.get("ht_home_goals")),
-            "half_away_goals":None if pd.isna(r.get("ht_away_goals")) else int(r.get("ht_away_goals")),
-            "pen_home":None if pd.isna(r.get("pen_home")) else int(r.get("pen_home")),
-            "pen_away":None if pd.isna(r.get("pen_away")) else int(r.get("pen_away")),
-            "result_scope":scope,
-            "source_id":source,"source_license":r.get("source_license"),
-            "source_url":r.get("source_url"),"source_row_id":str(r.get("source_row_id")),
-            "upstream_source":None if pd.isna(r.get("upstream_source")) else str(r.get("upstream_source")),
-            "upstream_source_url":None if pd.isna(r.get("upstream_source_url")) else str(r.get("upstream_source_url")),
-            "upstream_license":None if pd.isna(r.get("upstream_licence")) else str(r.get("upstream_licence")),
-            "quality_status":"ACCEPTED" if not reasons else "QUARANTINE",
-            "quality_reasons":";".join(reasons),
-        }
-        rows.append(rec)
-    out=pd.DataFrame(rows)
-    # Duplicate detection only inside a source. Cross-source names are not assumed to
+    out=pd.DataFrame(index=df.index)
+    source=_series(df,"source_id","").fillna("").astype(str)
+    date=pd.to_datetime(_series(df,"date"),errors="coerce")
+    competition=_series(df,"competition").map(norm)
+    level=_series(df,"competition_level").map(norm)
+    continent=_series(df,"competition_continent").map(norm)
+    wfd_id=_series(df,"competition_id").map(norm)
+    comp=("SCH:"+level+":"+continent+":"+competition)
+    comp=comp.where(source.eq("schochastics_football_data"),"")
+    comp=comp.where(~source.eq("world_football_database"),"")
+    comp=comp.mask(source.eq("world_football_database") & wfd_id.ne(""),"WFD:"+wfd_id)
+    home=_series(df,"home_team","").fillna("").astype(str).str.strip()
+    away=_series(df,"away_team","").fillna("").astype(str).str.strip()
+    hg=pd.to_numeric(_series(df,"home_goals"),errors="coerce")
+    ag=pd.to_numeric(_series(df,"away_goals"),errors="coerce")
+    bad_score=hg.isna()|ag.isna()|(hg<0)|(ag<0)|(hg.mod(1)!=0)|(ag.mod(1)!=0)
+    reasons=pd.Series("",index=df.index,dtype="object")
+    checks=[
+      (date.isna(),"INVALID_DATE"),(comp.eq(""),"MISSING_COMPETITION_ID"),
+      (home.eq(""),"MISSING_HOME_TEAM"),(away.eq(""),"MISSING_AWAY_TEAM"),
+      (bad_score,"INVALID_SCORE"),
+    ]
+    for mask,reason in checks:
+        reasons.loc[mask]=reasons.loc[mask].map(lambda x:(x+";" if x else "")+reason)
+    full_time=_series(df,"full_time","").map(norm)
+    scope=full_time.map({"f":"REGULATION_90","e":"EXTRA_TIME","p":"PENALTY_SHOOTOUT"}).fillna("UNKNOWN")
+    pen_home=pd.to_numeric(_series(df,"pen_home"),errors="coerce")
+    pen_away=pd.to_numeric(_series(df,"pen_away"),errors="coerce")
+    has_pen=pen_home.notna()|pen_away.notna()
+    scope=scope.where(source.eq("schochastics_football_data"),"FINAL_SCORE_SCOPE_UNVERIFIED")
+    scope=scope.mask(source.eq("world_football_database")&has_pen,"PENALTY_SHOOTOUT")
+    home_id=_series(df,"home_team_id","").fillna("").astype(str).str.strip()
+    away_id=_series(df,"away_team_id","").fillna("").astype(str).str.strip()
+    row_id=_series(df,"source_row_id","").fillna("").astype(str)
+    out["event_id"]=source+":"+row_id
+    out["date"]=date.dt.strftime("%Y-%m-%d").fillna("")
+    out["time_precision"]="DATE_ONLY"
+    out["competition_id"]=comp
+    for target,src in [
+      ("competition_raw","competition"),("competition_level","competition_level"),
+      ("competition_continent","competition_continent"),("country","country"),
+      ("season","season"),("stage","round")]:
+        out[target]=_series(df,src).where(_series(df,src).notna(),None)
+    out["home_team"]=home; out["away_team"]=away
+    out["home_team_id"]=source+":"+home_id.where(home_id.ne(""),"")
+    out["away_team_id"]=source+":"+away_id.where(away_id.ne(""),"")
+    out["home_goals"]=hg; out["away_goals"]=ag
+    for target,src in [("half_home_goals","half_home_goals"),("half_away_goals","half_away_goals"),
+                       ("pen_home","pen_home"),("pen_away","pen_away")]:
+        out[target]=pd.to_numeric(_series(df,src),errors="coerce")
+    out["result_scope"]=scope
+    for target,src in [("source_id","source_id"),("source_license","source_license"),
+                       ("source_url","source_url"),("source_row_id","source_row_id"),
+                       ("upstream_source","upstream_source"),("upstream_source_url","upstream_source_url"),
+                       ("upstream_license","upstream_licence")]:
+        out[target]=_series(df,src)
+    # Duplicate detection only within a source. Cross-source names are not assumed to
     # identify the same clubs; source-specific IDs and provenance remain intact.
     key=["source_id","competition_id","date","home_team","away_team","home_goals","away_goals"]
     dup=out.duplicated(key,keep="first")
-    out.loc[dup,"quality_status"]="QUARANTINE"
-    out.loc[dup,"quality_reasons"]=out.loc[dup,"quality_reasons"].apply(lambda x:(x+";" if x else "")+"DUPLICATE_WITHIN_SOURCE")
-    return out
+    reasons.loc[dup]=reasons.loc[dup].map(lambda x:(x+";" if x else "")+"DUPLICATE_WITHIN_SOURCE")
+    out["quality_status"]=reasons.eq("").map({True:"ACCEPTED",False:"QUARANTINE"})
+    out["quality_reasons"]=reasons
+    return out.reset_index(drop=True)
 
 def main():
     if not IN.exists(): raise FileNotFoundError(f"Missing acquired dataset: {IN}")
@@ -106,9 +98,6 @@ def main():
     bad=canonical[canonical.quality_status!="ACCEPTED"].copy()
     good.to_csv(OUT/"matches-global-canonical.csv.gz",index=False,compression="gzip")
     bad.to_csv(OUT/"matches-global-quarantine.csv.gz",index=False,compression="gzip")
-    # Separate training eligibility from raw accepted rows. Only verified regulation-time
-    # results are eligible for a 90-minute 1X2 label; all accepted records remain useful
-    # for provenance, team history diagnostics and future competition-specific policies.
     report={
       "validated_at_utc":datetime.now(timezone.utc).isoformat(),
       "input_rows":int(len(raw)),"accepted_rows":int(len(good)),"quarantined_rows":int(len(bad)),

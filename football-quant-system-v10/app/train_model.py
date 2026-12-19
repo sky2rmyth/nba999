@@ -60,7 +60,7 @@ def metric_record(probs, actual, multiclass=False):
                 "log_loss":-math.log(p[actual])}
     p = max(min(float(probs),1-1e-15),1e-15)
     return {"hit":int((p>=.5)==bool(actual)),
-            "brier":(p-actual)**2+(1-p-(1-actual))**2,
+            "brier":(p-float(actual))**2,
             "log_loss":-math.log(p if actual else 1-p)}
 
 

@@ -58,15 +58,18 @@ def test_nba_pipeline_simulates_both_markets_and_archives_as_hold(tmp_path):
     assert result["results"][1]["simulation"]["total_line_parts"] == [220.0, 220.5]
 
 
-def test_nba_pipeline_refuses_unverified_handicap(tmp_path):
+def test_nba_pipeline_keeps_provisional_direction_for_unverified_handicap(tmp_path):
     data = snapshot()
     data["markets"][0]["direction_verified"] = False
     result = run_nba_prediction_from_history(
         data, history_rows(), database_path=str(tmp_path / "nba-unverified.sqlite"),
         min_training_rows=150, n_simulations=10_000,
     )
-    assert result["results"][0]["status"] == "SKIPPED"
-    assert result["archive_counts"]["predictions"] == 1
+    assert result["results"][0]["status"] == "BASELINE_HOLD"
+    assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
+    assert result["results"][0]["direction_verified"] is False
+    assert "PROVISIONAL_ONLY" in result["results"][0]["reason"]
+    assert result["archive_counts"]["predictions"] == 2
 
 
 def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):

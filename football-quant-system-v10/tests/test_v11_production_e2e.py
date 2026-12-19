@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 
 from scripts.run_prediction import run_capture_payload
+from app.dataset_store import FootballDatasetStore
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,7 +37,11 @@ def test_football_v11_production_entry_uses_cc0_history_simulates_and_archives(t
     assert len(result["results"]) >= 3
     assert result["archive_counts"]["predictions"] >= 3
     with sqlite3.connect(database) as db:
-        rows = db.execute("SELECT model_version, prediction_json FROM predictions").fetchall()
+        rows = db.execute("SELECT prediction_id, model_version, prediction_json FROM predictions").fetchall()
     assert len(rows) >= 3
-    assert all(row[0].startswith("FOOTBALL-V11") for row in rows)
-    assert all(json.loads(row[1])["simulation"]["simulation_method"] == "V11_time_decayed_bivariate_poisson" for row in rows)
+    assert all(row[1].startswith("FOOTBALL-V11") for row in rows)
+    assert all(json.loads(row[2])["simulation"]["simulation_method"] == "V11_time_decayed_bivariate_poisson" for row in rows)
+    store = FootballDatasetStore(str(database))
+    store.settle(rows[0][0], "void", note="V11 end-to-end settlement smoke test")
+    assert store.counts()["settlements"] == 1
+    assert list((tmp_path / "events" / "settlements").glob("*.json"))

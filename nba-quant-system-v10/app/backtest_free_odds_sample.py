@@ -183,6 +183,8 @@ def main():
     event_prediction={}; output=[]; unmatched=[]
     market_model=defaultdict(lambda:{"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0})
     market_fav=defaultdict(lambda:{"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0})
+    market_model_bet365=defaultdict(lambda:{"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0})
+    market_fav_bet365=defaultdict(lambda:{"bets":0,"wins":0,"losses":0,"pushes":0,"profit":0.0})
     event_count=0; no_feature=0
     for day in sorted(events_by_day):
         day_preds={}
@@ -215,7 +217,8 @@ def main():
                     price=oh if side=="home" else oa
                     profit=price-1 if r["result"]==side else -1.0
                     fav="home" if oh<=oa else "away"
-                    favprofit=(oh-1 if r["result"]==fav else -1.0)
+                    fav_price=oh if fav=="home" else oa
+                    favprofit=(fav_price-1 if r["result"]==fav else -1.0)
                     push=0.0
                     evbest=max(evh,eva)
                 elif market=="Spread":
@@ -241,6 +244,8 @@ def main():
                     favprofit=actual_profit(hs,aws,line,market,fav,oo if fav=="over" else ou)
                     push=p[1]; evbest=max(evo,evu)
                 add_metric(market_model[market],profit); add_metric(market_fav[market],favprofit)
+                if r["bookmaker"]=="Bet365":
+                    add_metric(market_model_bet365[market],profit); add_metric(market_fav_bet365[market],favprofit)
                 output.append({"event_id":event_id,"kickoff_utc":r["kickoff_utc"],"home_team":r["home_team"],
                   "away_team":r["away_team"],"bookmaker":r["bookmaker"],"market":market,"line":r["line"],
                   "model_side":side,"model_p_win":p[0],"model_p_push":push,"model_p_loss":p[2],
@@ -262,6 +267,8 @@ def main():
       "odds_rows_evaluated":len(output),
       "model_selected_by_market":{m:finish(v) for m,v in market_model.items()},
       "shortest_price_market_baseline_by_market":{m:finish(v) for m,v in market_fav.items()},
+      "single_bookmaker_bet365_model_by_market":{m:finish(v) for m,v in market_model_bet365.items()},
+      "single_bookmaker_bet365_favourite_baseline_by_market":{m:finish(v) for m,v in market_fav_bet365.items()},
       "interpretation":"Exploratory out-of-time score-model-to-market backtest, not production calibration. Bookmaker rows from the same event are correlated. No injuries/lineups or opening-line data are included. Results include overtime as the NBA market sample settles.",
       "limitations":["Partial second-half 2025-26 sample only (963 games).",
         "The score model is trained only before the first sample date and is not recalibrated on test outcomes.",

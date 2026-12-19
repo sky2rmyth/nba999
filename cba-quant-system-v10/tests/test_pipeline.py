@@ -52,7 +52,7 @@ def test_pipeline_refuses_missing_team_profile(tmp_path):
         )
 
 
-def test_unverified_handicap_is_skipped_not_guessed(tmp_path):
+def test_unverified_handicap_keeps_provisional_diagnostic_direction(tmp_path):
     data = snapshot()
     data["markets"][0]["direction_verified"] = False
     result = run_cba_prediction(
@@ -61,9 +61,11 @@ def test_unverified_handicap_is_skipped_not_guessed(tmp_path):
         n_simulations=10_000,
     )
     spread = result["results"][0]
-    assert spread["status"] == "SKIPPED"
-    assert "not verified" in spread["reason"]
-    assert result["archive_counts"]["predictions"] == 1
+    assert spread["status"] == "BASELINE_HOLD"
+    assert spread["diagnostic_candidate"] in {"HOME", "AWAY"}
+    assert spread["direction_verified"] is False
+    assert "PROVISIONAL_ONLY" in spread["reason"]
+    assert result["archive_counts"]["predictions"] == 2
 
 
 def test_pipeline_can_fit_only_pre_event_history(tmp_path):

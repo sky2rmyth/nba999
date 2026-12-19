@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -142,11 +143,49 @@ def audit_market(records: list[dict[str, Any]], *, train_fraction: float = 0.70,
     report["no_vig_market"] = (_scores(
         [{**r, "market": r["market_probability"]} for r in market_rows], "market")
         if market_rows else None)
+    # One row per event-market means this resampling is event-clustered.
+    # If the input schema is later expanded to multiple rows per event, aggregate
+    # within event before resampling; bookmaker rows must never be pseudo-replicates.
+    def bootstrap_mean_ci(values: list[float], seed: int) -> list[float] | None:
+        if not values:
+            return None
+        rng = random.Random(seed)
+        n = len(values)
+        means = []
+        for _ in range(2000):
+            means.append(sum(values[rng.randrange(n)] for _ in range(n)) / n)
+        means.sort()
+        return [means[int(0.025 * (len(means)-1))],
+                means[int(0.975 * (len(means)-1))]]
+
+    paired = [r for r in test if r.get("market_probability") is not None]
+    if paired:
+        brier_deltas = [
+            (r["calibrated"] - r["outcome"]) ** 2 -
+            (r["market_probability"] - r["outcome"]) ** 2
+            for r in paired
+        ]
+        report["platt_minus_market_brier"] = sum(brier_deltas) / len(brier_deltas)
+        report["platt_minus_market_brier_event_bootstrap_95_ci"] = bootstrap_mean_ci(
+            brier_deltas, 20261219
+        )
     priced = [r for r in test if r.get("odds") is not None]
     if priced:
         returns = [r["odds"] - 1.0 if r["outcome"] else -1.0 for r in priced]
         report["flat_stake_roi"] = sum(returns) / len(returns)
         report["priced_test_count"] = len(priced)
+        returns = [r["odds"] - 1.0 if r["outcome"] else -1.0 for r in priced]
+        report["flat_stake_roi_event_bootstrap_95_ci"] = bootstrap_mean_ci(
+            returns, 20261220
+        )
+        ev_rows = [r for r in priced if r["calibrated"] * r["odds"] > 1.0]
+        ev_returns = [r["odds"] - 1.0 if r["outcome"] else -1.0 for r in ev_rows]
+        report["calibrated_ev_filter"] = {
+            "threshold": "calibrated_probability * decimal_odds > 1",
+            "bet_count": len(ev_rows),
+            "flat_stake_roi": sum(ev_returns) / len(ev_returns) if ev_returns else None,
+            "event_bootstrap_95_ci": bootstrap_mean_ci(ev_returns, 20261221),
+        }
     else:
         report["flat_stake_roi"] = None
         report["priced_test_count"] = 0
@@ -156,7 +195,7 @@ def audit_market(records: list[dict[str, Any]], *, train_fraction: float = 0.70,
         "status": "RESEARCH_ONLY_NOT_PROMOTED",
         "platt_parameters": {"intercept": intercept, "slope": slope},
         "test_metrics": report,
-        "promotion_gate": "manual review required; ROI uncertainty and event-cluster bootstrap not yet passed",
+        "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required",
     })
     return result
 

@@ -138,6 +138,7 @@ def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, An
     candidate metrics are holdout-only and are not a promotion decision.
     """
     import importlib.util
+    import numpy as np
     from sklearn.linear_model import Ridge
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler

@@ -6,6 +6,7 @@ on:
       - v10/nba-independent
     paths:
       - "nba-quant-system-v10/app/train_history.py"
+      - "nba-quant-system-v10/data/training/completed-games-cache.jsonl"
       - "nba-quant-system-v10/data/training/analysis-feedback-*.jsonl"
       - "nba-quant-system-v10/data/training/error-analysis-*.jsonl"
       - "nba-quant-system-v10/data/history/settlement-ledger.jsonl"
@@ -36,9 +37,9 @@ jobs:
       - name: Install training dependencies
         run: pip install -r requirements.txt
         working-directory: nba-quant-system-v10
-      - name: Verify free local completed-game dataset
+      - name: Verify immutable raw free local completed-game dataset
         run: |
-          test -s nba-quant-system-v10/data/training/games.jsonl
+          test -s nba-quant-system-v10/data/training/completed-games-cache.jsonl
           echo "Using the checked-in completed-game cache; no paid API or API key."
       - name: Train score baseline from local cache only
         run: |

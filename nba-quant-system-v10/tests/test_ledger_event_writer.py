@@ -33,3 +33,22 @@ def test_conflicting_event_id_rejected(tmp_path):
     p=prediction(); p["event_id"]="stable-1"; append_event(p,Path(tmp_path))
     q=dict(p,decision="BET")
     with pytest.raises(ValueError): append_event(q,Path(tmp_path))
+
+from scripts.ledger_event_writer import settle_result
+
+def test_verified_result_creates_frozen_spread_settlement(tmp_path):
+    root = Path(tmp_path)
+    pred_dir = root / "data/events/predictions"
+    pred_dir.mkdir(parents=True)
+    pred = {"sport":"nba","event_type":"prediction","prediction_id":"nba-1",
+      "match_number":"NBA-0001","snapshot_id":"snap-1","home_team":"Home","away_team":"Away",
+      "model_version":"V10","market":"spread","selection":"NO_BET","line":-4.5,
+      "diagnostic_candidate":"AWAY +4.5","simulation":{"runs":1000,"seed":7,"source":"test"}}
+    (pred_dir/"nba-1.json").write_text(json.dumps(pred),encoding="utf-8")
+    result = {"sport":"nba","status":"final","match_number":"NBA-0001",
+      "home_team":"Home","away_team":"Away","final_score":{"home":100,"away":104},
+      "source_url":"https://example.org/official-boxscore","verified_at":"2026-12-19T00:00:00Z"}
+    out = settle_result(result,root)
+    assert out["created"] == 1
+    item = json.loads(next((root/"data/events/settlements").glob("*.json")).read_text())
+    assert item["status"] == "win" and item["selection"] == "AWAY"

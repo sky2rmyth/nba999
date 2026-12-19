@@ -71,3 +71,32 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def rolling_four_factor_vector(rows, home_team: str, away_team: str, as_of: str,
+                               window: int = 10, min_games: int = 5):
+    """Return leakage-safe home/away rolling four-factor features for a CBA fixture."""
+    from datetime import datetime, timezone
+    import numpy as np
+    cutoff=datetime.fromisoformat(as_of.replace("Z","+00:00"))
+    if cutoff.tzinfo is None: cutoff=cutoff.replace(tzinfo=timezone.utc)
+    if window<min_games or min_games<1: raise ValueError("window must be at least min_games")
+    history={home_team:[],away_team:[]}
+    for row in rows:
+        if str(row.get("sport","cba")).lower()!="cba":
+            raise ValueError("CBA four-factor builder rejects non-CBA rows")
+        team=row.get("team")
+        if team not in history: continue
+        dt=datetime.fromisoformat(str(row["event_time"]).replace("Z","+00:00"))
+        if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
+        if dt>=cutoff: continue
+        history[team].append((dt,row))
+    values=[]; audit={}
+    for team in (home_team,away_team):
+        eligible=sorted(history[team],key=lambda x:x[0])[-window:]
+        if len(eligible)<min_games: raise ValueError(f"insufficient pregame four-factor rows for {team}: {len(eligible)}")
+        team_values=[]
+        for key in ("efg_pct","tov_pct","orb_pct","ft_rate"):
+            team_values.append(float(np.mean([float(row[key]) for _,row in eligible])))
+        values.extend(team_values)
+        audit[team]={"games":len(eligible),"last_event_time":eligible[-1][0].isoformat()}
+    return np.asarray(values,dtype=float),{"feature_count":8,"home":audit[home_team],"away":audit[away_team],"as_of":cutoff.isoformat()}

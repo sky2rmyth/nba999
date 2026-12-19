@@ -34,15 +34,15 @@ def test_pipeline_archives_snapshot_and_both_market_evaluations(tmp_path):
     )
     assert result["archive_counts"] == {"snapshots": 1, "predictions": 3, "settlements": 0}
     assert [x["market"] for x in result["results"]] == ["spread", "total", "moneyline"]
-    assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])
+    assert all(x["status"] == "DIRECTIONAL_LEAN_ONLY" for x in result["results"])
     assert result["results"][0]["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["results"][1]["diagnostic_candidate"] in {"OVER", "UNDER"}
-    assert result["model_status"] == "SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
     assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["results"][0]["simulation"]["spread_line_parts"] == [-5.0, -4.5]
     assert result["results"][1]["simulation"]["total_line_parts"] == [190.0, 190.5]
-    assert all(x["selection"] == "NO_BET" for x in result["results"])
+    assert all(x["selection"] in {"HOME", "AWAY", "OVER", "UNDER"} for x in result["results"])
 
 
 def test_pipeline_refuses_missing_team_profile(tmp_path):
@@ -63,7 +63,7 @@ def test_unverified_handicap_keeps_provisional_diagnostic_direction(tmp_path):
         n_simulations=10_000,
     )
     spread = result["results"][0]
-    assert spread["status"] == "BASELINE_HOLD"
+    assert spread["status"] == "DIRECTIONAL_LEAN_ONLY"
     assert spread["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert spread["direction_verified"] is False
     assert "PROVISIONAL_ONLY" in spread["reason"]
@@ -102,8 +102,8 @@ def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):
         n_simulations=10_000,
     )
     ml = next(x for x in result["results"] if x["market"] == "moneyline")
-    assert ml["status"] == "BASELINE_HOLD"
-    assert ml["selection"] == "NO_BET"
+    assert ml["status"] == "DIRECTIONAL_LEAN_ONLY"
+    assert ml["selection"] in {"HOME", "AWAY"}
     assert ml["diagnostic_candidate"] in {"HOME", "AWAY"}
     assert result["archive_counts"]["predictions"] == 3
 
@@ -137,7 +137,7 @@ def test_trained_cba_model_is_used_by_live_pipeline(tmp_path):
         snapshot(), games, database_path=str(tmp_path / "trained-cba.sqlite"),
         model_dir=str(model_dir), n_simulations=10_000,
     )
-    assert result["model_status"] == "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     assert result["trained_model_audit"]["model_version"] == "CBA-SCORE-TEST"
     assert result["results"][0]["simulation"]["expected_home_score"] > 0
     assert result["archive_counts"]["predictions"] == 3

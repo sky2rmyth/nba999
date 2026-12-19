@@ -1,0 +1,28 @@
+name: NBA V11 research tests
+on:
+  push:
+    branches: [v11/nba-experiments]
+    paths:
+      - "nba-quant-system-v10/**"
+      - ".github/workflows/v11-nba-experiments.yml"
+  pull_request:
+    branches: [v11/nba-experiments]
+    paths:
+      - "nba-quant-system-v10/**"
+      - ".github/workflows/v11-nba-experiments.yml"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nba-quant-system-v10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: nba-quant-system-v10/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: pytest -q tests/test_v11_research.py

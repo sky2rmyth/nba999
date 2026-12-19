@@ -24,3 +24,15 @@ Experimental code and unit tests only. No new model is active in V10 production.
 The V11 branch's history-driven NBA pipeline now uses standardized Ridge regression with 20 pregame features: the original 17 rolling score/form features plus home Elo, away Elo and Bradley-Terry home-win probability. The live feature builder uses the same contract and excludes same-time/future games. V10 remains untouched.
 
 This is a score-forecast model integration only. The pipeline continues to block formal spread/total betting recommendations until historical market labels and probability calibration are available.
+
+
+## First NBA V11 score-model comparison (2026-12-19)
+
+Using 14,407 leakage-safe pregame examples, an 80/20 chronological holdout and three expanding forward folds:
+- HistGradientBoosting holdout MAE: home 9.6813, away 9.5890.
+- Standardized Ridge + Elo holdout MAE: home 9.5957, away 9.5185.
+- Ridge + Elo is the lowest-MAE model in all three forward folds for the combined home/away score metric.
+- Paired bootstrap 95% CI for Ridge-minus-HistGradientBoosting absolute error: home [-0.1411, -0.0349], away [-0.1269, -0.0130].
+- Elo augmentation versus 17-feature Ridge reduces holdout MAE: home 9.6909 -> 9.5957; away 9.6008 -> 9.5185.
+
+The validated score-model candidate is now wired into the isolated NBA V11 history pipeline. This is a score-forecast improvement only; no historical spread/total market labels exist in the training set, so it does not establish ATS/OU accuracy, ROI or betting edge. Formal market recommendations remain gated.

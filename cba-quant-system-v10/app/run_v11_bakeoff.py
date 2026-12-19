@@ -29,7 +29,8 @@ def main():
         "n_examples": int(len(x)),
         "first_test_event": dates[split],
         "last_test_event": dates[-1],
-        "base_feature_count": int(x.shape[1]),\n        "elo_augmented_feature_count": int(x_elo.shape[1]),
+        "base_feature_count": int(x.shape[1]),
+        "elo_augmented_feature_count": int(x_elo.shape[1]),
         "same_timestamp_policy": "all games with identical timestamps are forecast before any result at that timestamp is added to team history",
         "market_validation": "NOT_AVAILABLE: score outcomes only; no historical spread/total odds labels in this experiment",
     })

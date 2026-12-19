@@ -122,7 +122,7 @@
     }
   },
   "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
-  "created_at": "2026-12-19T06:29:16.691309+00:00",
+  "created_at": "2026-12-19T06:30:56.641134+00:00",
   "limitations": [
     "No historical odds labels: no ATS/total betting probabilities or ROI claims.",
     "Features use only games completed before each tip-off."

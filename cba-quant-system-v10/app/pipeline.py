@@ -6,6 +6,9 @@ This module never guesses missing team statistics or handicap direction.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import json
+from pathlib import Path
+import joblib
 import uuid
 from typing import Any
 
@@ -13,7 +16,7 @@ from .decision import evaluate_spread, evaluate_total
 from .dataset_store import DatasetStore
 from .market_simulation import simulate_markets
 from .page_snapshot import validate_page_snapshot
-from .score_model import TeamProfile, estimate_score_parameters
+from .score_model import TeamProfile, ScoreParameters, estimate_score_parameters
 
 
 def run_cba_prediction(
@@ -30,6 +33,7 @@ def run_cba_prediction(
     min_ev: float = 0.01,
     raw_page_content: str | None = None,
     code_commit: str | None = None,
+    trained_score_parameters: ScoreParameters | None = None,
 ) -> dict[str, Any]:
     """Run and persist one CBA event snapshot.
 
@@ -39,12 +43,15 @@ def run_cba_prediction(
     favorite identity and corroborating page data.
     """
     snapshot = validate_page_snapshot(snapshot_payload)
-    if snapshot.home_team not in team_profiles or snapshot.away_team not in team_profiles:
-        raise ValueError("missing CBA TeamProfile; refusing to invent team statistics")
-    params = estimate_score_parameters(
-        team_profiles[snapshot.home_team], team_profiles[snapshot.away_team],
-        league_pace, league_offensive_rating, home_court_points,
-    )
+    if trained_score_parameters is None:
+        if snapshot.home_team not in team_profiles or snapshot.away_team not in team_profiles:
+            raise ValueError("missing CBA TeamProfile; refusing to invent team statistics")
+        params = estimate_score_parameters(
+            team_profiles[snapshot.home_team], team_profiles[snapshot.away_team],
+            league_pace, league_offensive_rating, home_court_points,
+        )
+    else:
+        params = trained_score_parameters
     store = DatasetStore(database_path)
     store.save_snapshot(snapshot.to_dict(), raw_page_content)
 
@@ -192,5 +199,61 @@ def run_cba_prediction_from_history(
         "as_of": fitted["as_of"],
         "teams_fitted": sorted(fitted["profiles"]),
         "min_team_games": min_team_games,
+    }
+    return result
+
+
+def run_cba_prediction_from_trained_model(
+    snapshot_payload: dict[str, Any],
+    historical_games: list[dict[str, Any]],
+    *, database_path: str, model_dir: str | None = None,
+    model_version: str = "CBA-SCORE-V1-TRAINED", n_simulations: int = 200_000,
+    min_edge: float = 0.02, min_ev: float = 0.01,
+    raw_page_content: str | None = None, code_commit: str | None = None,
+) -> dict[str, Any]:
+    """Run the deployable CBA score model trained by app.train_history.
+
+    The model must be a CBA artifact. Live features use only completed games
+    strictly before tip-off; uncertainty comes from its chronological holdout.
+    """
+    from .train_history import build_live_features
+
+    snapshot = validate_page_snapshot(snapshot_payload)
+    if snapshot.sport != "cba":
+        raise ValueError("CBA trained pipeline accepts CBA snapshots only")
+    root = Path(model_dir) if model_dir else Path(__file__).resolve().parents[1] / "models"
+    model_path, metrics_path = root / "score_model.joblib", root / "training_metrics.json"
+    if not model_path.exists() or not metrics_path.exists():
+        raise FileNotFoundError("trained CBA score model or training_metrics.json is missing; run CBA Historical Training first")
+    bundle = joblib.load(model_path)
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    if bundle.get("sport") != "cba" or metrics.get("sport") != "cba":
+        raise ValueError("refusing to load a non-CBA trained model into the CBA pipeline")
+    live_x, feature_audit = build_live_features(
+        historical_games, snapshot.home_team, snapshot.away_team, snapshot.event_time
+    )
+    expected_home = float(bundle["home_score_model"].predict(live_x)[0])
+    expected_away = float(bundle["away_score_model"].predict(live_x)[0])
+    holdout = metrics.get("final_holdout", {})
+    home_metrics, away_metrics = holdout.get("home_score", {}), holdout.get("away_score", {})
+    home_std = float(home_metrics.get("residual_std") or home_metrics.get("rmse") or 10.5)
+    away_std = float(away_metrics.get("residual_std") or away_metrics.get("rmse") or 10.5)
+    correlation = float(holdout.get("residual_correlation", 0.0))
+    params = ScoreParameters(expected_home, expected_away, home_std, away_std,
+                             max(-0.8, min(0.8, correlation)), 0.0)
+    result = run_cba_prediction(
+        snapshot_payload, {}, league_pace=93.0, league_offensive_rating=108.0,
+        home_court_points=0.0, database_path=database_path,
+        model_version=model_version, n_simulations=n_simulations,
+        min_edge=min_edge, min_ev=min_ev, raw_page_content=raw_page_content,
+        code_commit=code_commit, trained_score_parameters=params,
+    )
+    result["model_status"] = "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    result["trained_model_audit"] = {
+        "model_version": bundle.get("model_version"),
+        "training_samples": bundle.get("training_samples"),
+        "first_event": bundle.get("first_event"), "last_event": bundle.get("last_event"),
+        "holdout": holdout, "feature_audit": feature_audit,
+        "probability_calibration": "NOT_AVAILABLE: historical market odds labels are absent",
     }
     return result

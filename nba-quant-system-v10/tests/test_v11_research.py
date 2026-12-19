@@ -36,7 +36,8 @@ def test_rapm_and_score_bakeoff_are_finite():
     assert model.predict(x[:2]).shape == (2,)
     report = compare_score_regressors(x, y + 100, y + 95, 60)
     assert report["protocol"] == "chronological_holdout_plus_three_expanding_forward_folds"
-    assert set(report["results"]) == {"ridge","extra_trees","random_forest","hist_gradient_boosting"}\n    assert len(report["forward_folds"]) == 3
+    assert set(report["results"]) == {"ridge","extra_trees","random_forest","hist_gradient_boosting"}
+    assert len(report["forward_folds"]) == 3
 
 
 def test_invalid_boxscore_rejected():

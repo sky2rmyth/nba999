@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nba-historical-training
+  group: nba-historical-training-cache
   cancel-in-progress: true
 
 jobs:

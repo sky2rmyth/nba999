@@ -22,9 +22,9 @@ jobs:
         id: creds
         shell: bash
         env:
-          HOOPSAPI_KEY: \${{ secrets.HOOPSAPI_KEY }}
-          SUPABASE_URL: \${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: \${{ secrets.SUPABASE_KEY }}
+          HOOPSAPI_KEY: ${{ secrets.HOOPSAPI_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
           if [[ -n "$HOOPSAPI_KEY" && -n "$SUPABASE_URL" && -n "$SUPABASE_KEY" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -36,9 +36,9 @@ jobs:
         if: steps.creds.outputs.ready == 'true'
         run: python cba-quant-system-v10/app/hoopsapi_cba_collector.py --max-details 9
         env:
-          HOOPSAPI_KEY: \${{ secrets.HOOPSAPI_KEY }}
-          SUPABASE_URL: \${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: \${{ secrets.SUPABASE_KEY }}
+          HOOPSAPI_KEY: ${{ secrets.HOOPSAPI_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
       - name: Report skipped setup
         if: steps.creds.outputs.ready != 'true'
         run: echo "CBA collector installed but inactive until the three private secrets are configured."

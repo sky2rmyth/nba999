@@ -1,42 +1,44 @@
 name: CBA prediction and settlement ledger
-
 on:
   push:
     branches: [v10/cba-independent]
     paths:
       - "cba-quant-system-v10/data/events/**/*.json"
       - "cba-quant-system-v10/data/events/*.json"
+      - "cba-quant-system-v10/data/results/**/*.json"
+      - "cba-quant-system-v10/data/results/*.json"
   workflow_dispatch:
-
 permissions:
   contents: write
-
+concurrency:
+  group: cba-prediction-settlement-ledger
+  cancel-in-progress: false
 jobs:
   append-events:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: v10/cba-independent
-          fetch-depth: 0
+        with: {ref: v10/cba-independent, fetch-depth: 0}
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Append prediction and settlement events
+        with: {python-version: "3.11"}
+      - name: Convert verified final scores into frozen-line settlements
         working-directory: cba-quant-system-v10
         run: |
           set -euo pipefail
-          mkdir -p data/events
-          while IFS= read -r -d '' file; do
-            python scripts/ledger_event_writer.py "$file"
-          done < <(find data/events -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
-      - name: Commit durable ledger
+          mkdir -p data/results data/events/settlements
+          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py --result "$file"; done < <(find data/results -type f -name '*.json' -print0 | sort -z)
+      - name: Append prediction and settlement events idempotently
+        working-directory: cba-quant-system-v10
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py "$file"; done < <(find data/events -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+      - name: Commit immutable ledgers
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p cba-quant-system-v10/data/history
-          git add cba-quant-system-v10/data/history
-          if git diff --cached --quiet; then echo "No new events."; exit 0; fi
-          git commit -m "Append cba prediction and settlement events"
+          git add cba-quant-system-v10/data/events/settlements cba-quant-system-v10/data/history
+          if git diff --cached --quiet; then echo "No new settlements or events."; exit 0; fi
+          git commit -m "Append CBA verified result settlements"
+          git pull --rebase origin v10/cba-independent
           git push origin HEAD:v10/cba-independent

@@ -24,10 +24,10 @@ def test_runner_rejects_non_cba_capture():
         run_capture_payload(payload("nba"), [], database_path="unused.sqlite")
 
 
-def test_runner_uses_cba_trained_model_pipeline():
+def test_runner_uses_cba_v11_ridge_elo_pipeline():
     games = [{"id": 1}]
     expected = {"sport": "cba", "model_status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"}
-    with patch("scripts.run_prediction.run_cba_prediction_from_trained_model", return_value=expected) as run:
+    with patch("scripts.run_prediction.run_cba_prediction_from_history_v11", return_value=expected) as run:
         result = run_capture_payload(
             payload(), games, database_path="cba.sqlite", model_dir="models",
             n_simulations=4321, raw_page_content="raw", code_commit="def456",
@@ -37,7 +37,6 @@ def test_runner_uses_cba_trained_model_pipeline():
     args, kwargs = run.call_args
     assert args == (payload(), games)
     assert kwargs["database_path"] == "cba.sqlite"
-    assert kwargs["model_dir"] == "models"
     assert kwargs["n_simulations"] == 4321
     assert kwargs["raw_page_content"] == "raw"
     assert kwargs["code_commit"] == "def456"

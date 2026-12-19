@@ -26,55 +26,7 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
     store=FootballDatasetStore(database_path)
     store.save_snapshot(snap.to_dict(),raw_page_content)
     if route["status"]=="HOLD":
-    
-    # Always retain an explicit 1X2 direction even when the captured page has no usable 1X2 odds.
-    one_x_two_result = next((r for r in results if r.get("market") == "1x2"
-                             and r.get("status") == "BASELINE_HOLD"), None)
-    if one_x_two_result is None:
-        results = [r for r in results if not (r.get("market") == "1x2"
-                                               and r.get("status") == "SKIPPED")]
-        winner_sides = [
-            {"selection": "HOME", "probability": sim["home_win_probability"]},
-            {"selection": "DRAW", "probability": sim["draw_probability"]},
-            {"selection": "AWAY", "probability": sim["away_win_probability"]},
-        ]
-        winner_side = max(winner_sides, key=lambda side: side["probability"])["selection"]
-        winner_probability = next(side["probability"] for side in winner_sides
-                                  if side["selection"] == winner_side)
-        winner_eval = {"decision": "NO_BET", "reason": "no usable 1X2 odds supplied; diagnostic direction only",
-                       "sides": [dict(side, odds=None, fair_market_probability=None,
-                                      edge=None, expected_value=None) for side in winner_sides]}
-        winner_id = str(uuid.uuid4())
-        winner_reason = "BASELINE_HOLD: no usable 1X2 odds in page; score-derived 1X2 direction only"
-        winner_prediction_row = {
-            "prediction_id": winner_id, "snapshot_id": snap.snapshot_id, "sport": "football",
-            "market": "1x2", "selection": "NO_BET", "diagnostic_candidate": winner_side,
-            "direction_verified": None, "decision_reason": winner_reason, "line": 0.0,
-            "odds": None, "model_probability": winner_probability, "edge": None,
-            "expected_value": None, "model_version": model_version,
-            "predicted_at": datetime.now(timezone.utc).isoformat(),
-            "home_team": snap.home_team, "away_team": snap.away_team,
-            "simulation": sim, "evaluation": winner_eval,
-            "score_parameters": {"home_lambda": params.home_lambda,
-                                 "away_lambda": params.away_lambda, "rho": params.rho},
-            "source_label": "model-derived-no-1x2-price", "timing": "diagnostic",
-            "code_commit": code_commit,
-        }
-        store.save_prediction(winner_prediction_row)
-        results.append({"market": "1x2", "status": "BASELINE_HOLD", "selection": "NO_BET",
-                        "diagnostic_candidate": winner_side, "direction_verified": None,
-                        "reason": winner_reason, "prediction_id": winner_id,
-                        "evaluation": winner_eval})
-        winner_prediction = {"selection": winner_side, "probability": winner_probability,
-                             "status": "DIAGNOSTIC_ONLY_NO_1X2_ODDS"}
-    else:
-        winner_side = one_x_two_result["diagnostic_candidate"]
-        winner_probability = next((side["probability"] for side in one_x_two_result["evaluation"]["sides"]
-                                   if side["selection"] == winner_side), None)
-        winner_prediction = {"selection": winner_side, "probability": winner_probability,
-                             "status": "BASELINE_HOLD"}
-
-    return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
+        return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
                 "competition":classification,"model_route":route,"status":"HOLD",
                 "reason":"unknown competition; archived without generating a prediction",
                 "results":[],"archive_counts":store.counts()}
@@ -148,6 +100,54 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         results.append({"market":market.market,"status":"BASELINE_HOLD","selection":pred["selection"],
                         "diagnostic_candidate":candidate,"direction_verified":direction_verified,"reason":hold_reason,
                         "prediction_id":pred["prediction_id"],"evaluation":evaluation})
+
+    # Always retain an explicit 1X2 direction even when the captured page has no usable 1X2 odds.
+    one_x_two_result = next((r for r in results if r.get("market") == "1x2"
+                             and r.get("status") == "BASELINE_HOLD"), None)
+    if one_x_two_result is None:
+        results = [r for r in results if not (r.get("market") == "1x2"
+                                               and r.get("status") == "SKIPPED")]
+        winner_sides = [
+            {"selection": "HOME", "probability": sim["home_win_probability"]},
+            {"selection": "DRAW", "probability": sim["draw_probability"]},
+            {"selection": "AWAY", "probability": sim["away_win_probability"]},
+        ]
+        winner_side = max(winner_sides, key=lambda side: side["probability"])["selection"]
+        winner_probability = next(side["probability"] for side in winner_sides
+                                  if side["selection"] == winner_side)
+        winner_eval = {"decision": "NO_BET", "reason": "no usable 1X2 odds supplied; diagnostic direction only",
+                       "sides": [dict(side, odds=None, fair_market_probability=None,
+                                      edge=None, expected_value=None) for side in winner_sides]}
+        winner_id = str(uuid.uuid4())
+        winner_reason = "BASELINE_HOLD: no usable 1X2 odds in page; score-derived 1X2 direction only"
+        winner_prediction_row = {
+            "prediction_id": winner_id, "snapshot_id": snap.snapshot_id, "sport": "football",
+            "market": "1x2", "selection": "NO_BET", "diagnostic_candidate": winner_side,
+            "direction_verified": None, "decision_reason": winner_reason, "line": 0.0,
+            "odds": None, "model_probability": winner_probability, "edge": None,
+            "expected_value": None, "model_version": model_version,
+            "predicted_at": datetime.now(timezone.utc).isoformat(),
+            "home_team": snap.home_team, "away_team": snap.away_team,
+            "simulation": sim, "evaluation": winner_eval,
+            "score_parameters": {"home_lambda": params.home_lambda,
+                                 "away_lambda": params.away_lambda, "rho": params.rho},
+            "source_label": "model-derived-no-1x2-price", "timing": "diagnostic",
+            "code_commit": code_commit,
+        }
+        store.save_prediction(winner_prediction_row)
+        results.append({"market": "1x2", "status": "BASELINE_HOLD", "selection": "NO_BET",
+                        "diagnostic_candidate": winner_side, "direction_verified": None,
+                        "reason": winner_reason, "prediction_id": winner_id,
+                        "evaluation": winner_eval})
+        winner_prediction = {"selection": winner_side, "probability": winner_probability,
+                             "status": "DIAGNOSTIC_ONLY_NO_1X2_ODDS"}
+    else:
+        winner_side = one_x_two_result["diagnostic_candidate"]
+        winner_probability = next((side["probability"] for side in one_x_two_result["evaluation"]["sides"]
+                                   if side["selection"] == winner_side), None)
+        winner_prediction = {"selection": winner_side, "probability": winner_probability,
+                             "status": "BASELINE_HOLD"}
+
     return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
             "model_version":model_version,"competition":classification,"model_route":route,"status":"BASELINE_HOLD_NOT_CALIBRATED","historical_fit":{"game_count":fitted["historical_game_count"],
             "excluded_future_games":fitted["excluded_future_games"],"as_of":fitted["as_of"]},

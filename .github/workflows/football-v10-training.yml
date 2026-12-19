@@ -7,6 +7,8 @@ on:
       - "football-quant-system-v10/app/train_model.py"
       - "football-quant-system-v10/data/training/analysis-feedback-*.jsonl"
       - "football-quant-system-v10/data/training/error-analysis-*.jsonl"
+      - "football-quant-system-v10/data/history/settlement-ledger.jsonl"
+      - "football-quant-system-v10/data/events/settlements/**/*.json"
       - ".github/workflows/football-v10-training.yml"
   workflow_dispatch:
 permissions:

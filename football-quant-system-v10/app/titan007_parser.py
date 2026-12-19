@@ -36,8 +36,36 @@ def _quarter(line):
     mapping={"平手":0.0,"平/半":0.25,"半球":0.5,"半/一":0.75,"一球":1.0,
              "一/球半":1.25,"球半":1.5,"球半/两":1.75,"两球":2.0,
              "两/两球半":2.25,"两球半":2.5,"两球半/三":2.75,"三球":3.0}
-    if s not in mapping: return None
-    return mapping[s]
+    if s in mapping: return mapping[s]
+    # Asian totals commonly appear as split lines, e.g. 2.5/3 = 2.75.
+    m=re.fullmatch(r"(\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)",s)
+    if m: return (float(m.group(1))+float(m.group(2)))/2.0
+    return _number(s)
+
+def _line_value(value):
+    n=_number(value)
+    return n if n is not None else _quarter(value)
+
+def _movement_rows(markets):
+    grouped={}
+    for item in markets:
+        grouped.setdefault((item["source_company"],item["market"]),{})[item["timing"]]=item
+    movements=[]
+    for (company,market),pair in sorted(grouped.items()):
+        opening,live=pair.get("opening"),pair.get("live")
+        if not opening or not live: continue
+        odds_keys=("odds_home","odds_draw","odds_away") if market=="1x2" else (
+            ("odds_home","odds_away") if market=="asian_handicap" else ("odds_over","odds_under"))
+        odds={}
+        for key in odds_keys:
+            before,after=opening.get(key),live.get(key)
+            odds[key]={"opening":before,"live":after,
+                       "delta":None if before is None or after is None else round(after-before,6)}
+        movements.append({"source_company":company,"market":market,
+            "line_opening":opening.get("line"),"line_live":live.get("line"),
+            "line_changed":opening.get("line")!=live.get("line"),
+            "odds":odds})
+    return movements
 
 def _home_line(raw):
     value=_quarter(raw)
@@ -105,7 +133,7 @@ def parse_titan007_football_analysis(page_html: str, *, event_id: str,
         for market, payload in (
             ("1x2",{"line":None,"odds_home":_number(one_x_two[0]),"odds_draw":_number(one_x_two[1]),"odds_away":_number(one_x_two[2])}),
             ("asian_handicap",{"line":_home_line(ah[1]),"raw_line":ah[1],"odds_home":_hk(ah[0]),"odds_away":_hk(ah[2]),"direction_verified":False}),
-            ("total",{"line":_number(total[1]),"raw_line":_number(total[1]),"odds_over":_hk(total[0]),"odds_under":_hk(total[2])}),
+            ("total",{"line":_line_value(total[1]),"raw_line":total[1],"odds_over":_hk(total[0]),"odds_under":_hk(total[2])}),
         ):
             if market=="asian_handicap" and payload["line"] is None:
                 missing.append("asian_handicap_line_parse"); continue
@@ -121,5 +149,5 @@ def parse_titan007_football_analysis(page_html: str, *, event_id: str,
     return {"snapshot_id":snapshot_id or f"titan007-football-{event_id}-{(captured_at or datetime.now(timezone.utc).isoformat()).replace(':','').replace('-','')}",
       "sport":"football","competition":competition,"event_id":str(event_id),"event_time":event_time or "unknown",
       "captured_at":captured_at or datetime.now(timezone.utc).isoformat(),"home_team":home,"away_team":away,
-      "source_url":source_url,"markets":markets,"historical_results":[],
+      "source_url":source_url,"markets":markets,"market_movements":_movement_rows(markets),"historical_results":[],
       "missing_fields":sorted(set(missing)),"raw_excerpt":page_html[:20000]}

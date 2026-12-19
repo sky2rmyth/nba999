@@ -232,12 +232,16 @@ def main():
     ap.add_argument("--request-delay",type=float,default=1.0)
     ap.add_argument("--cache-if-present",action="store_true",help="use verified local completed-game cache to avoid slow full API pagination")
     a=ap.parse_args()
-    cache_path=ROOT/"data"/"training"/"games.jsonl"
+    cache_path=ROOT/"data"/"training"/"completed-games-cache.jsonl"
     if a.cache_if_present and cache_path.exists():
         games=load_cached_games(cache_path,a.sport)
-        print(f"Loaded {len(games)} completed games from local cache: {cache_path}")
+        print(f"Loaded {len(games)} raw completed games from immutable local cache: {cache_path}")
+    elif a.cache_if_present:
+        raise RuntimeError("Immutable completed-games-cache.jsonl is missing; refusing to retrain from derived feature rows.")
     else:
         games=fetch_games(a.sport,a.first_season,a.last_season,a.request_delay)
+        cache_path.parent.mkdir(parents=True,exist_ok=True)
+        cache_path.write_text("".join(json.dumps(g,ensure_ascii=False)+"\\n" for g in games),encoding="utf-8")
     X,yh,ya,dates,rows=make_examples(games)
     if len(X)<150: raise RuntimeError(f"Only {len(X)} usable rows; need >=150 for a first training run")
     X=np.asarray(X,float); yh=np.asarray(yh,float); ya=np.asarray(ya,float); n=len(X); hold=int(n*.8)

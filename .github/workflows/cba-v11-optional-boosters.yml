@@ -28,6 +28,8 @@ jobs:
           python -m pip install -r cba-quant-system-v10/requirements.txt
           python -m pip install -r cba-quant-system-v10/requirements-research.txt
       - name: Run chronological optional booster comparison
+        env:
+          PYTHONPATH: cba-quant-system-v10
         run: |
           python cba-quant-system-v10/app/run_optional_booster_bakeoff.py \
             --cache cba-quant-system-v10/data/training/completed-games-cache.jsonl \

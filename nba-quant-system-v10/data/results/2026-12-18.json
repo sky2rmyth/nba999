@@ -73,5 +73,6 @@
       "result_source": "NBA.com official schedule"
     }
   ],
-  "settlement_import_version": "v1-frozen-line-settlement"
+  "settlement_import_version": "v1-frozen-line-settlement",
+  "training_refresh_version": "v2-settlement-report"
 }

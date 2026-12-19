@@ -15,3 +15,9 @@ Compare all candidates on identical chronological folds. Score MAE/RMSE are diag
 
 ## Current status
 Experimental code and unit tests only. No new model is active in V10 production. Historical four-factor coverage and betting-market labels remain to be established.
+
+## V11 score-model integration
+
+Added `run_cba_prediction_from_history_v11`, which trains standardized Ridge regressors on 20 leakage-safe pregame features (17 rolling score/form features plus home Elo, away Elo and Elo home-win probability), then passes paired chronological residuals into the existing CBA Monte Carlo and archive flow. V10's profile-based baseline remains available.
+
+This model predicts points directly. It does not fabricate possessions, pace, four-factor data or historical market labels. Spread/total betting calibration remains unavailable; score-model improvement does not authorize betting picks.

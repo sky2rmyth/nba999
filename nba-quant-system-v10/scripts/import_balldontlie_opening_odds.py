@@ -151,7 +151,8 @@ def normalize_odds_record(odds: dict, games_by_id: dict[str, dict]) -> tuple[dic
             line=spread, raw_line=odds.get("spread_home_value"),
             home_odds=home_spread_odds, away_odds=away_spread_odds,
             direction_verified=True, opened_at=opened_at))
-        historical.update(normalized_home_spread=spread,
+        historical.update(normalized_home_spread=spread, spread_home_odds=home_spread_odds,
+            spread_away_odds=away_spread_odds,
             home_cover_result=_settle_spread(float(game["home_score"]), float(game["away_score"]), spread))
 
     total_line = _number(odds.get("total_value"))
@@ -161,7 +162,8 @@ def normalize_odds_record(odds: dict, games_by_id: dict[str, dict]) -> tuple[dic
         observations.append(dict(base, market="total", period="full_game", timing="opening",
             line=total_line, raw_line=odds.get("total_value"),
             over_odds=over_odds, under_odds=under_odds, opened_at=opened_at))
-        historical.update(total_line=total_line,
+        historical.update(total_line=total_line, total_over_odds=over_odds,
+            total_under_odds=under_odds,
             total_result=_settle_total(float(game["home_score"]), float(game["away_score"]), total_line))
 
     home_ml = american_to_decimal(odds.get("moneyline_home_odds"))
@@ -170,7 +172,8 @@ def normalize_odds_record(odds: dict, games_by_id: dict[str, dict]) -> tuple[dic
         observations.append(dict(base, market="moneyline", period="full_game", timing="opening",
             line=None, home_odds=home_ml, away_odds=away_ml, opened_at=opened_at))
         hs, aws = float(game["home_score"]), float(game["away_score"])
-        historical["moneyline_result"] = "HOME" if hs > aws else "AWAY" if aws > hs else "DRAW"
+        historical.update(moneyline_home_odds=home_ml, moneyline_away_odds=away_ml,
+            moneyline_result="HOME" if hs > aws else "AWAY" if aws > hs else "DRAW")
 
     if not observations:
         return None, []

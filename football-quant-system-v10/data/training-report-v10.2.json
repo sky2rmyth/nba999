@@ -1,6 +1,6 @@
 {
   "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
-  "trained_at": "2026-12-19T04:33:31.657400+00:00",
+  "trained_at": "2026-12-19T04:35:43.776685+00:00",
   "data_source": "OpenFootball football.json, CC0 public domain",
   "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
   "source_files": [
@@ -10,6 +10,16 @@
     "openfootball-results-2025-2026.csv"
   ],
   "total_matches": 10610,
+  "analysis_feedback_pool": {
+    "files": [
+      "analysis-feedback-2026-12-18.jsonl"
+    ],
+    "record_count": 4,
+    "result_known_count": 4,
+    "production_calibration_eligible_count": 0,
+    "malformed_lines": 0,
+    "policy": "Feedback records are retained for audit and future market calibration; uncalibrated/manual probabilities are not used to fit production probabilities."
+  },
   "competitions": [
     "ENG_PL",
     "ESP_LALIGA",

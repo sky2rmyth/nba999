@@ -48,7 +48,7 @@ def append_event(event: dict, data_dir: Path) -> dict:
     return {"status": "appended", "event_type": kind, "ledger_event_id": str(key), "added": 1}
 
 def _norm_team(x):
-    return re.sub(r"[\\s·.()（）_-]+", "", str(x or "")).casefold()
+    return re.sub(r"[ \t\r\n·.()（）_-]+", "", str(x or "")).casefold()
 
 def _match(pred, result):
     keys = {str(result.get("match_number") or ""), str(result.get("match_id") or ""), str(result.get("event_id") or "")}
@@ -70,13 +70,13 @@ def _football_selection(market, label, home, away):
     if market == "asian_handicap":
         side = "HOME" if ("HOME" in s.upper() or home in s) else "AWAY" if ("AWAY" in s.upper() or away in s) else None
         if not side: return None, None
-        nums = re.findall(r"([+-]?\\d+(?:\\.\\d+)?)", s)
+        nums = re.findall(r"([+-]?[0-9]+(?:[.][0-9]+)?)", s)
         raw = float(nums[-1]) if nums else None
         return side, raw
     if market == "total":
         upper = s.upper()
         side = "UNDER" if ("UNDER" in upper or "小" in s) else "OVER" if ("OVER" in upper or "大" in s) else None
-        nums = re.findall(r"(?<![A-Za-z])([0-9]+(?:\\.[0-9]+)?)", s)
+        nums = re.findall(r"(?<![A-Za-z])([0-9]+(?:[.][0-9]+)?)", s)
         return side, (float(nums[-1]) if nums else None)
     return None, None
 

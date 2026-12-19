@@ -1,6 +1,6 @@
 # Canonical model registry — V11 integrated
 
-This branch is the single integration target for all three independent sports models.
+The default `main` branch is the single canonical integration target for all three independent sports models.
 
 ## Canonical layout
 
@@ -31,7 +31,7 @@ This branch is the single integration target for all three independent sports mo
 - CBA: `cba-quant-system-v10/scripts/run_prediction.py`
 - Football: `football-quant-system-v10/scripts/run_prediction.py`
 
-The three prediction workflows are deliberately named by sport to avoid the old same-name `predict.yml` collision. Each prediction workflow also appends the page's bookmaker observations to that sport's idempotent market-history ledger; settlement workflows separately turn verified final scores into frozen-line settlement records. They all target the `v11/integrated` branch and only respond to their own package's page-capture paths or explicit workflow dispatch.
+The `v11/integrated` branch is retained as a frozen integration snapshot; all new prediction, settlement, and research workflows now target `main`. The three prediction workflows are deliberately named by sport to avoid the old same-name `predict.yml` collision. Each prediction workflow also appends the page's bookmaker observations to that sport's idempotent market-history ledger; settlement workflows separately turn verified final scores into frozen-line settlement records. They all target the `main` branch and only respond to their own package's page-capture paths or explicit workflow dispatch.
 
 
 ## Shared archive

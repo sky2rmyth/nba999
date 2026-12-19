@@ -1,6 +1,6 @@
 # NBA / CBA / Football Quant Systems
 
-The canonical integration branch is `v11/integrated`.
+The canonical integration branch is `main`.
 
 All three sports are maintained in this repository but are independent model systems. See [MODEL_REGISTRY.md](MODEL_REGISTRY.md) for canonical entry points, version policy, data isolation rules, and promotion status.
 

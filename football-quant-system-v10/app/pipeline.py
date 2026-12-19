@@ -61,8 +61,6 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
                 results.append({"market":"total","status":"SKIPPED","reason":"both total odds required"}); continue
             evaluation=evaluate_total(sim,market.line,market.odds_over,market.odds_under,min_edge=min_edge,min_ev=min_ev)
         elif market.market=="asian_handicap":
-            if not market.direction_verified:
-                results.append({"market":"asian_handicap","status":"SKIPPED","reason":"handicap direction unverified"}); continue
             if None in (market.odds_home,market.odds_away):
                 results.append({"market":"asian_handicap","status":"SKIPPED","reason":"both handicap odds required"}); continue
             evaluation=evaluate_asian_handicap(sim,market.line,market.odds_home,market.odds_away,min_edge=min_edge,min_ev=min_ev)

@@ -63,7 +63,7 @@ def pregame_four_factor_average(rows: list[dict[str, Any]], team: str, as_of: st
 
 
 def compare_score_regressors(x, y_home, y_away, train_end: int) -> dict[str, Any]:
-    """CBA-specific chronological benchmark; no cross-sport training."""
+    """Compare candidates on one untouched final holdout plus three forward folds."""
     x = np.asarray(x, dtype=float)
     targets = {"home": np.asarray(y_home, dtype=float), "away": np.asarray(y_away, dtype=float)}
     if x.ndim != 2 or not np.isfinite(x).all() or not 30 <= train_end < len(x):
@@ -71,25 +71,67 @@ def compare_score_regressors(x, y_home, y_away, train_end: int) -> dict[str, Any
     if any(y.ndim != 1 or len(y) != len(x) or not np.isfinite(y).all() for y in targets.values()):
         raise ValueError("target arrays must be finite and aligned")
     factories = {
-        "ridge": lambda: Ridge(alpha=12.0),
-        "extra_trees": lambda: ExtraTreesRegressor(n_estimators=300, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=1),
-        "random_forest": lambda: RandomForestRegressor(n_estimators=300, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=1),
+        "ridge": lambda: Ridge(alpha=10.0),
+        "extra_trees": lambda: ExtraTreesRegressor(n_estimators=200, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=1),
+        "random_forest": lambda: RandomForestRegressor(n_estimators=200, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=1),
         "hist_gradient_boosting": lambda: HistGradientBoostingRegressor(max_iter=250, learning_rate=0.05, max_leaf_nodes=15, l2_regularization=2.0, random_state=42),
     }
-    results = {}
+    report = {}
+    predictions = {}
     for name, factory in factories.items():
-        results[name] = {}
+        report[name] = {}
+        predictions[name] = {}
         for side, y in targets.items():
             model = factory()
             model.fit(x[:train_end], y[:train_end])
             pred = model.predict(x[train_end:])
-            results[name][side] = {"mae": float(mean_absolute_error(y[train_end:], pred)),
-                                   "rmse": float(mean_squared_error(y[train_end:], pred) ** 0.5),
-                                   "n_train": int(train_end), "n_test": int(len(y)-train_end)}
-    return {"protocol":"chronological_holdout_no_shuffle","results":results,
-            "promotion_rule":"candidate must beat the CBA baseline on repeated forward folds; score MAE is not ATS/total validation."}
-
-
+            predictions[name][side] = pred
+            report[name][side] = {
+                "mae": float(mean_absolute_error(y[train_end:], pred)),
+                "rmse": float(mean_squared_error(y[train_end:], pred) ** 0.5),
+                "n_train": int(train_end), "n_test": int(len(y) - train_end),
+            }
+    folds = []
+    n = len(x)
+    for fold_id, (train_fraction, test_end_fraction) in enumerate(((0.50,0.60),(0.60,0.70),(0.70,0.80)), start=1):
+        cut, end = int(n*train_fraction), int(n*test_end_fraction)
+        if cut < 30 or end <= cut:
+            continue
+        fold = {"fold":fold_id,"train_end_index":cut,"test_end_index":end,"models":{}}
+        for name, factory in factories.items():
+            fold["models"][name] = {}
+            for side, y in targets.items():
+                model=factory()
+                model.fit(x[:cut],y[:cut])
+                pred=model.predict(x[cut:end])
+                fold["models"][name][side]={
+                    "mae":float(mean_absolute_error(y[cut:end],pred)),
+                    "rmse":float(mean_squared_error(y[cut:end],pred)**0.5),
+                    "n_train":cut,"n_test":end-cut,
+                }
+        folds.append(fold)
+    paired = {}
+    rng = np.random.default_rng(20261219)
+    baseline_name = "hist_gradient_boosting"
+    for name in factories:
+        if name == baseline_name:
+            continue
+        paired[name] = {}
+        for side,y in targets.items():
+            actual=y[train_end:]
+            delta=np.abs(predictions[name][side]-actual)-np.abs(predictions[baseline_name][side]-actual)
+            if len(delta):
+                samples=rng.integers(0,len(delta),size=(1000,len(delta)))
+                means=delta[samples].mean(axis=1)
+                paired[name][side]={
+                    "mean_mae_delta_vs_hist_gradient_boosting":float(delta.mean()),
+                    "bootstrap_95_ci":[float(np.quantile(means,0.025)),float(np.quantile(means,0.975))],
+                    "interpretation":"negative favors candidate; positive favors HistGradientBoosting",
+                }
+    return {"protocol":"chronological_holdout_plus_three_expanding_forward_folds",
+            "results":report,"forward_folds":folds,
+            "paired_bootstrap_final_holdout":paired,
+            "promotion_rule":"candidate must improve both score MAE and RMSE consistently across forward folds and paired uncertainty; score metrics alone do not validate spread/total betting."}
 def build_pregame_score_examples(games):
     """Create score targets and 17 rolling features; identical timestamps are batch-isolated."""
     from collections import defaultdict, deque

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from scripts.run_prediction import run_capture_payload
 from app.train_history import load_cached_games, game_time
+from app.dataset_store import DatasetStore
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,7 +42,11 @@ def test_cba_v11_production_entry_runs_real_history_simulates_and_archives(tmp_p
     assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     assert result["archive_counts"]["predictions"] >= 2
     with sqlite3.connect(database) as db:
-        rows = db.execute("SELECT model_version, simulation_runs, prediction_json FROM predictions").fetchall()
+        rows = db.execute("SELECT prediction_id, model_version, simulation_runs, prediction_json FROM predictions").fetchall()
     assert len(rows) >= 2
-    assert all(row[0].startswith("CBA-V11") and row[1] == 10_000 for row in rows)
-    assert all(json.loads(row[2])["simulation"]["simulation_count"] == 10_000 for row in rows)
+    assert all(row[1].startswith("CBA-V11") and row[2] == 10_000 for row in rows)
+    assert all(json.loads(row[3])["simulation"]["simulation_count"] == 10_000 for row in rows)
+    store = DatasetStore(database)
+    store.settle(rows[0][0], "void", note="V11 end-to-end settlement smoke test")
+    assert store.dataset_counts()["settlements"] == 1
+    assert list((tmp_path / "events" / "settlements").glob("*.json"))

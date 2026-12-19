@@ -20,9 +20,9 @@ def run_capture_payload(
     n_simulations: int = 200_000,
     raw_page_content: str | None = None, code_commit: str | None = None,
 ) -> dict[str, Any]:
-    snapshot = validate_page_snapshot(payload)
-    if snapshot.sport != "cba":
+    if str(payload.get("sport", "")).lower() != "cba":
         raise ValueError("CBA runner rejects non-CBA page captures")
+    snapshot = validate_page_snapshot(payload)
     return run_cba_prediction_from_trained_model(
         payload, historical_games, database_path=database_path,
         model_dir=model_dir, n_simulations=n_simulations,

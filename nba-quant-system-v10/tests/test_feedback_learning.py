@@ -12,3 +12,6 @@ def test_report_shadow_only_and_no_leakage():
 
 def test_missing_line_cannot_be_settled():
     assert settle("spread","AWAY",None,{"home":98,"away":92}) is None
+
+def test_moneyline_feedback_is_settled():
+    assert settle("moneyline","HOME",None,{"home":144,"away":129})=="win"

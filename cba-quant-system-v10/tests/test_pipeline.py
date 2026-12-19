@@ -101,3 +101,38 @@ def test_moneyline_is_simulated_and_archived_as_diagnostic_hold(tmp_path):
     assert ml["selection"] == "NO_BET"
     assert ml["diagnostic_candidate"] in {"HOME", "AWAY", "NO_BET"}
     assert result["archive_counts"]["predictions"] == 3
+
+
+def test_trained_cba_model_is_used_by_live_pipeline(tmp_path):
+    import json
+    import joblib
+    from sklearn.dummy import DummyRegressor
+    from app.pipeline import run_cba_prediction_from_trained_model
+
+    games = []
+    for day in range(1, 8):
+        games.append({
+            "id": day, "datetime": f"2026-12-{day:02d}T12:00:00+08:00",
+            "status": "Final", "home_team": "广东", "visitor_team": "浙江",
+            "home_team_score": 100 + day, "visitor_team_score": 95 + day % 3,
+        })
+    model_dir = tmp_path / "models"
+    model_dir.mkdir()
+    x = [[0.0] * 17, [1.0] * 17]
+    home_model = DummyRegressor(strategy="constant", constant=104).fit(x, [104, 104])
+    away_model = DummyRegressor(strategy="constant", constant=98).fit(x, [98, 98])
+    joblib.dump({"sport":"cba","model_version":"CBA-SCORE-TEST","training_samples":500,
+                 "first_event":"2018-01-01T00:00:00+00:00","last_event":"2026-12-01T00:00:00+00:00",
+                 "home_score_model":home_model,"away_score_model":away_model}, model_dir / "score_model.joblib")
+    (model_dir / "training_metrics.json").write_text(json.dumps({
+        "sport":"cba","final_holdout":{"home_score":{"residual_std":10.0,"rmse":10.5},
+        "away_score":{"residual_std":11.0,"rmse":11.5},"residual_correlation":0.12}
+    }))
+    result = run_cba_prediction_from_trained_model(
+        snapshot(), games, database_path=str(tmp_path / "trained-cba.sqlite"),
+        model_dir=str(model_dir), n_simulations=10_000,
+    )
+    assert result["model_status"] == "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED"
+    assert result["trained_model_audit"]["model_version"] == "CBA-SCORE-TEST"
+    assert result["results"][0]["simulation"]["expected_home_score"] > 0
+    assert result["archive_counts"]["predictions"] == 2

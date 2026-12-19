@@ -13,6 +13,7 @@ import uuid
 from typing import Any
 
 from .decision import evaluate_spread, evaluate_total
+from .recommendation_gate import evaluate_direction
 from .dataset_store import DatasetStore
 from .market_simulation import simulate_markets
 from .page_snapshot import validate_page_snapshot
@@ -119,8 +120,9 @@ def run_cba_prediction(
         candidate = next((s for s in evaluation["sides"] if s["selection"] == selected_key), None)
         # Historical CBA odds/market labels are not yet available for calibration.
         # Archive the score-baseline candidate, but do not issue a betting pick.
-        selection = "NO_BET"
+        selection = selected_key
         selected = candidate
+        gate = evaluate_direction(probability=selected["probability"] if selected else 0.0, decimal_odds=selected["odds"] if selected else None)
         direction_verified = market.direction_verified if market.market == "spread" else None
         decision_reason = (
             "BASELINE_HOLD: CBA score baseline has no historical spread/total odds labels "
@@ -146,7 +148,8 @@ def run_cba_prediction(
             "market_probability": selected["fair_market_probability"] if selected else None,
             "edge": selected["edge"] if selected else None,
             "expected_value": selected["expected_value"] if selected else None,
-            "decision": selection,
+            "decision": "NO_BET",
+            "recommendation_status": gate["status"], "recommendation_gate": gate,
             "decision_reason": decision_reason,
             "diagnostic_candidate": selected_key,
             "simulation_runs": sim["simulation_count"],
@@ -168,8 +171,8 @@ def run_cba_prediction(
             "market_timing": market.timing,
         }
         store.save_prediction(prediction)
-        results.append({"market": market.market, "status": "BASELINE_HOLD",
-                        "prediction_id": prediction_id, "selection": selection,
+        results.append({"market": market.market, "status": "DIRECTIONAL_LEAN_ONLY",
+                        "prediction_id": prediction_id, "selection": selection, "recommendation_status": gate["status"],
                         "diagnostic_candidate": selected_key, "direction_verified": direction_verified, "reason": decision_reason,
                         "line": market.line, "simulation": sim,
                         "evaluation": evaluation})
@@ -201,10 +204,10 @@ def run_cba_prediction(
             "prediction_id": winner_id, "snapshot_id": snapshot.snapshot_id,
             "sport": "cba", "model_name": "CBA-V10-independent",
             "model_version": model_version, "code_commit": code_commit,
-            "market": "moneyline", "selection": "NO_BET", "line": 0.0,
+            "market": "moneyline", "selection": winner_side, "line": 0.0,
             "direction_verified": None, "odds": None, "model_probability": winner_probability,
             "market_probability": None, "edge": None, "expected_value": None,
-            "decision": "NO_BET", "decision_reason": winner_reason,
+            "decision": "NO_BET", "recommendation_status": "DIRECTIONAL_LEAN_ONLY", "decision_reason": winner_reason,
             "simulation_runs": winner_sim["simulation_count"], "random_seed": winner_sim["random_seed"],
             "predicted_at": datetime.now(timezone.utc).isoformat(),
             "home_team": snapshot.home_team, "away_team": snapshot.away_team,
@@ -218,13 +221,13 @@ def run_cba_prediction(
                 "projected_pace": params.projected_pace},
             "market_source_label": "model-derived-no-moneyline-price",
         })
-        results.append({"market": "moneyline", "status": "BASELINE_HOLD",
-            "prediction_id": winner_id, "selection": "NO_BET",
+        results.append({"market": "moneyline", "status": "DIRECTIONAL_LEAN_ONLY",
+            "prediction_id": winner_id, "selection": winner_side, "recommendation_status": "DIRECTIONAL_LEAN_ONLY",
             "diagnostic_candidate": winner_side, "diagnostic_probability": winner_probability,
             "direction_verified": None, "line": 0.0, "simulation": winner_sim,
             "evaluation": winner_eval, "reason": winner_reason})
         winner_prediction = {"selection": winner_side, "probability": winner_probability,
-                             "status": "DIAGNOSTIC_ONLY_NO_MONEYLINE_ODDS"}
+                             "status": "DIRECTIONAL_LEAN_ONLY_NO_MONEYLINE_ODDS"}
     else:
         winner_side = moneyline_result["diagnostic_candidate"]
         winner_probability = next((x["probability"] for x in moneyline_result["evaluation"]["sides"]
@@ -236,7 +239,7 @@ def run_cba_prediction(
         "sport": "cba", "event_id": snapshot.event_id,
         "snapshot_id": snapshot.snapshot_id, "model_version": model_version,
         "database": database_path, "results": results, "winner_prediction": winner_prediction,
-        "model_status": "SCORE_BASELINE_NOT_BETTING_CALIBRATED",
+        "model_status": "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING",
         "archive_counts": store.dataset_counts(),
     }
 

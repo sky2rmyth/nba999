@@ -93,13 +93,16 @@ def build_report(day):
             if computed not in VALID:reason="unsupported_market_or_selection"
             else:
                 s["recomputed"]+=1
-                if recorded in VALID and recorded!=computed:
-                    reason="recorded_settlement_mismatch";s["recorded_mismatch"]+=1
-                else:
-                    labels+=1;s[computed]+=1
-                    if not official:s["unverified"]+=1
-                    else:s["official_result_verified"]+=1
-                    if pick.get("official_decision")=="RECOMMEND" or match.get("official_decision")=="RECOMMEND":s["official_recommend"]+=1
+                mismatch=bool(recorded in VALID and recorded!=computed)
+                if mismatch:
+                    s["recorded_mismatch"]+=1
+                    s["settlement_engine_regression_case"]+=1
+                # The frozen-line recomputation is the canonical label. Preserve and flag
+                # a stale/incorrect recorded settlement instead of discarding a valid label.
+                labels+=1;s[computed]+=1
+                if not official:s["unverified"]+=1
+                else:s["official_result_verified"]+=1
+                if pick.get("official_decision")=="RECOMMEND" or match.get("official_decision")=="RECOMMEND":s["official_recommend"]+=1
         prob=pick.get("diagnostic_probability")
         if prob is not None:s["diagnostic_probability_only"]+=1
         source=match.get("probability_source","")
@@ -109,7 +112,8 @@ def build_report(day):
           "recomputed_settlement":computed,"official_decision":pick.get("official_decision",match.get("official_decision")),
           "probability_source":source or ("diagnostic_only" if prob is not None else "missing"),
           "production_probability_eligible":eligible,"shadow_direction_eligible":bool(computed in VALID and not reason),
-          "exclusion_reason":reason,"result_verified":bool(official and not score_conflict),
+          "exclusion_reason":reason,"recorded_settlement_mismatch":bool(recorded in VALID and computed in VALID and recorded!=computed),
+          "result_verified":bool(official and not score_conflict),
           "result_source":official.get("result_source") if official else None,
           "source_prediction_ids":match.get("source_prediction_ids",[])})
     markets={}

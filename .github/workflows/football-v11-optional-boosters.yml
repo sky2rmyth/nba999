@@ -29,6 +29,8 @@ jobs:
           python -m pip install -r football-quant-system-v10/requirements.txt
           python -m pip install -r football-quant-system-v10/requirements-research.txt
       - name: Run chronological optional booster comparison
+        env:
+          PYTHONPATH: football-quant-system-v10
         run: |
           python football-quant-system-v10/app/run_optional_booster_bakeoff.py \
             --data-dir football-quant-system-v10/data \

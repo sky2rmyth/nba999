@@ -16,7 +16,7 @@ create table if not exists public.cba_hoopsapi_archived_games (
 );
 alter table public.cba_hoopsapi_game_ids enable row level security;
 alter table public.cba_hoopsapi_archived_games enable row level security;
-revoke all on public.cba_hoopsapi_game_ids from anon, authenticated;
+revoke all on public.cba_hoopsapi_game_ids from public, anon, authenticated;
 revoke all on public.cba_hoopsapi_archived_games from anon, authenticated;
 grant all on public.cba_hoopsapi_game_ids to service_role;
 grant all on public.cba_hoopsapi_archived_games to service_role;

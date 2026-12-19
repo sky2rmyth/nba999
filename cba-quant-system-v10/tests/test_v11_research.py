@@ -100,3 +100,17 @@ def test_v11_ridge_score_fitter_uses_paired_validation_residuals():
     assert hs>=5 and aws>=5
     assert residuals.shape==(50,2)
     assert metrics["feature_count"]==20
+
+def test_optional_xgboost_lightgbm_bakeoff_reports_availability_without_promotion():
+    from app.v11_research import compare_optional_boosters
+    import numpy as np
+    rng = np.random.default_rng(29)
+    x = rng.normal(size=(120, 5))
+    home = 110 + 2*x[:, 0] + rng.normal(0, 3, 120)
+    away = 108 + 1.5*x[:, 1] + rng.normal(0, 3, 120)
+    report = compare_optional_boosters(x, home, away, train_end=90)
+    assert report["protocol"] == "chronological_holdout_only_optional_candidate_check"
+    assert report["test_rows"] == 30
+    assert "ridge_reference" in report["candidates"]
+    assert report["promotion_status"].startswith("NOT_PROMOTED")
+    assert set(report["unavailable"]).issubset({"xgboost", "lightgbm"})

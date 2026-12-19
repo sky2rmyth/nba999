@@ -1,4 +1,4 @@
-"""Execute one validated CBA V10 page capture with the trained CBA-only model."""
+"""Execute one validated CBA V11 Ridge+Elo page capture through the isolated pipeline."""
 from __future__ import annotations
 
 import argparse
@@ -8,7 +8,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from app.pipeline import run_cba_prediction_from_trained_model
+from app.pipeline import run_cba_prediction_from_history_v11
 from app.train_history import fetch_games, load_cached_games
 from app.page_snapshot import validate_page_snapshot
 
@@ -47,10 +47,10 @@ def run_capture_payload(
     if existing:
         return {"sport": "cba", "snapshot_id": snapshot.snapshot_id,
                 "status": "ALREADY_ARCHIVED", "existing_prediction_ids": existing}
-    return run_cba_prediction_from_trained_model(
+    return run_cba_prediction_from_history_v11(
         payload, historical_games, database_path=database_path,
-        model_dir=model_dir, n_simulations=n_simulations,
-        raw_page_content=raw_page_content, code_commit=code_commit,
+        n_simulations=n_simulations, raw_page_content=raw_page_content,
+        code_commit=code_commit,
     )
 
 
@@ -62,7 +62,7 @@ def main() -> None:
     parser.add_argument("--request-delay", type=float, default=0.25)
     parser.add_argument("--simulations", type=int, default=200_000)
     parser.add_argument("--database", default=str(ROOT / "data" / "prediction-archive.sqlite3"))
-    parser.add_argument("--model-dir", default=str(ROOT / "models"))
+    
     args = parser.parse_args()
 
     capture_path = (ROOT / args.capture).resolve()
@@ -78,7 +78,7 @@ def main() -> None:
     games = (load_cached_games(cache_path, "cba") if cache_path.exists()
              else fetch_games("cba", args.first_season, args.last_season, args.request_delay))
     result = run_capture_payload(
-        payload, games, database_path=args.database, model_dir=args.model_dir,
+        payload, games, database_path=args.database,
         n_simulations=args.simulations,
         raw_page_content=payload.get("raw_excerpt"),
         code_commit=os.getenv("CODE_COMMIT"),

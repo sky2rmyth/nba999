@@ -1,7 +1,7 @@
-"""CBA V10 historical settlement, chronological validation and scorecard metrics.
+"""CBA V10 frozen-line settlement and chronological evaluation helpers.
 
-Metrics are calculated only from supplied, settled records. This module does not
-fetch or fabricate historical games, closing lines, or missing labels.
+Quarter-point Asian lines are split into two equal half-stakes. Returned statuses
+are win/loss/push/half_win/half_loss; no later market line is used.
 """
 from __future__ import annotations
 
@@ -13,10 +13,38 @@ from typing import Any, Iterable
 VALID_SELECTIONS = {"HOME", "AWAY", "OVER", "UNDER", "NO_BET"}
 
 
+def _split_quarter_line(line: float, tolerance: float = 1e-9) -> tuple[float, ...]:
+    doubled = float(line) * 2.0
+    if abs(doubled - round(doubled)) <= tolerance:
+        return (float(line),)
+    if abs(float(line) * 4.0 - round(float(line) * 4.0)) > tolerance:
+        raise ValueError("line must use 0.25-point increments")
+    lower = math.floor(doubled) / 2.0
+    upper = math.ceil(doubled) / 2.0
+    return (lower, upper)
+
+
+def _combine_half_stakes(outcomes: list[str]) -> str:
+    if all(x == "win" for x in outcomes):
+        return "win"
+    if all(x == "loss" for x in outcomes):
+        return "loss"
+    if all(x == "push" for x in outcomes):
+        return "push"
+    if "win" in outcomes and "push" in outcomes and "loss" not in outcomes:
+        return "half_win"
+    if "loss" in outcomes and "push" in outcomes and "win" not in outcomes:
+        return "half_loss"
+    # A split line cannot legitimately produce a full win and full loss at once.
+    if "win" in outcomes and "loss" in outcomes:
+        return "push"
+    return "push"
+
+
 def settle_prediction(market: str, selection: str, line: float,
                       home_score: float, away_score: float,
                       tolerance: float = 1e-9) -> str:
-    """Settle using the frozen prediction line, never a later market line."""
+    """Settle against the frozen line; line is normalized home handicap for spread."""
     if market not in {"spread", "total"}:
         raise ValueError("only spread and total settlement are supported")
     if selection not in VALID_SELECTIONS:
@@ -26,17 +54,23 @@ def settle_prediction(market: str, selection: str, line: float,
     allowed = {"spread": {"HOME", "AWAY"}, "total": {"OVER", "UNDER"}}
     if selection not in allowed[market]:
         raise ValueError("selection does not belong to the specified market")
-    if market == "spread":
-        home_margin_with_line = home_score + line - away_score
-        if abs(home_margin_with_line) <= tolerance:
-            return "push"
-        home_wins = home_margin_with_line > 0
-        return "win" if (home_wins == (selection == "HOME")) else "loss"
-    total = home_score + away_score
-    if abs(total - line) <= tolerance:
-        return "push"
-    over_wins = total > line
-    return "win" if (over_wins == (selection == "OVER")) else "loss"
+
+    outcomes: list[str] = []
+    for part in _split_quarter_line(float(line), tolerance):
+        if market == "spread":
+            value = float(home_score) + part - float(away_score)
+            home_wins = value > tolerance
+            away_wins = value < -tolerance
+            outcome = "push" if not home_wins and not away_wins else (
+                "win" if (home_wins == (selection == "HOME")) else "loss"
+            )
+        else:
+            total = float(home_score) + float(away_score)
+            outcome = "push" if abs(total - part) <= tolerance else (
+                "win" if ((total > part) == (selection == "OVER")) else "loss"
+            )
+        outcomes.append(outcome)
+    return _combine_half_stakes(outcomes)
 
 
 def _parse_time(value: str) -> datetime:
@@ -71,59 +105,58 @@ def _max_drawdown(returns: list[float]) -> float:
 
 
 def evaluate_records(records: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    """Evaluate records with prediction, settlement and optional closing_line.
-
-    Each record contains prediction fields plus settlement_status and scores.
-    For calibration, pushes are excluded and probabilities are conditioned on
-    no-push outcomes. ROI is unit-stake flat betting at the captured decimal odds.
-    CLV is reported only where a comparable closing line is explicitly supplied.
-    """
+    """Evaluate frozen-line records; quarter-line profits use half-stake settlement."""
     rows = list(records)
-    settled = [r for r in rows if r.get("settlement_status") in {"win", "loss", "push"}]
+    valid = {"win", "loss", "push", "half_win", "half_loss"}
+    settled = [r for r in rows if r.get("settlement_status") in valid]
     bets = [r for r in settled if r.get("selection") in {"HOME", "AWAY", "OVER", "UNDER"}
-            and r.get("odds") is not None and r["settlement_status"] != "push"]
-    wins = sum(r["settlement_status"] == "win" for r in bets)
-    losses = sum(r["settlement_status"] == "loss" for r in bets)
-    returns = []
-    brier, logloss = [], []
-    clv_values = []
+            and r.get("odds") is not None]
+    returns: list[float] = []
+    brier: list[float] = []
+    logloss: list[float] = []
+    clv_values: list[float] = []
     for r in bets:
-        won = r["settlement_status"] == "win"
-        returns.append(float(r["odds"]) - 1.0 if won else -1.0)
+        status = r["settlement_status"]
+        odds = float(r["odds"])
+        profit = (odds - 1.0 if status == "win" else
+                  (odds - 1.0) / 2.0 if status == "half_win" else
+                  -0.5 if status == "half_loss" else
+                  -1.0 if status == "loss" else 0.0)
+        returns.append(profit)
         p = r.get("conditional_probability")
-        if p is not None:
+        if p is not None and status in {"win", "loss"}:
             p = min(max(float(p), 1e-12), 1-1e-12)
-            y = 1.0 if won else 0.0
+            y = 1.0 if status == "win" else 0.0
             brier.append((p-y)**2)
             logloss.append(-(y*math.log(p)+(1-y)*math.log(1-p)))
-    # CLV is independent of match outcome, so include pushes as well as wins/losses.
     for r in settled:
         if r.get("selection") not in {"HOME", "AWAY", "OVER", "UNDER"}:
             continue
         close = r.get("closing_line")
-        if close is not None:
-            market, selection, entry = r["market"], r["selection"], float(r["line"])
-            close = float(close)
-            if market == "spread":
-                clv_values.append((entry-close) if selection == "HOME" else (close-entry))
-            elif market == "total":
-                clv_values.append((close-entry) if selection == "OVER" else (entry-close))
+        if close is None:
+            continue
+        market, selection, entry = r["market"], r["selection"], float(r["line"])
+        close = float(close)
+        if market == "spread":
+            clv_values.append((entry-close) if selection == "HOME" else (close-entry))
+        elif market == "total":
+            clv_values.append((close-entry) if selection == "OVER" else (entry-close))
+    wins = sum(r["settlement_status"] in {"win", "half_win"} for r in bets)
+    losses = sum(r["settlement_status"] in {"loss", "half_loss"} for r in bets)
     net_units = sum(returns)
     return {
-        "record_count": len(rows),
-        "settled_count": len(settled),
-        "bet_count": len(bets),
-        "wins": wins,
-        "losses": losses,
-        "pushes": sum(r["settlement_status"] == "push" for r in settled),
-        "win_rate": wins / len(bets) if bets else None,
-        "net_units": net_units,
-        "roi": net_units / len(bets) if bets else None,
+        "record_count": len(rows), "settled_count": len(settled), "bet_count": len(bets),
+        "wins": wins, "losses": losses,
+        "pushes": sum(r["settlement_status"] == "push" for r in bets),
+        "half_wins": sum(r["settlement_status"] == "half_win" for r in bets),
+        "half_losses": sum(r["settlement_status"] == "half_loss" for r in bets),
+        "win_rate": wins / (wins + losses) if wins + losses else None,
+        "net_units": net_units, "roi": net_units / len(bets) if bets else None,
         "max_drawdown": _max_drawdown(returns) if returns else None,
         "brier_score": sum(brier)/len(brier) if brier else None,
         "log_loss": sum(logloss)/len(logloss) if logloss else None,
         "calibration_sample_count": len(brier),
         "clv_mean_points": sum(clv_values)/len(clv_values) if clv_values else None,
         "clv_sample_count": len(clv_values),
-        "note": "ROI assumes flat one-unit stakes; CLV uses only supplied comparable closing lines.",
+        "note": "ROI uses unit stakes; quarter lines split stakes evenly; calibration excludes split outcomes.",
     }

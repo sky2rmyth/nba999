@@ -45,7 +45,11 @@ Automatic page-capture prediction is restricted to new files placed under the sp
 - CBA: `cba-quant-system-v10/data/page-captures/inbox/*.json`
 - Football: `football-quant-system-v10/data/page-captures/inbox/*.json`
 
-Existing page-capture history is retained but is not automatically replayed when the integration branch is first created. Manual workflow dispatch remains available for an explicitly selected capture path. This prevents old snapshots, smoke fixtures, and incomplete historical captures from being mistaken for new prediction requests.
+Existing page-capture history is retained but is never automatically replayed. Only new JSON captures placed in the sport-specific inbox trigger automatic prediction. Manual workflow dispatch remains available for an explicitly selected capture path. This prevents old snapshots, smoke fixtures, and incomplete historical captures from being mistaken for new prediction requests.
+
+## Frozen branch policy
+
+The superseded `v10/nba-independent`, `v10/cba-independent`, `v10/football-independent`, `v11/nba-experiments`, `v11/cba-experiments`, `v11/football-experiments`, and `v11/integrated` branches are retained only as rollback/history snapshots. Their root GitHub Actions workflows have been disabled or removed; no active workflow on `main` checks them out or writes archives to them. All new captures, predictions, market-ledger updates, settlements, and research jobs target `main`.
 
 ## Legacy isolation
 
@@ -53,4 +57,4 @@ The pre-V11 Supabase-era NBA package and its manual/scheduled workflows are move
 
 ## Cleanup policy
 
-Historical records, snapshots, settlement ledgers, and model artifacts are retained. Legacy branches and old V10 directories are not deleted until a verified replacement and archive-integrity check exist. Duplicate shared workflow names are not copied into this branch; the sport-specific workflows above are canonical.
+Historical records, snapshots, settlement ledgers, and model artifacts are retained. The legacy NBA V1 source is preserved under `archive/`; the six superseded V10/V11 sport branches are disabled and retained as rollback references. Branch refs themselves remain present, but active execution is consolidated on `main`. Duplicate shared workflow names are not used; the sport-specific workflows above are canonical.

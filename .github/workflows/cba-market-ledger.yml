@@ -24,17 +24,19 @@ jobs:
           ref: v10/cba-independent
           fetch-depth: 0
       - name: Sync latest branch state
-        run: git pull --ff-only origin v10/cba
+        run: git pull --ff-only origin v10/cba-independent
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Import all page captures idempotently
+      - name: Import all CBA page captures idempotently
         working-directory: cba-quant-system-v10
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do
-            python scripts/import_capture_to_ledger.py "$file"
-          done < <(find data/page-captures -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+          if [ -d data/page-captures ]; then
+            while IFS= read -r -d '' file; do
+              python scripts/import_capture_to_ledger.py "$file"
+            done < <(find data/page-captures -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+          fi
       - name: Commit ledger changes
         run: |
           set -euo pipefail
@@ -46,5 +48,5 @@ jobs:
             exit 0
           fi
           git commit -m "Append CBA page captures to market history ledger"
-          git pull --rebase origin v10/cba
+          git pull --rebase origin v10/cba-independent
           git push origin HEAD:v10/cba-independent

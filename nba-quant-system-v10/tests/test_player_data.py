@@ -12,7 +12,7 @@ def test_normalize_nba_team_boxscores_computes_four_factors():
     rows = normalize_team_pair(game)
     assert len(rows) == 2
     assert rows[0]["efg_pct"] == pytest.approx(0.5411764706)
-    assert rows[0]["orb_pct"] == pytest.approx(10 / 38)
+    assert rows[0]["orb_pct"] == pytest.approx(10 / 39)
     assert rows[0]["opp_drb"] == 29
     assert rows[1]["opp_drb"] == 30
 

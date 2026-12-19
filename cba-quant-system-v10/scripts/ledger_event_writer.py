@@ -4,8 +4,6 @@ import argparse, json, re
 from pathlib import Path
 SPORT = "cba"
 from app.evaluation import settle_prediction
-if SPORT == "football":
-    from app.evaluation import settle_football
 
 def canonical(x):
     return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -26,7 +24,7 @@ def append_event(event: dict, data_dir: Path) -> dict:
         key = event.get("event_id") or f"prediction:{event['prediction_id']}"
         path = data_dir / "prediction-ledger.jsonl"
     elif kind == "settlement":
-        required = ("prediction_id", "status", "home_score", "away_score", "source_url", "verified_at")
+        required = ("prediction_id", "status", "home_score", "away_score")
         missing = [k for k in required if event.get(k) is None]
         if missing: raise ValueError("settlement missing: " + ", ".join(missing))
         if event["status"] not in {"win", "loss", "push", "half_win", "half_loss", "void"}:

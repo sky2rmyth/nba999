@@ -1,96 +1,14 @@
-{"game_id": 27306, "date": "2015-12-10T00:30:00+00:00", "home_team": "Toronto Raptors", "away_team": "San Antonio Spurs", "home_score": 97.0, "away_score": 94.0, "season": 2015, "season_type": null}
-{"game_id": 31621, "date": "2015-12-10T00:30:00+00:00", "home_team": "Detroit Pistons", "away_team": "Memphis Grizzlies", "home_score": 92.0, "away_score": 93.0, "season": 2015, "season_type": null}
-{"game_id": 27402, "date": "2015-12-10T01:00:00+00:00", "home_team": "Milwaukee Bucks", "away_team": "LA Clippers", "home_score": 95.0, "away_score": 109.0, "season": 2015, "season_type": null}
-{"game_id": 29438, "date": "2015-12-10T02:00:00+00:00", "home_team": "Phoenix Suns", "away_team": "Orlando Magic", "home_score": 107.0, "away_score": 104.0, "season": 2015, "season_type": null}
-{"game_id": 32746, "date": "2015-12-11T03:30:00+00:00", "home_team": "Sacramento Kings", "away_team": "New York Knicks", "home_score": 99.0, "away_score": 97.0, "season": 2015, "season_type": null}
-{"game_id": 32442, "date": "2015-12-12T00:00:00+00:00", "home_team": "Philadelphia 76ers", "away_team": "Detroit Pistons", "home_score": 95.0, "away_score": 107.0, "season": 2015, "season_type": null}
-{"game_id": 29439, "date": "2015-12-12T00:30:00+00:00", "home_team": "Toronto Raptors", "away_team": "Milwaukee Bucks", "home_score": 90.0, "away_score": 83.0, "season": 2015, "season_type": null}
-{"game_id": 32582, "date": "2015-12-12T00:30:00+00:00", "home_team": "Boston Celtics", "away_team": "Golden State Warriors", "home_score": 119.0, "away_score": 124.0, "season": 2015, "season_type": null}
-{"game_id": 27307, "date": "2015-12-12T01:00:00+00:00", "home_team": "New Orleans Pelicans", "away_team": "Washington Wizards", "home_score": 107.0, "away_score": 105.0, "season": 2015, "season_type": null}
-{"game_id": 27403, "date": "2015-12-12T01:00:00+00:00", "home_team": "Memphis Grizzlies", "away_team": "Charlotte Hornets", "home_score": 99.0, "away_score": 123.0, "season": 2015, "season_type": null}
-{"game_id": 29067, "date": "2015-12-12T02:00:00+00:00", "home_team": "Utah Jazz", "away_team": "Oklahoma City Thunder", "home_score": 90.0, "away_score": 94.0, "season": 2015, "season_type": null}
-{"game_id": 32015, "date": "2015-12-12T02:00:00+00:00", "home_team": "Denver Nuggets", "away_team": "Minnesota Timberwolves", "home_score": 111.0, "away_score": 108.0, "season": 2015, "season_type": null}
-{"game_id": 27544, "date": "2015-12-12T02:30:00+00:00", "home_team": "Phoenix Suns", "away_team": "Portland Trail Blazers", "home_score": 96.0, "away_score": 106.0, "season": 2015, "season_type": null}
-{"game_id": 32191, "date": "2015-12-12T02:30:00+00:00", "home_team": "San Antonio Spurs", "away_team": "Los Angeles Lakers", "home_score": 109.0, "away_score": 87.0, "season": 2015, "season_type": null}
-{"game_id": 27545, "date": "2015-12-12T22:00:00+00:00", "home_team": "Brooklyn Nets", "away_team": "LA Clippers", "home_score": 100.0, "away_score": 105.0, "season": 2015, "season_type": null}
-{"game_id": 32016, "date": "2015-12-13T00:00:00+00:00", "home_team": "Charlotte Hornets", "away_team": "Boston Celtics", "home_score": 93.0, "away_score": 98.0, "season": 2015, "season_type": null}
-{"game_id": 31624, "date": "2015-12-13T00:30:00+00:00", "home_team": "Detroit Pistons", "away_team": "Indiana Pacers", "home_score": 118.0, "away_score": 96.0, "season": 2015, "season_type": null}
-{"game_id": 27404, "date": "2015-12-13T01:00:00+00:00", "home_team": "Houston Rockets", "away_team": "Los Angeles Lakers", "home_score": 126.0, "away_score": 97.0, "season": 2015, "season_type": null}
-{"game_id": 32192, "date": "2015-12-13T01:00:00+00:00", "home_team": "Atlanta Hawks", "away_team": "San Antonio Spurs", "home_score": 78.0, "away_score": 103.0, "season": 2015, "season_type": null}
-{"game_id": 29068, "date": "2015-12-13T01:30:00+00:00", "home_team": "Dallas Mavericks", "away_team": "Washington Wizards", "home_score": 111.0, "away_score": 114.0, "season": 2015, "season_type": null}
-{"game_id": 32443, "date": "2015-12-13T01:30:00+00:00", "home_team": "Milwaukee Bucks", "away_team": "Golden State Warriors", "home_score": 108.0, "away_score": 95.0, "season": 2015, "season_type": null}
-{"game_id": 27308, "date": "2015-12-13T03:00:00+00:00", "home_team": "Portland Trail Blazers", "away_team": "New York Knicks", "home_score": 110.0, "away_score": 112.0, "season": 2015, "season_type": null}
-{"game_id": 32444, "date": "2015-12-13T20:30:00+00:00", "home_team": "Phoenix Suns", "away_team": "Minnesota Timberwolves", "home_score": 108.0, "away_score": 101.0, "season": 2015, "season_type": null}
-{"game_id": 27309, "date": "2015-12-13T23:00:00+00:00", "home_team": "Toronto Raptors", "away_team": "Philadelphia 76ers", "home_score": 96.0, "away_score": 76.0, "season": 2015, "season_type": null}
-{"game_id": 32193, "date": "2015-12-13T23:00:00+00:00", "home_team": "Miami Heat", "away_team": "Memphis Grizzlies", "home_score": 100.0, "away_score": 97.0, "season": 2015, "season_type": null}
-{"game_id": 31625, "date": "2015-12-14T00:00:00+00:00", "home_team": "Oklahoma City Thunder", "away_team": "Utah Jazz", "home_score": 104.0, "away_score": 98.0, "season": 2015, "season_type": null}
-{"game_id": 32445, "date": "2015-12-15T00:00:00+00:00", "home_team": "Indiana Pacers", "away_team": "Toronto Raptors", "home_score": 106.0, "away_score": 90.0, "season": 2015, "season_type": null}
-{"game_id": 27310, "date": "2015-12-15T00:30:00+00:00", "home_team": "Detroit Pistons", "away_team": "LA Clippers", "home_score": 103.0, "away_score": 105.0, "season": 2015, "season_type": null}
-{"game_id": 31626, "date": "2015-12-15T00:30:00+00:00", "home_team": "Brooklyn Nets", "away_team": "Orlando Magic", "home_score": 82.0, "away_score": 105.0, "season": 2015, "season_type": null}
-{"game_id": 29069, "date": "2015-12-15T01:00:00+00:00", "home_team": "Chicago Bulls", "away_team": "Philadelphia 76ers", "home_score": 115.0, "away_score": 96.0, "season": 2015, "season_type": null}
-{"game_id": 32194, "date": "2015-12-15T01:00:00+00:00", "home_team": "Atlanta Hawks", "away_team": "Miami Heat", "home_score": 88.0, "away_score": 100.0, "season": 2015, "season_type": null}
-{"game_id": 32584, "date": "2015-12-15T01:00:00+00:00", "home_team": "Memphis Grizzlies", "away_team": "Washington Wizards", "home_score": 112.0, "away_score": 95.0, "season": 2015, "season_type": null}
-{"game_id": 27405, "date": "2015-12-15T01:30:00+00:00", "home_team": "Dallas Mavericks", "away_team": "Phoenix Suns", "home_score": 104.0, "away_score": 94.0, "season": 2015, "season_type": null}
-{"game_id": 27546, "date": "2015-12-15T01:30:00+00:00", "home_team": "San Antonio Spurs", "away_team": "Utah Jazz", "home_score": 118.0, "away_score": 81.0, "season": 2015, "season_type": null}
-{"game_id": 32017, "date": "2015-12-15T02:00:00+00:00", "home_team": "Denver Nuggets", "away_team": "Houston Rockets", "home_score": 114.0, "away_score": 108.0, "season": 2015, "season_type": null}
-{"game_id": 29440, "date": "2015-12-15T03:00:00+00:00", "home_team": "Portland Trail Blazers", "away_team": "New Orleans Pelicans", "home_score": 105.0, "away_score": 101.0, "season": 2015, "season_type": null}
-{"game_id": 32585, "date": "2015-12-16T01:00:00+00:00", "home_team": "Minnesota Timberwolves", "away_team": "Denver Nuggets", "home_score": 100.0, "away_score": 112.0, "season": 2015, "season_type": null}
-{"game_id": 27690, "date": "2015-12-16T03:00:00+00:00", "home_team": "Sacramento Kings", "away_team": "Houston Rockets", "home_score": 107.0, "away_score": 97.0, "season": 2015, "season_type": null}
-{"game_id": 27406, "date": "2015-12-16T03:30:00+00:00", "home_team": "Los Angeles Lakers", "away_team": "Milwaukee Bucks", "home_score": 113.0, "away_score": 95.0, "season": 2015, "season_type": null}
-{"game_id": 27407, "date": "2015-12-17T00:00:00+00:00", "home_team": "Indiana Pacers", "away_team": "Dallas Mavericks", "home_score": 107.0, "away_score": 81.0, "season": 2015, "season_type": null}
-{"game_id": 27691, "date": "2015-12-17T00:00:00+00:00", "home_team": "Orlando Magic", "away_team": "Charlotte Hornets", "home_score": 113.0, "away_score": 98.0, "season": 2015, "season_type": null}
-{"game_id": 29441, "date": "2015-12-17T00:30:00+00:00", "home_team": "New York Knicks", "away_team": "Minnesota Timberwolves", "home_score": 107.0, "away_score": 102.0, "season": 2015, "season_type": null}
-{"game_id": 32019, "date": "2015-12-17T00:30:00+00:00", "home_team": "Brooklyn Nets", "away_team": "Miami Heat", "home_score": 98.0, "away_score": 104.0, "season": 2015, "season_type": null}
-{"game_id": 32586, "date": "2015-12-17T00:30:00+00:00", "home_team": "Detroit Pistons", "away_team": "Boston Celtics", "home_score": 119.0, "away_score": 116.0, "season": 2015, "season_type": null}
-{"game_id": 27547, "date": "2015-12-17T01:00:00+00:00", "home_team": "Chicago Bulls", "away_team": "Memphis Grizzlies", "home_score": 98.0, "away_score": 85.0, "season": 2015, "season_type": null}
-{"game_id": 32195, "date": "2015-12-17T01:00:00+00:00", "home_team": "Atlanta Hawks", "away_team": "Philadelphia 76ers", "home_score": 127.0, "away_score": 106.0, "season": 2015, "season_type": null}
-{"game_id": 32446, "date": "2015-12-17T01:00:00+00:00", "home_team": "Oklahoma City Thunder", "away_team": "Portland Trail Blazers", "home_score": 106.0, "away_score": 90.0, "season": 2015, "season_type": null}
-{"game_id": 29070, "date": "2015-12-17T01:30:00+00:00", "home_team": "San Antonio Spurs", "away_team": "Washington Wizards", "home_score": 114.0, "away_score": 95.0, "season": 2015, "season_type": null}
-{"game_id": 31627, "date": "2015-12-17T02:00:00+00:00", "home_team": "Utah Jazz", "away_team": "New Orleans Pelicans", "home_score": 94.0, "away_score": 104.0, "season": 2015, "season_type": null}
-{"game_id": 27408, "date": "2015-12-17T03:30:00+00:00", "home_team": "Golden State Warriors", "away_team": "Phoenix Suns", "home_score": 128.0, "away_score": 103.0, "season": 2015, "season_type": null}
-{"game_id": 27692, "date": "2015-12-17T03:30:00+00:00", "home_team": "LA Clippers", "away_team": "Milwaukee Bucks", "home_score": 103.0, "away_score": 90.0, "season": 2015, "season_type": null}
-{"game_id": 27693, "date": "2015-12-18T00:00:00+00:00", "home_team": "Charlotte Hornets", "away_team": "Toronto Raptors", "home_score": 109.0, "away_score": 99.0, "season": 2015, "season_type": null}
-{"game_id": 27409, "date": "2015-12-18T01:00:00+00:00", "home_team": "Cleveland Cavaliers", "away_team": "Oklahoma City Thunder", "home_score": 104.0, "away_score": 100.0, "season": 2015, "season_type": null}
-{"game_id": 29442, "date": "2015-12-18T03:30:00+00:00", "home_team": "Los Angeles Lakers", "away_team": "Houston Rockets", "home_score": 87.0, "away_score": 107.0, "season": 2015, "season_type": null}
-{"game_id": 27410, "date": "2015-12-19T00:00:00+00:00", "home_team": "Orlando Magic", "away_team": "Portland Trail Blazers", "home_score": 102.0, "away_score": 94.0, "season": 2015, "season_type": null}
-{"game_id": 27694, "date": "2015-12-19T00:00:00+00:00", "home_team": "Philadelphia 76ers", "away_team": "New York Knicks", "home_score": 97.0, "away_score": 107.0, "season": 2015, "season_type": null}
-{"game_id": 29443, "date": "2015-12-19T00:00:00+00:00", "home_team": "Indiana Pacers", "away_team": "Brooklyn Nets", "home_score": 104.0, "away_score": 97.0, "season": 2015, "season_type": null}
-{"game_id": 27548, "date": "2015-12-19T00:30:00+00:00", "home_team": "Boston Celtics", "away_team": "Atlanta Hawks", "home_score": 101.0, "away_score": 109.0, "season": 2015, "season_type": null}
-{"game_id": 29071, "date": "2015-12-19T01:00:00+00:00", "home_team": "Miami Heat", "away_team": "Toronto Raptors", "home_score": 94.0, "away_score": 108.0, "season": 2015, "season_type": null}
-{"game_id": 32020, "date": "2015-12-19T01:00:00+00:00", "home_team": "Minnesota Timberwolves", "away_team": "Sacramento Kings", "home_score": 99.0, "away_score": 95.0, "season": 2015, "season_type": null}
-{"game_id": 32196, "date": "2015-12-19T01:00:00+00:00", "home_team": "San Antonio Spurs", "away_team": "LA Clippers", "home_score": 115.0, "away_score": 107.0, "season": 2015, "season_type": null}
-{"game_id": 32587, "date": "2015-12-19T01:00:00+00:00", "home_team": "Chicago Bulls", "away_team": "Detroit Pistons", "home_score": 127.0, "away_score": 127.0, "season": 2015, "season_type": null}
-{"game_id": 31628, "date": "2015-12-19T01:30:00+00:00", "home_team": "Dallas Mavericks", "away_team": "Memphis Grizzlies", "home_score": 97.0, "away_score": 88.0, "season": 2015, "season_type": null}
-{"game_id": 32447, "date": "2015-12-19T02:00:00+00:00", "home_team": "Utah Jazz", "away_team": "Denver Nuggets", "home_score": 97.0, "away_score": 88.0, "season": 2015, "season_type": null}
-{"game_id": 27411, "date": "2015-12-19T03:30:00+00:00", "home_team": "Phoenix Suns", "away_team": "New Orleans Pelicans", "home_score": 104.0, "away_score": 88.0, "season": 2015, "season_type": null}
-{"game_id": 31629, "date": "2015-12-19T03:30:00+00:00", "home_team": "Golden State Warriors", "away_team": "Milwaukee Bucks", "home_score": 121.0, "away_score": 112.0, "season": 2015, "season_type": null}
-{"game_id": 31630, "date": "2015-12-19T22:00:00+00:00", "home_team": "Oklahoma City Thunder", "away_team": "Los Angeles Lakers", "home_score": 118.0, "away_score": 78.0, "season": 2015, "season_type": null}
-{"game_id": 27412, "date": "2015-12-20T00:00:00+00:00", "home_team": "Washington Wizards", "away_team": "Charlotte Hornets", "home_score": 109.0, "away_score": 101.0, "season": 2015, "season_type": null}
-{"game_id": 27695, "date": "2015-12-20T00:30:00+00:00", "home_team": "New York Knicks", "away_team": "Chicago Bulls", "home_score": 107.0, "away_score": 91.0, "season": 2015, "season_type": null}
-{"game_id": 29072, "date": "2015-12-20T01:00:00+00:00", "home_team": "Memphis Grizzlies", "away_team": "Indiana Pacers", "home_score": 96.0, "away_score": 84.0, "season": 2015, "season_type": null}
-{"game_id": 29444, "date": "2015-12-20T01:00:00+00:00", "home_team": "Houston Rockets", "away_team": "LA Clippers", "home_score": 107.0, "away_score": 97.0, "season": 2015, "season_type": null}
-{"game_id": 27696, "date": "2015-12-20T18:00:00+00:00", "home_team": "Miami Heat", "away_team": "Portland Trail Blazers", "home_score": 116.0, "away_score": 109.0, "season": 2015, "season_type": null}
-{"game_id": 29445, "date": "2015-12-20T18:00:00+00:00", "home_team": "Brooklyn Nets", "away_team": "Minnesota Timberwolves", "home_score": 85.0, "away_score": 100.0, "season": 2015, "season_type": null}
-{"game_id": 29073, "date": "2015-12-20T20:30:00+00:00", "home_team": "Cleveland Cavaliers", "away_team": "Philadelphia 76ers", "home_score": 108.0, "away_score": 86.0, "season": 2015, "season_type": null}
 {"game_id": 31631, "date": "2015-12-20T22:00:00+00:00", "home_team": "Phoenix Suns", "away_team": "Milwaukee Bucks", "home_score": 95.0, "away_score": 101.0, "season": 2015, "season_type": null}
-{"game_id": 27413, "date": "2015-12-20T23:00:00+00:00", "home_team": "Orlando Magic", "away_team": "Atlanta Hawks", "home_score": 100.0, "away_score": 103.0, "season": 2015, "season_type": null}
-{"game_id": 32197, "date": "2015-12-20T23:00:00+00:00", "home_team": "Toronto Raptors", "away_team": "Sacramento Kings", "home_score": 94.0, "away_score": 104.0, "season": 2015, "season_type": null}
-{"game_id": 32588, "date": "2015-12-21T01:00:00+00:00", "home_team": "Denver Nuggets", "away_team": "New Orleans Pelicans", "home_score": 125.0, "away_score": 130.0, "season": 2015, "season_type": null}
-{"game_id": 31632, "date": "2015-12-22T00:00:00+00:00", "home_team": "Washington Wizards", "away_team": "Sacramento Kings", "home_score": 113.0, "away_score": 99.0, "season": 2015, "season_type": null}
-{"game_id": 27414, "date": "2015-12-22T00:30:00+00:00", "home_team": "Boston Celtics", "away_team": "Minnesota Timberwolves", "home_score": 113.0, "away_score": 99.0, "season": 2015, "season_type": null}
 {"game_id": 29074, "date": "2015-12-22T00:30:00+00:00", "home_team": "New York Knicks", "away_team": "Orlando Magic", "home_score": 99.0, "away_score": 107.0, "season": 2015, "season_type": null}
 {"game_id": 29446, "date": "2015-12-22T01:00:00+00:00", "home_team": "Atlanta Hawks", "away_team": "Portland Trail Blazers", "home_score": 106.0, "away_score": 97.0, "season": 2015, "season_type": null}
 {"game_id": 32198, "date": "2015-12-22T01:00:00+00:00", "home_team": "Houston Rockets", "away_team": "Charlotte Hornets", "home_score": 102.0, "away_score": 95.0, "season": 2015, "season_type": null}
-{"game_id": 32589, "date": "2015-12-22T01:00:00+00:00", "home_team": "Chicago Bulls", "away_team": "Brooklyn Nets", "home_score": 102.0, "away_score": 105.0, "season": 2015, "season_type": null}
 {"game_id": 27697, "date": "2015-12-22T01:30:00+00:00", "home_team": "San Antonio Spurs", "away_team": "Indiana Pacers", "home_score": 106.0, "away_score": 92.0, "season": 2015, "season_type": null}
 {"game_id": 32448, "date": "2015-12-22T02:00:00+00:00", "home_team": "Utah Jazz", "away_team": "Phoenix Suns", "home_score": 110.0, "away_score": 89.0, "season": 2015, "season_type": null}
 {"game_id": 32021, "date": "2015-12-22T03:30:00+00:00", "home_team": "LA Clippers", "away_team": "Oklahoma City Thunder", "home_score": 99.0, "away_score": 100.0, "season": 2015, "season_type": null}
 {"game_id": 32022, "date": "2015-12-23T00:00:00+00:00", "home_team": "Philadelphia 76ers", "away_team": "Memphis Grizzlies", "home_score": 90.0, "away_score": 104.0, "season": 2015, "season_type": null}
 {"game_id": 32199, "date": "2015-12-23T00:30:00+00:00", "home_team": "Miami Heat", "away_team": "Detroit Pistons", "home_score": 92.0, "away_score": 93.0, "season": 2015, "season_type": null}
-{"game_id": 32449, "date": "2015-12-23T00:30:00+00:00", "home_team": "Toronto Raptors", "away_team": "Dallas Mavericks", "home_score": 103.0, "away_score": 99.0, "season": 2015, "season_type": null}
 {"game_id": 29075, "date": "2015-12-23T02:00:00+00:00", "home_team": "Denver Nuggets", "away_team": "Los Angeles Lakers", "home_score": 107.0, "away_score": 111.0, "season": 2015, "season_type": null}
 {"game_id": 27698, "date": "2015-12-24T00:00:00+00:00", "home_team": "Orlando Magic", "away_team": "Houston Rockets", "home_score": 104.0, "away_score": 101.0, "season": 2015, "season_type": null}
-{"game_id": 32023, "date": "2015-12-24T00:00:00+00:00", "home_team": "Cleveland Cavaliers", "away_team": "New York Knicks", "home_score": 91.0, "away_score": 84.0, "season": 2015, "season_type": null}
 {"game_id": 32200, "date": "2015-12-24T00:00:00+00:00", "home_team": "Indiana Pacers", "away_team": "Sacramento Kings", "home_score": 106.0, "away_score": 108.0, "season": 2015, "season_type": null}
 {"game_id": 32450, "date": "2015-12-24T00:00:00+00:00", "home_team": "Charlotte Hornets", "away_team": "Boston Celtics", "home_score": 89.0, "away_score": 102.0, "season": 2015, "season_type": null}
 {"game_id": 32590, "date": "2015-12-24T00:00:00+00:00", "home_team": "Washington Wizards", "away_team": "Memphis Grizzlies", "home_score": 100.0, "away_score": 91.0, "season": 2015, "season_type": null}
@@ -101,10 +19,8 @@
 {"game_id": 32451, "date": "2015-12-24T01:00:00+00:00", "home_team": "New Orleans Pelicans", "away_team": "Portland Trail Blazers", "home_score": 115.0, "away_score": 89.0, "season": 2015, "season_type": null}
 {"game_id": 32201, "date": "2015-12-24T02:00:00+00:00", "home_team": "Phoenix Suns", "away_team": "Denver Nuggets", "home_score": 96.0, "away_score": 104.0, "season": 2015, "season_type": null}
 {"game_id": 27416, "date": "2015-12-24T03:30:00+00:00", "home_team": "Los Angeles Lakers", "away_team": "Oklahoma City Thunder", "home_score": 85.0, "away_score": 120.0, "season": 2015, "season_type": null}
-{"game_id": 29448, "date": "2015-12-24T03:30:00+00:00", "home_team": "Golden State Warriors", "away_team": "Utah Jazz", "home_score": 103.0, "away_score": 85.0, "season": 2015, "season_type": null}
 {"game_id": 27699, "date": "2015-12-25T17:00:00+00:00", "home_team": "Miami Heat", "away_team": "New Orleans Pelicans", "home_score": 94.0, "away_score": 88.0, "season": 2015, "season_type": null}
 {"game_id": 27841, "date": "2015-12-25T19:30:00+00:00", "home_team": "Oklahoma City Thunder", "away_team": "Chicago Bulls", "home_score": 96.0, "away_score": 105.0, "season": 2015, "season_type": null}
-{"game_id": 27417, "date": "2015-12-25T22:00:00+00:00", "home_team": "Golden State Warriors", "away_team": "Cleveland Cavaliers", "home_score": 89.0, "away_score": 83.0, "season": 2015, "season_type": null}
 {"game_id": 29449, "date": "2015-12-26T01:00:00+00:00", "home_team": "Houston Rockets", "away_team": "San Antonio Spurs", "home_score": 88.0, "away_score": 84.0, "season": 2015, "season_type": null}
 {"game_id": 32202, "date": "2015-12-26T03:30:00+00:00", "home_team": "Los Angeles Lakers", "away_team": "LA Clippers", "home_score": 84.0, "away_score": 94.0, "season": 2015, "season_type": null}
 {"game_id": 27842, "date": "2015-12-26T21:00:00+00:00", "home_team": "Brooklyn Nets", "away_team": "Washington Wizards", "home_score": 96.0, "away_score": 111.0, "season": 2015, "season_type": null}
@@ -119,7 +35,6 @@
 {"game_id": 32591, "date": "2015-12-27T01:30:00+00:00", "home_team": "Dallas Mavericks", "away_team": "Chicago Bulls", "home_score": 118.0, "away_score": 111.0, "season": 2015, "season_type": null}
 {"game_id": 27843, "date": "2015-12-27T02:00:00+00:00", "home_team": "Phoenix Suns", "away_team": "Philadelphia 76ers", "home_score": 104.0, "away_score": 111.0, "season": 2015, "season_type": null}
 {"game_id": 32025, "date": "2015-12-27T02:00:00+00:00", "home_team": "Utah Jazz", "away_team": "LA Clippers", "home_score": 104.0, "away_score": 109.0, "season": 2015, "season_type": null}
-{"game_id": 28052, "date": "2015-12-27T03:00:00+00:00", "home_team": "Portland Trail Blazers", "away_team": "Cleveland Cavaliers", "home_score": 105.0, "away_score": 76.0, "season": 2015, "season_type": null}
 {"game_id": 32026, "date": "2015-12-27T23:00:00+00:00", "home_team": "Memphis Grizzlies", "away_team": "Los Angeles Lakers", "home_score": 112.0, "away_score": 96.0, "season": 2015, "season_type": null}
 {"game_id": 27844, "date": "2015-12-28T00:00:00+00:00", "home_team": "Oklahoma City Thunder", "away_team": "Denver Nuggets", "home_score": 122.0, "away_score": 112.0, "season": 2015, "season_type": null}
 {"game_id": 28053, "date": "2015-12-28T00:00:00+00:00", "home_team": "Boston Celtics", "away_team": "New York Knicks", "home_score": 100.0, "away_score": 91.0, "season": 2015, "season_type": null}

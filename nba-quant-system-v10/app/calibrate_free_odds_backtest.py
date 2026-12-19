@@ -54,6 +54,12 @@ def sigmoid(x):
         z=math.exp(-x); return 1/(1+z)
     z=math.exp(x); return z/(1+z)
 
+def moneyline_profit(home_score,away_score,side,price):
+    home_score=float(home_score); away_score=float(away_score)
+    if side=="home" and home_score>away_score: return float(price)-1
+    if side=="away" and away_score>home_score: return float(price)-1
+    return -1.0
+
 def line_profit(hs,aw,line,market,side,price):
     outcomes=[]
     for part in parts(line):
@@ -136,9 +142,7 @@ def main():
                 evh=pcal*ph-1; eva=(1-pcal)*pa-1
                 pick="home" if evh>=eva else "away"
                 price=ph if pick=="home" else pa
-                actual_home=float(r["actual_home_score"]); actual_away=float(r["actual_away_score"])
-                profit=price-1 if actual_home>actual_away and pick=="home" else (
-                    price-1 if actual_home<actual_away and pick=="away" else -1.0)
+                profit=moneyline_profit(r["actual_home_score"],r["actual_away_score"],pick,price)
             elif market=="Spread":
                 line=float(r["line"]); ph=float(source["price_home"]); pa=float(source["price_away"])
                 home_probs=(pcal_full,pp,pother_full); away_probs=(pother_full,pp,pcal_full)

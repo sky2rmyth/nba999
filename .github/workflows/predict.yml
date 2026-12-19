@@ -1,9 +1,9 @@
-name: NBA V10 automatic page-capture prediction
+name: NBA V11 production page-capture prediction
 
 on:
   push:
     branches:
-      - v10/nba-independent
+      - v11/nba-experiments
     paths:
       - "nba-quant-system-v10/data/page-captures/**/*.json"
       - "nba-quant-system-v10/data/page-captures/*.json"
@@ -34,7 +34,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nba-v10-prediction-archive
+  group: nba-v11-prediction-archive
   cancel-in-progress: false
 
 jobs:
@@ -55,7 +55,7 @@ jobs:
           python-version: "3.11"
       - name: Install V10 dependencies
         run: python -m pip install -r requirements.txt
-      - name: Run NBA V10 prediction for each new capture
+      - name: Run NBA V11 prediction for each new capture
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           CODE_COMMIT: ${{ github.sha }}

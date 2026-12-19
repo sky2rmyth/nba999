@@ -1,6 +1,6 @@
 {
   "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
-  "trained_at": "2026-12-19T06:31:28.628660+00:00",
+  "trained_at": "2026-12-19T08:19:06.851376+00:00",
   "data_source": "OpenFootball football.json, CC0 public domain",
   "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
   "source_files": [

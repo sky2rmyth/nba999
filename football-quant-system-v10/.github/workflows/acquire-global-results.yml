@@ -1,0 +1,38 @@
+name: Football V10 — acquire free global results
+on:
+  push:
+    branches: [v10/football-independent]
+    paths:
+      - football-quant-system-v10/app/acquire_global_results.py
+      - football-quant-system-v10/.github/workflows/acquire-global-results.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "20 3 * * 1"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: football-quant-system-v10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install free open-source readers
+        run: python -m pip install --upgrade pandas pyarrow
+      - name: Download and normalize openly licensed global results
+        run: python app/acquire_global_results.py
+      - name: Upload acquired datasets and provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-v10-global-results-${{ github.run_id }}
+          path: |
+            football-quant-system-v10/data/global_acquired/
+            football-quant-system-v10/data/global_raw/
+          if-no-files-found: error
+          retention-days: 90

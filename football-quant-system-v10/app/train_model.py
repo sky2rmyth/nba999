@@ -123,11 +123,12 @@ def load_analysis_feedback_pool():
 
 
 def load_error_analysis_pool():
-    """Load prior prediction-error reviews as diagnostics, never as pregame features."""
-    path = DATA_DIR / "training" / "error-analysis-2026-12-18.jsonl"
+    """Load every dated audit file for this sport; audits are diagnostics, never pregame features."""
+    import glob
+    paths = sorted(glob.glob(str(DATA_DIR / "training" / "error-analysis-*.jsonl")))
     rows, malformed = [], 0
-    if path.exists():
-        with path.open(encoding="utf-8") as handle:
+    for path in paths:
+        with open(path, encoding="utf-8") as handle:
             for line in handle:
                 if not line.strip():
                     continue
@@ -137,12 +138,18 @@ def load_error_analysis_pool():
                         rows.append(row)
                 except json.JSONDecodeError:
                     malformed += 1
+    unique = {}
+    for row in rows:
+        key = (row.get("date"), row.get("event"), row.get("market"), row.get("pick"))
+        unique[key] = row
+    records = list(unique.values())
     return {
-        "file": path.name,
-        "record_count": len(rows),
-        "market_counts": {market: sum(r.get("market") == market for r in rows)
-                          for market in sorted({r.get("market") for r in rows if r.get("market")})},
-        "root_cause_confirmed_count": sum(r.get("root_cause") not in (None, "undetermined") for r in rows),
+        "files": [Path(p).name for p in paths],
+        "record_count": len(records),
+        "market_counts": {market: sum(r.get("market") == market for r in records)
+                          for market in sorted({r.get("market") for r in records if r.get("market")})},
+        "root_cause_confirmed_count": sum(r.get("root_cause") not in (None, "undetermined") for r in records),
+        "control_sample_count": sum(r.get("audit_classification") == "recorded_pick_won_on_recovered_result" for r in records),
         "malformed_lines": malformed,
         "usage": "postgame diagnostic and future model-improvement evidence only; never a pregame feature or direct score-model label"
     }

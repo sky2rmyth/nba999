@@ -2,7 +2,7 @@ name: NBA V11 research tests
 
 on:
   push:
-    branches: [v11/integrated]
+    branches: [main]
     paths:
       - "nba-quant-system-v10/**"
       - ".github/workflows/nba-v11-research.yml"
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v11/integrated
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

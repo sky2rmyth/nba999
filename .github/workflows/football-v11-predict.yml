@@ -3,7 +3,7 @@ name: Football V11 page-capture runner (research; uncalibrated)
 on:
   push:
     branches:
-      - v11/integrated
+      - main
     paths:
       - "football-quant-system-v10/data/page-captures/inbox/**/*.json"
       - "football-quant-system-v10/data/page-captures/inbox/*.json"

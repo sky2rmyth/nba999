@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - v11/integrated
+      - main
     paths:
       - "football-quant-system-v10/app/acquire_free_odds_sample.py"
       - "football-quant-system-v10/app/audit_free_odds_baseline.py"

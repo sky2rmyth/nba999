@@ -1,7 +1,7 @@
 name: CBA V11 research tests
 on:
   push:
-    branches: [v11/integrated]
+    branches: [main]
     paths:
       - "cba-quant-system-v10/**"
       - ".github/workflows/cba-v11-research.yml"

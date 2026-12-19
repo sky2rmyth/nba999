@@ -1,6 +1,6 @@
 {
   "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
-  "trained_at": "2026-12-19T05:42:41.110348+00:00",
+  "trained_at": "2026-12-19T06:20:15.732577+00:00",
   "data_source": "OpenFootball football.json, CC0 public domain",
   "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
   "source_files": [
@@ -18,6 +18,18 @@
     "result_known_count": 4,
     "production_calibration_eligible_count": 0,
     "malformed_lines": 0,
+    "settlement_ledger": {
+      "file": "settlement-ledger.jsonl",
+      "event_count": 0,
+      "unique_prediction_count": 0,
+      "market_counts": {},
+      "status_counts": {},
+      "probability_observation_count": 0,
+      "production_calibration_eligible_count": 0,
+      "diagnostic_only_count": 0,
+      "malformed_lines": 0,
+      "usage": "Verified outcomes are available for postgame evaluation; only explicitly production-calibrated probabilities may fit betting calibrators. Never use result fields as pregame features."
+    },
     "policy": "Feedback records are retained for audit and future market calibration; uncalibrated/manual probabilities are not used to fit production probabilities."
   },
   "error_analysis_pool": {

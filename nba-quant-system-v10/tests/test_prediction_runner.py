@@ -40,3 +40,20 @@ def test_runner_forwards_validated_capture_and_history():
     assert kwargs["n_simulations"] == 1234
     assert kwargs["raw_page_content"] == "raw"
     assert kwargs["code_commit"] == "abc123"
+
+
+def test_runner_does_not_duplicate_an_already_archived_snapshot(tmp_path):
+    import sqlite3
+
+    database = tmp_path / "archive.sqlite3"
+    with sqlite3.connect(database) as db:
+        db.execute("CREATE TABLE predictions (snapshot_id TEXT, prediction_id TEXT, predicted_at TEXT)")
+        db.execute("INSERT INTO predictions VALUES (?, ?, ?)",
+                   ("runner-snapshot", "existing-prediction", "2026-12-20T00:00:00+00:00"))
+
+    result = run_capture_payload(
+        payload(), [],
+        database_path=str(database),
+    )
+    assert result["status"] == "ALREADY_ARCHIVED"
+    assert result["existing_prediction_ids"] == ["existing-prediction"]

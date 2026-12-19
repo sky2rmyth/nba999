@@ -207,7 +207,7 @@ def run_cba_prediction(
         winner_reason = "BASELINE_HOLD: no moneyline odds in page; score-derived winner direction only"
         store.save_prediction({
             "prediction_id": winner_id, "snapshot_id": snapshot.snapshot_id,
-            "sport": "cba", "model_name": "CBA-V10-independent",
+            "sport": "cba", "model_name": "CBA-V11-independent" if model_version.startswith("CBA-V11") else "CBA-V10-independent",
             "model_version": model_version, "code_commit": code_commit,
             "market": "moneyline", "selection": winner_side, "line": 0.0,
             "direction_verified": None, "odds": None, "model_probability": winner_probability,
@@ -403,6 +403,10 @@ def run_cba_prediction_from_history_v11(
         model_version=model_version, n_simulations=n_simulations,
         min_edge=min_edge, min_ev=min_ev, raw_page_content=raw_page_content,
         code_commit=code_commit, trained_score_parameters=params,
+        model_audit={"fit_metrics": fit_metrics, "feature_audit": feature_audit,
+                     "training_rows": int(len(x)), "feature_count": int(x.shape[1]),
+                     "feature_contract": "17 rolling score features + home Elo + away Elo + Elo home-win probability",
+                     "pace_note": "No possessions source used; direct score regression."},
     )
     result["model_fit_metrics"] = fit_metrics
     result["feature_audit"] = feature_audit

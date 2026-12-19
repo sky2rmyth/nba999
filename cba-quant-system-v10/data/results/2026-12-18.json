@@ -71,6 +71,22 @@
       "source_url": "https://www.cbaleague.com/",
       "verified_at": "2026-12-19T14:00:00+08:00",
       "result_source": "CBA League official website"
+    },
+    {
+      "sport": "cba",
+      "status": "final",
+      "match_id": "CBA-00000005",
+      "home_team": "青岛国信制药",
+      "away_team": "深圳马可波罗",
+      "final_score": {
+        "home": 95,
+        "away": 76
+      },
+      "source_url": "https://www.cbaleague.com/",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "CBA League official website; source display name for home team is 青岛崂山啤酒",
+      "source_display_home_team": "青岛崂山啤酒",
+      "team_name_match_note": "Matched to the archived pregame alias 青岛国信制药; no handicap line was present in the prediction record, so no market settlement is generated."
     }
   ],
   "settlement_import_version": "v1-frozen-line-settlement",

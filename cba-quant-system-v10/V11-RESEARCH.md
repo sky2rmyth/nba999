@@ -21,3 +21,14 @@ Experimental code and unit tests only. No new model is active in V10 production.
 Added `run_cba_prediction_from_history_v11`, which trains standardized Ridge regressors on 20 leakage-safe pregame features (17 rolling score/form features plus home Elo, away Elo and Elo home-win probability), then passes paired chronological residuals into the existing CBA Monte Carlo and archive flow. V10's profile-based baseline remains available.
 
 This model predicts points directly. It does not fabricate possessions, pace, four-factor data or historical market labels. Spread/total betting calibration remains unavailable; score-model improvement does not authorize betting picks.
+
+
+## First CBA V11 score-model comparison (2026-12-19)
+
+Using 5,341 leakage-safe pregame examples, a chronological 80/20 holdout and three expanding forward folds:
+- V10-style HistGradientBoosting holdout MAE: home 10.3245, away 10.3800.
+- V11 standardized Ridge + Elo holdout MAE: home 9.3145, away 9.3964.
+- Paired bootstrap 95% CI for Ridge-minus-HistGradientBoosting absolute error: home [-1.0865, -0.5577], away [-1.1103, -0.5978].
+- Elo features reduce holdout MAE further versus 17-feature Ridge: home 9.4711 -> 9.3145; away 9.4145 -> 9.3964.
+
+The three forward folds show some model-ranking variation, so this remains an experimental score-model integration in the V11 branch, not a betting-market promotion. Full branch test suite and the historical bake-off completed successfully. There are still no validated historical CBA spread/total odds labels; no ATS, totals ROI or CLV claim is made.

@@ -56,3 +56,26 @@ def test_optional_xgboost_lightgbm_bakeoff_reports_availability_without_promotio
     assert "ridge_reference" in report["candidates"]
     assert report["promotion_status"].startswith("NOT_PROMOTED")
     assert set(report["unavailable"]).issubset({"xgboost", "lightgbm"})
+
+import pytest
+from app.v11_research import build_goal_regression_examples
+
+
+def test_football_goal_features_are_competition_local_and_same_day_batched():
+    games=[]
+    for day in range(1,6):
+        games.append({"competition_id":"ENG_PL","event_id":f"a-{day}",
+                      "event_time":f"2026-01-0{day}T12:00:00+00:00",
+                      "home_team":"A","away_team":"B","home_score":2,"away_score":1})
+    games.extend([
+        {"competition_id":"ENG_PL","event_id":"same-1","event_time":"2026-01-06T12:00:00+00:00",
+         "home_team":"A","away_team":"B","home_score":1,"away_score":0},
+        {"competition_id":"ENG_PL","event_id":"same-2","event_time":"2026-01-06T12:00:00+00:00",
+         "home_team":"B","away_team":"A","home_score":0,"away_score":2},
+    ])
+    x,home,away,dates=build_goal_regression_examples(games)
+    assert x.shape==(2,20)
+    assert dates==["2026-01-06","2026-01-06"]
+    assert x[0,0:7]==pytest.approx(x[1,7:14])
+    assert x[0,7:14]==pytest.approx(x[1,0:7])
+    assert home.tolist()==[1.0,0.0]

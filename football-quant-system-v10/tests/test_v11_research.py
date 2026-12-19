@@ -79,3 +79,16 @@ def test_football_goal_features_are_competition_local_and_same_day_batched():
     assert x[0,0:7]==pytest.approx(x[1,7:14])
     assert x[0,7:14]==pytest.approx(x[1,0:7])
     assert home.tolist()==[1.0,0.0]
+
+
+def test_v11_production_simulator_returns_complete_market_probabilities():
+    from app.market_simulation import simulate_football_v11
+    result = simulate_football_v11(
+        "v11-smoke-event", "FOOTBALL-V11-TEST", 1.65, 1.10,
+        n_simulations=10_000,
+    )
+    assert result["simulation_method"] == "V11_time_decayed_bivariate_poisson"
+    assert result["simulation_count"] == 10_000
+    assert result["home_win_probability"] + result["draw_probability"] + result["away_win_probability"] == pytest.approx(1.0, abs=0.02)
+    assert result["expected_total_goals"] > 0
+    assert abs(sum(map(sum, result["score_matrix"])) - 1.0) < 1e-8

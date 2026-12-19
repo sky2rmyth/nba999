@@ -17,6 +17,7 @@ def test_simulation_probabilities_are_empirical_and_reproducible():
     second = simulate_markets(**kwargs)
     assert first == second
     assert first["simulation_count"] == 10000
+    assert abs(first["home_win_probability"] + first["away_win_probability"] - 1) < 1e-12
     assert abs(first["home_cover_probability"] + first["away_cover_probability"] + first["spread_push_probability"] - 1) < 1e-12
     assert abs(first["over_probability"] + first["under_probability"] + first["total_push_probability"] - 1) < 1e-12
 

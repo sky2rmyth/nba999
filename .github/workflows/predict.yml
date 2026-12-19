@@ -1,9 +1,9 @@
-name: Football V10 automatic page-capture prediction
+name: Football V11 production page-capture prediction
 
 on:
   push:
     branches:
-      - v10/football-independent
+      - v11/football-experiments
     paths:
       - "football-quant-system-v10/data/page-captures/**/*.json"
       - "football-quant-system-v10/data/page-captures/*.json"
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: football-v10-prediction-archive
+  group: football-v11-prediction-archive
   cancel-in-progress: false
 
 jobs:
@@ -45,7 +45,7 @@ jobs:
           python-version: "3.12"
       - name: Install V10 dependencies
         run: python -m pip install -r requirements.txt
-      - name: Run Football V10 prediction for each new capture
+      - name: Run Football V11 prediction for each new capture
         env:
           
           CODE_COMMIT: ${{ github.sha }}

@@ -50,8 +50,6 @@ def test_nba_pipeline_simulates_both_markets_and_archives_as_hold(tmp_path):
     assert result["model_status"] == "SCORE_BASELINE_NOT_BETTING_CALIBRATED"
     assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
     assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
-    assert result["winner_prediction"]["selection"] in {"HOME", "AWAY"}
-    assert 0.0 <= result["winner_prediction"]["probability"] <= 1.0
     assert result["historical_fit"]["excluded_future_games"] == 1
     assert result["archive_counts"] == {"snapshots": 1, "predictions": 3, "settlements": 0}
     assert all(x["status"] == "BASELINE_HOLD" for x in result["results"])

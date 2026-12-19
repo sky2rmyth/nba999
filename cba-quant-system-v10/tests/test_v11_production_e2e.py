@@ -1,0 +1,47 @@
+from datetime import timedelta
+import json
+import sqlite3
+from pathlib import Path
+
+from scripts.run_prediction import run_capture_payload
+from app.train_history import load_cached_games, game_time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_cba_v11_production_entry_runs_real_history_simulates_and_archives(tmp_path):
+    games = load_cached_games(ROOT / "data" / "training" / "games.jsonl", "cba")
+    assert len(games) >= 150
+    counts = {}
+    for game in games:
+        counts[game["home_team"]] = counts.get(game["home_team"], 0) + 1
+        counts[game["visitor_team"]] = counts.get(game["visitor_team"], 0) + 1
+    teams = [team for team, count in counts.items() if count >= 5]
+    assert len(teams) >= 2
+    cutoff = max(game_time(game) for game in games) + timedelta(days=1)
+    payload = {
+        "snapshot_id": "cba-v11-e2e-smoke",
+        "sport": "cba",
+        "competition": "CBA",
+        "event_id": "cba-v11-e2e-smoke",
+        "event_time": cutoff.isoformat(),
+        "captured_at": cutoff.isoformat(),
+        "home_team": teams[0],
+        "away_team": teams[1],
+        "markets": [
+            {"market": "spread", "line": -2.5, "home_odds": 1.9, "away_odds": 1.9,
+             "direction_verified": True},
+            {"market": "total", "line": 190.5, "over_odds": 1.9, "under_odds": 1.9},
+        ],
+    }
+    database = tmp_path / "cba-v11-e2e.sqlite3"
+    result = run_capture_payload(payload, games, database_path=str(database), n_simulations=10_000)
+    assert result["sport"] == "cba"
+    assert result["model_version"].startswith("CBA-V11")
+    assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
+    assert result["archive_counts"]["predictions"] >= 2
+    with sqlite3.connect(database) as db:
+        rows = db.execute("SELECT model_version, simulation_runs, prediction_json FROM predictions").fetchall()
+    assert len(rows) >= 2
+    assert all(row[0].startswith("CBA-V11") and row[1] == 10_000 for row in rows)
+    assert all(json.loads(row[2])["simulation"]["simulation_count"] == 10_000 for row in rows)

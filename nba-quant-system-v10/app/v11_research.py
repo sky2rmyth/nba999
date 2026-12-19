@@ -94,8 +94,8 @@ def compare_score_regressors(x, y_home, y_away, train_end: int) -> dict[str, Any
         raise ValueError("target arrays must be finite and aligned")
     factories = {
         "ridge": lambda: make_pipeline(StandardScaler(), Ridge(alpha=10.0)),
-        "extra_trees": lambda: ExtraTreesRegressor(n_estimators=200, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=1),
-        "random_forest": lambda: RandomForestRegressor(n_estimators=200, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=1),
+        "extra_trees": lambda: ExtraTreesRegressor(n_estimators=80, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=-1),
+        "random_forest": lambda: RandomForestRegressor(n_estimators=80, min_samples_leaf=5, max_features=0.9, random_state=42, n_jobs=-1),
         "hist_gradient_boosting": lambda: HistGradientBoostingRegressor(max_iter=250, learning_rate=0.05, max_leaf_nodes=15, l2_regularization=2.0, random_state=42),
     }
     report = {}

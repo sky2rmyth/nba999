@@ -1,0 +1,49 @@
+name: NBA historical opening odds import
+
+on:
+  push:
+    branches:
+      - v10/nba-independent
+    paths:
+      - "nba-quant-system-v10/data/training/games.jsonl"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-market-history-ledger
+  cancel-in-progress: false
+
+jobs:
+  import-opening-odds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v10/nba-independent
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        working-directory: nba-quant-system-v10
+        run: python -m pip install -r requirements.txt
+      - name: Import historical opening odds
+        working-directory: nba-quant-system-v10
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python -m scripts.import_balldontlie_opening_odds --request-delay 0.1
+      - name: Commit append-only odds ledger
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nba-quant-system-v10/data/market-history
+          if git diff --cached --quiet; then
+            echo "No new historical opening odds."
+            exit 0
+          fi
+          git commit -m "Import NBA historical opening odds"
+          git pull --rebase -X theirs origin v10/nba-independent
+          git push origin HEAD:v10/nba-independent

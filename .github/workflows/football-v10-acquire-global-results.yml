@@ -3,7 +3,9 @@ on:
   push:
     branches: [v10/football-independent]
     paths:
-      - football-quant-system-v10/app/acquire_global_results.py\n      - football-quant-system-v10/app/validate_global_results.py\n      - football-quant-system-v10/tests/test_validate_global_results.py
+      - football-quant-system-v10/app/acquire_global_results.py
+      - football-quant-system-v10/app/validate_global_results.py
+      - football-quant-system-v10/tests/test_validate_global_results.py
       - .github/workflows/football-v10-acquire-global-results.yml
   workflow_dispatch:
   schedule:
@@ -21,15 +23,19 @@ jobs:
           cache: pip
       - name: Install readers
         run: python -m pip install --upgrade pandas pyarrow pytest
-      - name: Download and normalize openly licensed global results
+      - name: Download, normalize, validate and test
         working-directory: football-quant-system-v10
-        run: |\n          python app/acquire_global_results.py\n          python app/validate_global_results.py\n          PYTHONPATH=. pytest -q tests/test_validate_global_results.py
-      - name: Upload acquired datasets and provenance manifest
+        run: |
+          python app/acquire_global_results.py
+          python app/validate_global_results.py
+          PYTHONPATH=. pytest -q tests/test_validate_global_results.py
+      - name: Upload acquired and validated datasets
         uses: actions/upload-artifact@v4
         with:
           name: football-v10-global-results-${{ github.run_id }}
           path: |
-            football-quant-system-v10/data/global_acquired/\n            football-quant-system-v10/data/global_validated/
+            football-quant-system-v10/data/global_acquired/
+            football-quant-system-v10/data/global_validated/
             football-quant-system-v10/data/global_raw/
           if-no-files-found: error
           retention-days: 90

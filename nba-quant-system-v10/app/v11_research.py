@@ -109,8 +109,8 @@ def compare_score_regressors(x, y_home, y_away, train_end: int) -> dict[str, Any
             pred = model.predict(x[train_end:])
             predictions[name][side] = pred
             report[name][side] = {
-                "mae": float(mean_absolute_error(y[train_end:], pred)),
-                "rmse": float(mean_squared_error(y[train_end:], pred) ** 0.5),
+                "mae": float(np.mean(np.abs(y[train_end:] - pred))),
+                "rmse": float(np.sqrt(np.mean((y[train_end:] - pred) ** 2))),
                 "n_train": int(train_end), "n_test": int(len(y) - train_end),
             }
     folds = []
@@ -350,10 +350,6 @@ def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, An
     """
     import importlib.util
     import numpy as np
-    from sklearn.linear_model import Ridge
-    from sklearn.pipeline import make_pipeline
-    from sklearn.preprocessing import StandardScaler
-    from sklearn.metrics import mean_absolute_error, mean_squared_error
     x = np.asarray(x, dtype=float)
     yh, ya = np.asarray(y_home, dtype=float), np.asarray(y_away, dtype=float)
     if x.ndim != 2 or len(x) != len(yh) or len(x) != len(ya):
@@ -386,12 +382,22 @@ def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, An
               "candidates": {}, "unavailable": unavailable,
               "promotion_status": "NOT_PROMOTED_REQUIRES_REPEATED_FORWARD_FOLDS_AND_MARKET_CALIBRATION"}
     for side, y in targets.items():
-        ridge = make_pipeline(StandardScaler(), Ridge(alpha=10.0))
-        ridge.fit(x[:train_end], y[:train_end])
-        ridge_pred = ridge.predict(x[train_end:])
+        x_train = x[:train_end]
+        mean = x_train.mean(axis=0)
+        scale = x_train.std(axis=0)
+        scale[scale < 1e-12] = 1.0
+        z_train = (x_train - mean) / scale
+        z_test = (x[train_end:] - mean) / scale
+        design_train = np.column_stack([np.ones(len(z_train)), z_train])
+        design_test = np.column_stack([np.ones(len(z_test)), z_test])
+        penalty = np.eye(design_train.shape[1]) * 10.0
+        penalty[0, 0] = 0.0
+        ridge_coef = np.linalg.solve(design_train.T @ design_train + penalty,
+                                     design_train.T @ y[:train_end])
+        ridge_pred = design_test @ ridge_coef
         report["candidates"].setdefault("ridge_reference", {})[side] = {
-            "mae": float(mean_absolute_error(y[train_end:], ridge_pred)),
-            "rmse": float(mean_squared_error(y[train_end:], ridge_pred) ** 0.5),
+            "mae": float(np.mean(np.abs(y[train_end:] - ridge_pred))),
+            "rmse": float(np.sqrt(np.mean((y[train_end:] - ridge_pred) ** 2))),
         }
         for name, factory in factories.items():
             model = factory()
@@ -403,7 +409,7 @@ def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, An
                 "rmse": float(mean_squared_error(y[train_end:], pred) ** 0.5),
             }
             report["candidates"].setdefault("ridge_50_" + name + "_50", {})[side] = {
-                "mae": float(mean_absolute_error(y[train_end:], blend)),
-                "rmse": float(mean_squared_error(y[train_end:], blend) ** 0.5),
+                "mae": float(np.mean(np.abs(y[train_end:] - blend))),
+                "rmse": float(np.sqrt(np.mean((y[train_end:] - blend) ** 2))),
             }
     return report

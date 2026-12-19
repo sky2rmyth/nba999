@@ -2,9 +2,9 @@
   "sport": "nba",
   "model_version": "NBA-SCORE-V1",
   "source": "BALLDONTLIE completed games API",
-  "api_games_fetched": 13900,
-  "usable_pregame_rows": 13815,
-  "first_event": "2016-02-02T01:00:00+00:00",
+  "api_games_fetched": 13815,
+  "usable_pregame_rows": 13732,
+  "first_event": "2016-02-21T00:30:00+00:00",
   "last_event": "2026-12-18T02:00:00+00:00",
   "feature_count": 17,
   "target": [
@@ -51,72 +51,72 @@
   },
   "walk_forward_folds": [
     {
-      "train_samples": 7598,
-      "validation_samples": 1105,
+      "train_samples": 7552,
+      "validation_samples": 1098,
       "home": {
-        "mae": 9.360316418563082,
-        "rmse": 11.823579662576762,
-        "r2": 0.057165488354512406,
-        "test_samples": 1105
+        "mae": 9.195850463436546,
+        "rmse": 11.652988825599259,
+        "r2": 0.06101216325526693,
+        "test_samples": 1098
       },
       "away": {
-        "mae": 9.404773414730204,
-        "rmse": 11.844673973702607,
-        "r2": 0.055952836486330204,
-        "test_samples": 1105
+        "mae": 9.324197858660256,
+        "rmse": 11.712525012516776,
+        "r2": 0.05835046818298917,
+        "test_samples": 1098
       }
     },
     {
-      "train_samples": 8979,
-      "validation_samples": 1105,
+      "train_samples": 8925,
+      "validation_samples": 1098,
       "home": {
-        "mae": 9.505537340789482,
-        "rmse": 11.857637919999554,
-        "r2": 0.1002793273841861,
-        "test_samples": 1105
+        "mae": 9.490695898199471,
+        "rmse": 11.823123176767101,
+        "r2": 0.10791569094854725,
+        "test_samples": 1098
       },
       "away": {
-        "mae": 9.687259869249147,
-        "rmse": 12.27079869161282,
-        "r2": 0.09858341695477968,
-        "test_samples": 1105
+        "mae": 9.717604760284134,
+        "rmse": 12.312388974760403,
+        "r2": 0.09133196671756605,
+        "test_samples": 1098
       }
     },
     {
-      "train_samples": 10361,
-      "validation_samples": 691,
+      "train_samples": 10298,
+      "validation_samples": 687,
       "home": {
-        "mae": 8.994013694562565,
-        "rmse": 11.192315845830443,
-        "r2": 0.12553668131473839,
-        "test_samples": 691
+        "mae": 9.105254627573961,
+        "rmse": 11.320849200848103,
+        "r2": 0.12512465031271214,
+        "test_samples": 687
       },
       "away": {
-        "mae": 9.72216584301023,
-        "rmse": 12.06161675267019,
-        "r2": 0.1225539958006816,
-        "test_samples": 691
+        "mae": 9.795652472681137,
+        "rmse": 12.096078290011148,
+        "r2": 0.12113167630314559,
+        "test_samples": 687
       }
     }
   ],
   "final_holdout": {
-    "train_samples": 11052,
-    "test_samples": 2763,
+    "train_samples": 10985,
+    "test_samples": 2747,
     "home_score": {
-      "mae": 9.789185932530998,
-      "rmse": 12.239182531877606,
-      "r2": 0.1000409512179049,
-      "test_samples": 2763
+      "mae": 9.79141226908028,
+      "rmse": 12.234377619790623,
+      "r2": 0.09905210429976063,
+      "test_samples": 2747
     },
     "away_score": {
-      "mae": 9.57178490538946,
-      "rmse": 12.060903257780152,
-      "r2": 0.12083353140162323,
-      "test_samples": 2763
+      "mae": 9.58291587826685,
+      "rmse": 12.077475370614701,
+      "r2": 0.11924123901183437,
+      "test_samples": 2747
     }
   },
   "status": "TRAINED_SCORE_BASELINE_NOT_BETTING_CALIBRATED",
-  "created_at": "2026-12-19T06:19:48.796359+00:00",
+  "created_at": "2026-12-19T06:20:19.247251+00:00",
   "limitations": [
     "No historical odds labels: no ATS/total betting probabilities or ROI claims.",
     "Features use only games completed before each tip-off."

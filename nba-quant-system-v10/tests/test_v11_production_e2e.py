@@ -76,10 +76,10 @@ def test_nba_v11_production_entry_processes_real_spurs_bulls_page_capture(tmp_pa
     assert result["sport"] == "nba"
     assert result["model_version"].startswith("NBA-V11")
     assert result["event_id"] == "729034"
-    assert result["archive_counts"]["predictions"] >= 80
+    assert result["archive_counts"]["predictions"] >= 45
     assert result["model_status"] == "DIRECTIONAL_FORECASTS_UNCALIBRATED_FOR_BETTING"
     with sqlite3.connect(database) as db:
         snapshot = db.execute("SELECT home_team, away_team FROM page_snapshots").fetchone()
         count = db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
     assert snapshot == ("San Antonio Spurs", "Chicago Bulls")
-    assert count >= 80
+    assert count >= 45

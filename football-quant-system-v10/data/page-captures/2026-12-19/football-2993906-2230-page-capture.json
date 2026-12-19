@@ -1,0 +1,2036 @@
+{
+  "snapshot_id": "titan007-football-2993906-20261219-2230-page-capture",
+  "sport": "football",
+  "competition": "意甲",
+  "competition_code": "ITA_SERIE_A",
+  "season": "2026-2027",
+  "stage": "league",
+  "event_id": "2993906",
+  "event_time": "2026-12-20T03:45:00+08:00",
+  "captured_at": "2026-12-19T22:30:00+08:00",
+  "home_team": "AS Roma",
+  "away_team": "Juventus",
+  "venue": "罗马奥林匹克球场",
+  "source_url": "https://zq.titan007.com/analysis/2993906sb.htm",
+  "markets": [
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.98,
+      "odds_draw": 3.53,
+      "odds_away": 3.07,
+      "source_label": "Titan007:澳",
+      "source_company": "澳",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.98,
+      "odds_away": 1.86,
+      "source_label": "Titan007:澳",
+      "source_company": "澳",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.91,
+      "odds_under": 1.89,
+      "source_label": "Titan007:澳",
+      "source_company": "澳",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.09,
+      "odds_draw": 3.55,
+      "odds_away": 2.83,
+      "source_label": "Titan007:澳",
+      "source_company": "澳",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.82,
+      "odds_away": 2.02,
+      "source_label": "Titan007:澳",
+      "source_company": "澳",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.84,
+      "odds_under": 1.96,
+      "source_label": "Titan007:澳",
+      "source_company": "澳",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.98,
+      "odds_draw": 3.6,
+      "odds_away": 3.65,
+      "source_label": "Titan007:Crow",
+      "source_company": "Crow",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.98,
+      "odds_away": 1.9,
+      "source_label": "Titan007:Crow",
+      "source_company": "Crow",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.92,
+      "odds_under": 1.94,
+      "source_label": "Titan007:Crow",
+      "source_company": "Crow",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.13,
+      "odds_draw": 3.6,
+      "odds_away": 3.4,
+      "source_label": "Titan007:Crow",
+      "source_company": "Crow",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.84,
+      "odds_away": 2.05,
+      "source_label": "Titan007:Crow",
+      "source_company": "Crow",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.85,
+      "odds_under": 2.03,
+      "source_label": "Titan007:Crow",
+      "source_company": "Crow",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.91,
+      "odds_draw": 3.6,
+      "odds_away": 3.75,
+      "source_label": "Titan007:36",
+      "source_company": "36",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.98,
+      "odds_away": 1.88,
+      "source_label": "Titan007:36",
+      "source_company": "36",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.93,
+      "odds_under": 1.93,
+      "source_label": "Titan007:36",
+      "source_company": "36",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.1,
+      "odds_draw": 3.5,
+      "odds_away": 3.4,
+      "source_label": "Titan007:36",
+      "source_company": "36",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.83,
+      "odds_away": 2.03,
+      "source_label": "Titan007:36",
+      "source_company": "36",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.85,
+      "odds_under": 2,
+      "source_label": "Titan007:36",
+      "source_company": "36",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.95,
+      "odds_draw": 3.4,
+      "odds_away": 4.1,
+      "source_label": "Titan007:易",
+      "source_company": "易",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.75,
+      "raw_line": "半/一",
+      "odds_home": 2.22,
+      "odds_away": 1.76,
+      "source_label": "Titan007:易",
+      "source_company": "易",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.89,
+      "odds_under": 1.91,
+      "source_label": "Titan007:易",
+      "source_company": "易",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.15,
+      "odds_draw": 3.5,
+      "odds_away": 3.4,
+      "source_label": "Titan007:易",
+      "source_company": "易",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.85,
+      "odds_away": 2.05,
+      "source_label": "Titan007:易",
+      "source_company": "易",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.87,
+      "odds_under": 2,
+      "source_label": "Titan007:易",
+      "source_company": "易",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.95,
+      "odds_draw": 3.6,
+      "odds_away": 3.5,
+      "source_label": "Titan007:伟",
+      "source_company": "伟",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.95,
+      "odds_away": 1.84,
+      "source_label": "Titan007:伟",
+      "source_company": "伟",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.9,
+      "odds_under": 1.89,
+      "source_label": "Titan007:伟",
+      "source_company": "伟",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.1,
+      "odds_draw": 3.4,
+      "odds_away": 3.3,
+      "source_label": "Titan007:伟",
+      "source_company": "伟",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.8,
+      "odds_away": 2,
+      "source_label": "Titan007:伟",
+      "source_company": "伟",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.85,
+      "odds_under": 1.94,
+      "source_label": "Titan007:伟",
+      "source_company": "伟",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.98,
+      "odds_draw": 3.45,
+      "odds_away": 3.5,
+      "source_label": "Titan007:明",
+      "source_company": "明",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.94,
+      "odds_away": 1.94,
+      "source_label": "Titan007:明",
+      "source_company": "明",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.92,
+      "odds_under": 1.94,
+      "source_label": "Titan007:明",
+      "source_company": "明",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.19,
+      "odds_draw": 3.6,
+      "odds_away": 3.15,
+      "source_label": "Titan007:明",
+      "source_company": "明",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.89,
+      "odds_away": 2.05,
+      "source_label": "Titan007:明",
+      "source_company": "明",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.9,
+      "odds_under": 2.02,
+      "source_label": "Titan007:明",
+      "source_company": "明",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.98,
+      "odds_draw": 3.45,
+      "odds_away": 3.5,
+      "source_label": "Titan007:12",
+      "source_company": "12",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.94,
+      "odds_away": 1.94,
+      "source_label": "Titan007:12",
+      "source_company": "12",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.92,
+      "odds_under": 1.94,
+      "source_label": "Titan007:12",
+      "source_company": "12",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.19,
+      "odds_draw": 3.6,
+      "odds_away": 3.15,
+      "source_label": "Titan007:12",
+      "source_company": "12",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.89,
+      "odds_away": 2.05,
+      "source_label": "Titan007:12",
+      "source_company": "12",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.9,
+      "odds_under": 2.02,
+      "source_label": "Titan007:12",
+      "source_company": "12",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2,
+      "odds_draw": 3.34,
+      "odds_away": 3.32,
+      "source_label": "Titan007:利",
+      "source_company": "利",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 2,
+      "odds_away": 1.9,
+      "source_label": "Titan007:利",
+      "source_company": "利",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.96,
+      "odds_under": 1.92,
+      "source_label": "Titan007:利",
+      "source_company": "利",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.16,
+      "odds_draw": 3.51,
+      "odds_away": 3.29,
+      "source_label": "Titan007:利",
+      "source_company": "利",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.88,
+      "odds_away": 2.06,
+      "source_label": "Titan007:利",
+      "source_company": "利",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.87,
+      "odds_under": 2.05,
+      "source_label": "Titan007:利",
+      "source_company": "利",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.98,
+      "odds_draw": 3.84,
+      "odds_away": 3.53,
+      "source_label": "Titan007:盈",
+      "source_company": "盈",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.98,
+      "odds_away": 1.9,
+      "source_label": "Titan007:盈",
+      "source_company": "盈",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.91,
+      "odds_under": 1.95,
+      "source_label": "Titan007:盈",
+      "source_company": "盈",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.12,
+      "odds_draw": 3.81,
+      "odds_away": 3.2,
+      "source_label": "Titan007:盈",
+      "source_company": "盈",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.87,
+      "odds_away": 2.05,
+      "source_label": "Titan007:盈",
+      "source_company": "盈",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.88,
+      "odds_under": 2.02,
+      "source_label": "Titan007:盈",
+      "source_company": "盈",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.83,
+      "odds_draw": 3.8,
+      "odds_away": 3.9,
+      "source_label": "Titan007:18",
+      "source_company": "18",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.82,
+      "odds_away": 1.95,
+      "source_label": "Titan007:18",
+      "source_company": "18",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.82,
+      "odds_under": 1.94,
+      "source_label": "Titan007:18",
+      "source_company": "18",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.15,
+      "odds_draw": 3.5,
+      "odds_away": 3.4,
+      "source_label": "Titan007:18",
+      "source_company": "18",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.81,
+      "odds_away": 2.02,
+      "source_label": "Titan007:18",
+      "source_company": "18",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.85,
+      "odds_under": 1.98,
+      "source_label": "Titan007:18",
+      "source_company": "18",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.19,
+      "odds_draw": 3.46,
+      "odds_away": 3.2,
+      "source_label": "Titan007:平",
+      "source_company": "平",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.9,
+      "odds_away": 1.92,
+      "source_label": "Titan007:平",
+      "source_company": "平",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 2,
+      "odds_under": 1.8,
+      "source_label": "Titan007:平",
+      "source_company": "平",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.14,
+      "odds_draw": 3.5,
+      "odds_away": 3.68,
+      "source_label": "Titan007:平",
+      "source_company": "平",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.85,
+      "odds_away": 2.09,
+      "source_label": "Titan007:平",
+      "source_company": "平",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.92,
+      "odds_under": 1.99,
+      "source_label": "Titan007:平",
+      "source_company": "平",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.69,
+      "odds_draw": 3.6,
+      "odds_away": 3.8,
+      "source_label": "Titan007:香港马",
+      "source_company": "香港马",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.75,
+      "raw_line": "半/一",
+      "odds_home": 2.03,
+      "odds_away": 1.75,
+      "source_label": "Titan007:香港马",
+      "source_company": "香港马",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.83,
+      "odds_under": 1.87,
+      "source_label": "Titan007:香港马",
+      "source_company": "香港马",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.9,
+      "odds_draw": 3.5,
+      "odds_away": 3.1,
+      "source_label": "Titan007:香港马",
+      "source_company": "香港马",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.79,
+      "odds_away": 2.02,
+      "source_label": "Titan007:香港马",
+      "source_company": "香港马",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.74,
+      "odds_under": 1.97,
+      "source_label": "Titan007:香港马",
+      "source_company": "香港马",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.85,
+      "odds_draw": 3.6,
+      "odds_away": 3.8,
+      "source_label": "Titan007:威",
+      "source_company": "威",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 1.95,
+      "odds_away": 1.8,
+      "source_label": "Titan007:威",
+      "source_company": "威",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.5,
+      "raw_line": "2.5",
+      "odds_over": 1.62,
+      "odds_under": 2.2,
+      "source_label": "Titan007:威",
+      "source_company": "威",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.1,
+      "odds_draw": 3.6,
+      "odds_away": 3.1,
+      "source_label": "Titan007:威",
+      "source_company": "威",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.25,
+      "raw_line": "平/半",
+      "odds_home": 1.8,
+      "odds_away": 1.91,
+      "source_label": "Titan007:威",
+      "source_company": "威",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.5,
+      "raw_line": "2.5",
+      "odds_over": 1.62,
+      "odds_under": 2.2,
+      "source_label": "Titan007:威",
+      "source_company": "威",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2,
+      "odds_draw": 3.6,
+      "odds_away": 3.65,
+      "source_label": "Titan007:Interwet",
+      "source_company": "Interwet",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 2,
+      "odds_away": 1.8,
+      "source_label": "Titan007:Interwet",
+      "source_company": "Interwet",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.5,
+      "raw_line": "2.5",
+      "odds_over": 1.7,
+      "odds_under": 2.1,
+      "source_label": "Titan007:Interwet",
+      "source_company": "Interwet",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.1,
+      "odds_draw": 3.5,
+      "odds_away": 3.45,
+      "source_label": "Titan007:Interwet",
+      "source_company": "Interwet",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.5,
+      "raw_line": "半球",
+      "odds_home": 2.1,
+      "odds_away": 1.73,
+      "source_label": "Titan007:Interwet",
+      "source_company": "Interwet",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.5,
+      "raw_line": "2.5",
+      "odds_over": 1.65,
+      "odds_under": 2.2,
+      "source_label": "Titan007:Interwet",
+      "source_company": "Interwet",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 1.94,
+      "odds_draw": 3.91,
+      "odds_away": 4.12,
+      "source_label": "Titan007:1x",
+      "source_company": "1x",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.75,
+      "raw_line": "半/一",
+      "odds_home": 2.16,
+      "odds_away": 1.81,
+      "source_label": "Titan007:1x",
+      "source_company": "1x",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.91,
+      "odds_under": 2.03,
+      "source_label": "Titan007:1x",
+      "source_company": "1x",
+      "period": "full_match",
+      "timing": "opening",
+      "direction_verified": false
+    },
+    {
+      "market": "1x2",
+      "line": null,
+      "odds_home": 2.17,
+      "odds_draw": 3.62,
+      "odds_away": 3.61,
+      "source_label": "Titan007:1x",
+      "source_company": "1x",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "asian_handicap",
+      "line": 0.75,
+      "raw_line": "半/一",
+      "odds_home": 2.48,
+      "odds_away": 1.63,
+      "source_label": "Titan007:1x",
+      "source_company": "1x",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    },
+    {
+      "market": "total",
+      "line": 2.75,
+      "raw_line": "2.5/3",
+      "odds_over": 1.93,
+      "odds_under": 2.01,
+      "source_label": "Titan007:1x",
+      "source_company": "1x",
+      "period": "full_match",
+      "timing": "live",
+      "direction_verified": false
+    }
+  ],
+  "market_movements": [
+    {
+      "source_company": "澳",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 2.09,
+          "delta": 0.11
+        },
+        "odds_draw": {
+          "opening": 3.53,
+          "live": 3.55,
+          "delta": 0.02
+        },
+        "odds_away": {
+          "opening": 3.07,
+          "live": 2.83,
+          "delta": -0.24
+        }
+      }
+    },
+    {
+      "source_company": "澳",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 1.82,
+          "delta": -0.16
+        },
+        "odds_away": {
+          "opening": 1.86,
+          "live": 2.02,
+          "delta": 0.16
+        }
+      }
+    },
+    {
+      "source_company": "澳",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.91,
+          "live": 1.84,
+          "delta": -0.07
+        },
+        "odds_under": {
+          "opening": 1.89,
+          "live": 1.96,
+          "delta": 0.07
+        }
+      }
+    },
+    {
+      "source_company": "Crow",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 2.13,
+          "delta": 0.15
+        },
+        "odds_draw": {
+          "opening": 3.6,
+          "live": 3.6,
+          "delta": 0
+        },
+        "odds_away": {
+          "opening": 3.65,
+          "live": 3.4,
+          "delta": -0.25
+        }
+      }
+    },
+    {
+      "source_company": "Crow",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 1.84,
+          "delta": -0.14
+        },
+        "odds_away": {
+          "opening": 1.9,
+          "live": 2.05,
+          "delta": 0.15
+        }
+      }
+    },
+    {
+      "source_company": "Crow",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.92,
+          "live": 1.85,
+          "delta": -0.07
+        },
+        "odds_under": {
+          "opening": 1.94,
+          "live": 2.03,
+          "delta": 0.09
+        }
+      }
+    },
+    {
+      "source_company": "36",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.91,
+          "live": 2.1,
+          "delta": 0.19
+        },
+        "odds_draw": {
+          "opening": 3.6,
+          "live": 3.5,
+          "delta": -0.1
+        },
+        "odds_away": {
+          "opening": 3.75,
+          "live": 3.4,
+          "delta": -0.35
+        }
+      }
+    },
+    {
+      "source_company": "36",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 1.83,
+          "delta": -0.15
+        },
+        "odds_away": {
+          "opening": 1.88,
+          "live": 2.03,
+          "delta": 0.15
+        }
+      }
+    },
+    {
+      "source_company": "36",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.93,
+          "live": 1.85,
+          "delta": -0.08
+        },
+        "odds_under": {
+          "opening": 1.93,
+          "live": 2,
+          "delta": 0.07
+        }
+      }
+    },
+    {
+      "source_company": "易",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.95,
+          "live": 2.15,
+          "delta": 0.2
+        },
+        "odds_draw": {
+          "opening": 3.4,
+          "live": 3.5,
+          "delta": 0.1
+        },
+        "odds_away": {
+          "opening": 4.1,
+          "live": 3.4,
+          "delta": -0.7
+        }
+      }
+    },
+    {
+      "source_company": "易",
+      "market": "asian_handicap",
+      "line_opening": 0.75,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 2.22,
+          "live": 1.85,
+          "delta": -0.37
+        },
+        "odds_away": {
+          "opening": 1.76,
+          "live": 2.05,
+          "delta": 0.29
+        }
+      }
+    },
+    {
+      "source_company": "易",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.89,
+          "live": 1.87,
+          "delta": -0.02
+        },
+        "odds_under": {
+          "opening": 1.91,
+          "live": 2,
+          "delta": 0.09
+        }
+      }
+    },
+    {
+      "source_company": "伟",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.95,
+          "live": 2.1,
+          "delta": 0.15
+        },
+        "odds_draw": {
+          "opening": 3.6,
+          "live": 3.4,
+          "delta": -0.2
+        },
+        "odds_away": {
+          "opening": 3.5,
+          "live": 3.3,
+          "delta": -0.2
+        }
+      }
+    },
+    {
+      "source_company": "伟",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.95,
+          "live": 1.8,
+          "delta": -0.15
+        },
+        "odds_away": {
+          "opening": 1.84,
+          "live": 2,
+          "delta": 0.16
+        }
+      }
+    },
+    {
+      "source_company": "伟",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.9,
+          "live": 1.85,
+          "delta": -0.05
+        },
+        "odds_under": {
+          "opening": 1.89,
+          "live": 1.94,
+          "delta": 0.05
+        }
+      }
+    },
+    {
+      "source_company": "明",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 2.19,
+          "delta": 0.21
+        },
+        "odds_draw": {
+          "opening": 3.45,
+          "live": 3.6,
+          "delta": 0.15
+        },
+        "odds_away": {
+          "opening": 3.5,
+          "live": 3.15,
+          "delta": -0.35
+        }
+      }
+    },
+    {
+      "source_company": "明",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.94,
+          "live": 1.89,
+          "delta": -0.05
+        },
+        "odds_away": {
+          "opening": 1.94,
+          "live": 2.05,
+          "delta": 0.11
+        }
+      }
+    },
+    {
+      "source_company": "明",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.92,
+          "live": 1.9,
+          "delta": -0.02
+        },
+        "odds_under": {
+          "opening": 1.94,
+          "live": 2.02,
+          "delta": 0.08
+        }
+      }
+    },
+    {
+      "source_company": "12",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 2.19,
+          "delta": 0.21
+        },
+        "odds_draw": {
+          "opening": 3.45,
+          "live": 3.6,
+          "delta": 0.15
+        },
+        "odds_away": {
+          "opening": 3.5,
+          "live": 3.15,
+          "delta": -0.35
+        }
+      }
+    },
+    {
+      "source_company": "12",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.94,
+          "live": 1.89,
+          "delta": -0.05
+        },
+        "odds_away": {
+          "opening": 1.94,
+          "live": 2.05,
+          "delta": 0.11
+        }
+      }
+    },
+    {
+      "source_company": "12",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.92,
+          "live": 1.9,
+          "delta": -0.02
+        },
+        "odds_under": {
+          "opening": 1.94,
+          "live": 2.02,
+          "delta": 0.08
+        }
+      }
+    },
+    {
+      "source_company": "利",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 2,
+          "live": 2.16,
+          "delta": 0.16
+        },
+        "odds_draw": {
+          "opening": 3.34,
+          "live": 3.51,
+          "delta": 0.17
+        },
+        "odds_away": {
+          "opening": 3.32,
+          "live": 3.29,
+          "delta": -0.03
+        }
+      }
+    },
+    {
+      "source_company": "利",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 2,
+          "live": 1.88,
+          "delta": -0.12
+        },
+        "odds_away": {
+          "opening": 1.9,
+          "live": 2.06,
+          "delta": 0.16
+        }
+      }
+    },
+    {
+      "source_company": "利",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.96,
+          "live": 1.87,
+          "delta": -0.09
+        },
+        "odds_under": {
+          "opening": 1.92,
+          "live": 2.05,
+          "delta": 0.13
+        }
+      }
+    },
+    {
+      "source_company": "盈",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 2.12,
+          "delta": 0.14
+        },
+        "odds_draw": {
+          "opening": 3.84,
+          "live": 3.81,
+          "delta": -0.03
+        },
+        "odds_away": {
+          "opening": 3.53,
+          "live": 3.2,
+          "delta": -0.33
+        }
+      }
+    },
+    {
+      "source_company": "盈",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.98,
+          "live": 1.87,
+          "delta": -0.11
+        },
+        "odds_away": {
+          "opening": 1.9,
+          "live": 2.05,
+          "delta": 0.15
+        }
+      }
+    },
+    {
+      "source_company": "盈",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.91,
+          "live": 1.88,
+          "delta": -0.03
+        },
+        "odds_under": {
+          "opening": 1.95,
+          "live": 2.02,
+          "delta": 0.07
+        }
+      }
+    },
+    {
+      "source_company": "18",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.83,
+          "live": 2.15,
+          "delta": 0.32
+        },
+        "odds_draw": {
+          "opening": 3.8,
+          "live": 3.5,
+          "delta": -0.3
+        },
+        "odds_away": {
+          "opening": 3.9,
+          "live": 3.4,
+          "delta": -0.5
+        }
+      }
+    },
+    {
+      "source_company": "18",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.82,
+          "live": 1.81,
+          "delta": -0.01
+        },
+        "odds_away": {
+          "opening": 1.95,
+          "live": 2.02,
+          "delta": 0.07
+        }
+      }
+    },
+    {
+      "source_company": "18",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.82,
+          "live": 1.85,
+          "delta": 0.03
+        },
+        "odds_under": {
+          "opening": 1.94,
+          "live": 1.98,
+          "delta": 0.04
+        }
+      }
+    },
+    {
+      "source_company": "平",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 2.19,
+          "live": 2.14,
+          "delta": -0.05
+        },
+        "odds_draw": {
+          "opening": 3.46,
+          "live": 3.5,
+          "delta": 0.04
+        },
+        "odds_away": {
+          "opening": 3.2,
+          "live": 3.68,
+          "delta": 0.48
+        }
+      }
+    },
+    {
+      "source_company": "平",
+      "market": "asian_handicap",
+      "line_opening": 0.25,
+      "line_live": 0.25,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.9,
+          "live": 1.85,
+          "delta": -0.05
+        },
+        "odds_away": {
+          "opening": 1.92,
+          "live": 2.09,
+          "delta": 0.17
+        }
+      }
+    },
+    {
+      "source_company": "平",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 2,
+          "live": 1.92,
+          "delta": -0.08
+        },
+        "odds_under": {
+          "opening": 1.8,
+          "live": 1.99,
+          "delta": 0.19
+        }
+      }
+    },
+    {
+      "source_company": "香港马",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.69,
+          "live": 1.9,
+          "delta": 0.21
+        },
+        "odds_draw": {
+          "opening": 3.6,
+          "live": 3.5,
+          "delta": -0.1
+        },
+        "odds_away": {
+          "opening": 3.8,
+          "live": 3.1,
+          "delta": -0.7
+        }
+      }
+    },
+    {
+      "source_company": "香港马",
+      "market": "asian_handicap",
+      "line_opening": 0.75,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 2.03,
+          "live": 1.79,
+          "delta": -0.24
+        },
+        "odds_away": {
+          "opening": 1.75,
+          "live": 2.02,
+          "delta": 0.27
+        }
+      }
+    },
+    {
+      "source_company": "香港马",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.83,
+          "live": 1.74,
+          "delta": -0.09
+        },
+        "odds_under": {
+          "opening": 1.87,
+          "live": 1.97,
+          "delta": 0.1
+        }
+      }
+    },
+    {
+      "source_company": "威",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.85,
+          "live": 2.1,
+          "delta": 0.25
+        },
+        "odds_draw": {
+          "opening": 3.6,
+          "live": 3.6,
+          "delta": 0
+        },
+        "odds_away": {
+          "opening": 3.8,
+          "live": 3.1,
+          "delta": -0.7
+        }
+      }
+    },
+    {
+      "source_company": "威",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.25,
+      "line_changed": true,
+      "odds": {
+        "odds_home": {
+          "opening": 1.95,
+          "live": 1.8,
+          "delta": -0.15
+        },
+        "odds_away": {
+          "opening": 1.8,
+          "live": 1.91,
+          "delta": 0.11
+        }
+      }
+    },
+    {
+      "source_company": "威",
+      "market": "total",
+      "line_opening": 2.5,
+      "line_live": 2.5,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.62,
+          "live": 1.62,
+          "delta": 0
+        },
+        "odds_under": {
+          "opening": 2.2,
+          "live": 2.2,
+          "delta": 0
+        }
+      }
+    },
+    {
+      "source_company": "Interwet",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 2,
+          "live": 2.1,
+          "delta": 0.1
+        },
+        "odds_draw": {
+          "opening": 3.6,
+          "live": 3.5,
+          "delta": -0.1
+        },
+        "odds_away": {
+          "opening": 3.65,
+          "live": 3.45,
+          "delta": -0.2
+        }
+      }
+    },
+    {
+      "source_company": "Interwet",
+      "market": "asian_handicap",
+      "line_opening": 0.5,
+      "line_live": 0.5,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 2,
+          "live": 2.1,
+          "delta": 0.1
+        },
+        "odds_away": {
+          "opening": 1.8,
+          "live": 1.73,
+          "delta": -0.07
+        }
+      }
+    },
+    {
+      "source_company": "Interwet",
+      "market": "total",
+      "line_opening": 2.5,
+      "line_live": 2.5,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.7,
+          "live": 1.65,
+          "delta": -0.05
+        },
+        "odds_under": {
+          "opening": 2.1,
+          "live": 2.2,
+          "delta": 0.1
+        }
+      }
+    },
+    {
+      "source_company": "1x",
+      "market": "1x2",
+      "line_opening": null,
+      "line_live": null,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 1.94,
+          "live": 2.17,
+          "delta": 0.23
+        },
+        "odds_draw": {
+          "opening": 3.91,
+          "live": 3.62,
+          "delta": -0.29
+        },
+        "odds_away": {
+          "opening": 4.12,
+          "live": 3.61,
+          "delta": -0.51
+        }
+      }
+    },
+    {
+      "source_company": "1x",
+      "market": "asian_handicap",
+      "line_opening": 0.75,
+      "line_live": 0.75,
+      "line_changed": false,
+      "odds": {
+        "odds_home": {
+          "opening": 2.16,
+          "live": 2.48,
+          "delta": 0.32
+        },
+        "odds_away": {
+          "opening": 1.81,
+          "live": 1.63,
+          "delta": -0.18
+        }
+      }
+    },
+    {
+      "source_company": "1x",
+      "market": "total",
+      "line_opening": 2.75,
+      "line_live": 2.75,
+      "line_changed": false,
+      "odds": {
+        "odds_over": {
+          "opening": 1.91,
+          "live": 1.93,
+          "delta": 0.02
+        },
+        "odds_under": {
+          "opening": 2.03,
+          "live": 2.01,
+          "delta": -0.02
+        }
+      }
+    }
+  ],
+  "historical_results": [],
+  "missing_fields": [
+    "historical_results_not_extracted",
+    "injury_feed_not_structured",
+    "exchange_volume_not_available"
+  ],
+  "raw_excerpt": "<a href=\"https://www.titan007.com/\"><img src=\"newLogo.png\" alt=\"新球体育\"/></a>\n\n<a href=\"https://www.titan007.com/\">首页</a>\n\n<a href=\"https://live.titan007.com/\">比分直播</a>\n\n<a href=\"https://live.titan007.com/\">足球</a>\n\n<a href=\"https://lq3.titan007.com/nba.htm\">篮球</a>\n\n<a href=\"https://bf.titan007.com/tennis.htm\">网球</a>\n\n<a href=\"https://sports.titan007.com/vollyball.aspx\">排球</a>\n\n<a href=\"https://sports.titan007.com/baseball.aspx\">棒球</a>\n\n<a href=\"https://sports.titan007.com/cn/scorePage/IsHockey.aspx\">冰球</a>\n\n<a href=\"https://f1.titan007.com/f1_bf.aspx\">赛车</a>\n\n<a href=\"https://sports.titan007.com/pingpong.aspx\">乒乓球</a>\n\n<a href=\"https://sports.titan007.com/shuttlecock.aspx\">羽毛球</a>\n\n<a href=\"https://sports.titan007.com/snooker.htm\">斯诺克</a>\n\n<a href=\"https://sports.titan007.com/football.shtml\">橄榄球</a>\n\n<a href=\"https://www.titan007.com/articles?newstype=4\">视频直播</a>\n\n<a href=\"https://v.titan007.com/?t=jx\">分析师</a>\n\n<a href=\"https://aiplus.titan007.com/?from=0\">AI预测</a>\n\n<a href=\"https://qiuba.titan007.com/\">社区</a>\n\n<a href=\"https://www.titan007.com/articles\">资讯</a>\n\n<a href=\"https://guess2.titan007.com/\">V猜球</a>\n\n<a href=\"https://guess2.titan007.com/\">足球</a>\n\n<a href=\"https://guess2.titan007.com/basket/\">篮球</a>\n\n<a href=\"https://zq.titan007.com/info/index.htm\">资料库</a>\n\n<a href=\"https://zq.titan007.com/info/index.htm\">足球</a>\n\n<a href=\"https://nba.titan007.com/\">篮球</a>\n\n<a href=\"https://tennis1.titan007.com/\">网球</a>\n\n<a href=\"https://sports.titan007.com/cn/infoData/baseball/Playoffs.aspx?SclassID=1\">棒球</a>\n\n<a href=\"https://sports.titan007.com/cn/infoData/hockey/sche.aspx?SclassID=1119&amp;kind=87\">冰球</a>\n\n<a href=\"https://f1.titan007.com/f1/infodata/schedule.aspx\">赛车</a>\n\n<a href=\"https://sports.titan007.com/cn/infoData/snooker/SnookerDB.aspx\">斯诺克</a>\n\n<a href=\"https://sports.titan007.com/cn/infoData/football/Normal.aspx?SclassID=1\">橄榄球</a>\n\n<a href=\"https://users.titan007.com/member/uservip.aspx?viptype=4\">会员</a>\n\n<a href=\"https://www.feijing88.com/\">数据服务</a>\n\n<img src=\"headpic.gif\" alt=\"\"/>Ge80ea1440\n\n<img src=\"DL.svg\" alt=\"\"/>下载APP\n\n新球体育\n\n扫码即可下载手机APP\n\n<img src=\"erweimaxinqiu.png\" alt=\"\"/>\n\n立即下载\n\n专业体育数据\n\n<a href=\"https://live.titan007.com/\">即时比分</a><a href=\"https://cp.titan007.com/buy/JingCai.aspx\">竞足</a><a href=\"https://zq.titan007.com/info/index.htm\">资料库</a>\n\n<a href=\"https://zq.titan007.com/cn/League/36.html\">英超</a><a href=\"https://zq.titan007.com/cn/League/34.html\">意甲</a><a href=\"https://zq.titan007.com/cn/League/8.html\">德甲</a><a href=\"https://zq.titan007.com/cn/League/31.html\">西甲</a><a href=\"https://zq.titan007.com/cn/League/11.html\">法甲</a><a href=\"https://zq.titan007.com/cn/League/60.html\">中超</a>\n\n<a href=\"https://zq.titan007.com/cn/zh/yingchao.html\">转会记录</a><a href=\"https://zq.titan007.com/cn/paiming.html\">世界排名</a><a href=\"https://zq.titan007.com/zhibo.html\">电视直播表</a>\n\n<a href=\"https://lq3.titan007.com/nba.htm\">即时比分</a><a href=\"https://cp.titan007.com/buy/JingCaibasket.aspx\">竞篮</a><a href=\"https://nba.titan007.com/\">资料库</a>\n\n<a href=\"https://nba.titan007.com/League/index_cn.aspx?SclassID=1\">NBA</a><a href=\"https://nba.titan007.com/League/index_cn.aspx?SclassID=2\">WNBA</a><a href=\"https://nba.titan007.com/League/index_cn.aspx?SclassID=5\">CBA</a><a href=\"https://nba.titan007.com/cn/cupmatch.aspx?SclassID=7\">EURO</a>\n\n<a href=\"https://bf.titan007.com/tennis.htm\">即时比分</a><a href=\"https://tennis1.titan007.com/\">资料库</a>\n\n<a href=\"https://tennis.titan007.com/League/Default.aspx?p=/League/Ranking/2026/1.htm\">世界排名</a><a href=\"https://tennis.titan007.com/League/Default.aspx?p=/League/Technic/2026/1.htm\">技术统计</a><a href=\"https://tennis.titan007.com/League/Default.aspx?p=/League/Player/2026/1.htm\">球员资料</a><a href=\"https://tennis.titan007.com/League/Default.aspx?ki=1\">赛程赛果</a><a href=\"https://tennis.titan007.com/League/Default.aspx?p=/League/Tour/History.aspx\">赛事回顾</a>\n\n<a href=\"https://sports.titan007.com/vollyball.aspx\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/baseball.shtml\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/BB_Default.aspx?SclassID=1\">资料库</a>\n\n<a href=\"https://sports.titan007.com/pingpong.aspx\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/badminton.shtml\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/Snooker.shtml\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/SnookerDB.aspx\">资料库</a>\n\n<a href=\"https://sports.titan007.com/football.shtml\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/FB_Default.aspx?SclassID=1\">资料库</a>\n\n<a href=\"https://sports.titan007.com/hockey.shtml\">即时比分</a>\n\n<a href=\"https://sports.titan007.com/Default.aspx?SclassID=187\">资料库</a>\n\n<a href=\"https://f1.titan007.com/f1_schedule.aspx\">F1赛事</a>\n\n<a href=\"https://f1.titan007.com/f1/infodata/schedule.aspx\">赛程</a>\n\n<a href=\"https://f1.titan007.com/f1/infodata/track.aspx\">赛道</a>\n\n简体繁体\n\n时区设置\n\n<a href=\"javascript:CloseTimeZoneList()\">[x] 关闭</a>\n\n<a href=\"https://zq.titan007.com/analysis/2993906cn.htm\">简</a>\n\n<a href=\"https://zq.titan007.com/analysis/2993906.htm\">繁</a>\n\n冠\n\n<img src=\"1m8jekxh9430.png\" alt=\"罗马\"/>\n\n<a href=\"https://zq.titan007.com/cn/team/Summary/174.html\">罗马(主)</a>\n\n<a href=\"https://info.titan007.com/league_match/league_vs/2026-2027/34.htm\">意甲 第16轮</a> 2026-12-20 3:45 星期日\n\nVS\n\n<img src=\"1m8jekxh9yc.png\" alt=\"尤文图斯\"/>\n\n<a href=\"https://zq.titan007.com/cn/team/Summary/166.html\">尤文图斯</a>\n\n<a href=\"https://zq.titan007.com/cn/Venue/73.html\">场地：罗马奥林匹克球场</a>天气：多云 温度：15℃～16℃\n\n<a href=\"https://ba2.titan007.com/linkmatch/1/2993906.html\">方案</a>\n\n<a href=\"https://guess2.titan007.com/tuijian/2993906.html\">推荐</a>\n\n<a href=\"https://zq.titan007.com/analysis/2993906cn.htm\">分析</a>\n\n<a href=\"https://vip.titan007.com/AsianOdds_n.aspx?id=2993906&amp;l=0\">亚让</a>\n\n<a href=\"https://vip.titan007.com/OverDown_n.aspx?id=2993906&amp;l=0\">进球数</a>\n\n<a href=\"https://vip.titan007.com/Corner.aspx?id=2993906&amp;l=0\">角球</a>\n\n<a href=\"https://1x2.titan007.com/oddslist/2993906.htm\">胜平负</a>\n\n<a href=\"javascript:void(0);\">现场分析</a>\n\n<a href=\"https://users.titan007.com/member/qingbao.aspx?ballkind=1&amp;sid=2993906\">情报</a>\n\n<a href=\"https://aiplus.titan007.com/ai/AIAnalysis?scheid=2993906&amp;from=0\">AI解读</a>\n\n<a href=\"https://users.titan007.com/member/MatchVIP.aspx?id=2993906&amp;kind=1\">会员</a>\n\n新球会员\n\n专享 6 项会员权益，每天最低节省 144 球币\n\n即时走势<input type=\"checkbox\"/>让<input type=\"checkbox\"/>大<input type=\"checkbox\"/>欧\n\n<table><tr><td>时间</td><td>比分</td><td>半全场</td><td>亚让</td><td>进球数</td></tr><tr><td>开盘</td><td>即时</td><td>开盘</td><td>即时</td></tr><tr><td>早餐</td><td> </td><td>半场</td><td>1.04</td><td>平/半</td><td>0.84</td><td>1.03</td><td>平/半</td><td>0.85</td><td>0.69</td><td>1</td><td>1.2</td><td>0.67</td><td>1</td><td>1.26</td></tr><tr><td>全场</td><td>0.98</td><td>半球</td><td>0.9</td><td>0.97</td><td>半球</td><td>0.91</td><td>0.92</td><td>2.5/3</td><td>0.94</td><td>0.89</td><td>2.5/3</td><td>0.99</td></tr><tr><td>未开场</td><td> </td><td>半场</td><td>1.04</td><td>平/半</td><td>0.85</td><td>1.14</td><td>平/半</td><td>0.76</td><td>1.14</td><td>1/1.5</td><td>0.75</td><td>1.14</td><td>1/1.5</td><td>0.75</td></tr><tr><td>全场</td><td>0.98</td><td>半球</td><td>0.91</td><td>0.84</td><td>平/半</td><td>1.05</td><td>0.87</td><td>2.5/3</td><td>1.01</td><td>0.85</td><td>2.5/3</td><td>1.03</td></tr></table>\n\n<input type=\"hidden\" value=\"1;澳*;1.98,3.53,3.07,0.975,半球,0.875,1.85,0.98,半球,0.86,1.84,0.91,2.5/3,0.89,;2.09,3.55,2.83,1.10,半球,0.75,1.85,0.82,平/半,1.02,1.84,0.84,2.5/3,0.96,;,,,,,,,,,,,,,,;2,2,2^3;Crow*;1.98,3.60,3.65,0.975,半球,0.875,1.85,0.98,半球,0.90,1.88,0.92,2.5/3,0.94,;2.13,3.60,3.40,0.85,平/半,1.00,1.85,0.84,平/半,1.05,1.89,0.85,2.5/3,1.03,;,,,,,,,,,,,,,,;2,2,2^8;36*;1.91,3.60,3.75,0.925,半球,0.925,1.85,0.98,半球,0.88,1.86,0.93,2.5/3,0.93,;2.10,3.50,3.40,1.10,半球,0.75,1.85,0.83,平/半,1.03,1.86,0.85,2.5/3,1.00,;,,,,,,,,,,,,,,;2,2,2^12;易*;1.95,3.40,4.10,0.95,半球,0.90,1.85,1.22,半/一,0.76,1.98,0.89,2.5/3,0.91,;2.15,3.50,3.40,0.875,平/半,0.975,1.85,0.85,平/半,1.05,1.90,0.87,2.5/3,1.00,;,,,,,,,,,,,,,,;2,2,2^14;伟*;1.95,3.60,3.50,0.95,半球,0.90,1.85,0.95,半球,0.84,1.79,0.90,2.5/3,0.89,;2.10,3.40,3.30,1.10,半球,0.75,1.85,0.80,平/半,1.00,1.80,0.85,2.5/3,0.94,;,,,,,,,,,,,,,,;2,2,2^17;明*;1.98,3.45,3.50,0.975,半球,0.875,1.85,0.94,半球,0.94,1.88,0.92,2.5/3,0.94,;2.19,3.60,3.15,0.95,平/半,0.90,1.85,0.89,平/半,1.05,1.94,0.90,2.5/3,1.02,;,,,,,,,,,,,,,,;2,2,2^24;12*;1.98,3.45,3.50,0.975,半球,0.875,1.85,0.94,半球,0.94,1.88,0.92,2.5/3,0.94,;2.19,3.60,3.15,0.95,平/半,0.90,1.85,0.89,平/半,1.05,1.94,0.90,2.5/3,1.02,;,,,,,,,,,,,,,,;2,2,2^31;利*;2.00,3.34,3.32,1.00,半球,0.85,1.85,1.00,半球,0.90,1.90,0.96,2.5/3,0.92,;2.16,3.51,3.29,0.875,平/半,0.975,1.85,0.88,平/半,1.06,1.94,0.87,2.5/3,1.05,;,,,,,,,,,,,,,,;2,2,2^35;盈*;1.98,3.84,3.53,0.975,半球,0.875,1.85,0.98,半球,0.90,1.88,0.91,2.5/3,0.95,;2.12,3.81,3.20,0.85,平/半,1.00,1.85,0.87,平/半,1.05,1.92,0.88,2.5/3,1.02,;,,,,,,,,,,,,,,;2,2,2^42;18*;1.83,3.80,3.90,0.825,半球,1.025,1.85,0.82,半球,0.95,1.77,0.82,2.5/3,0.94,;2.15,3.50,3.40,0.875,平/半,0.975,1.85,0.81,平/半,1.02,1.83,0.85,2.5/3,0.98,;,,,,,,,,,,,,,,;2,2,2^47;平*;2.19,3.46,3.20,0.95,平/半,0.90,1.85,0.90,平/半,0.92,1.82,1.00,2.5/3,0.80,;2.14,3.50,3.68,0.875,平/半,0.975,1.85,0.85,平/半,1.09,1.94,0.92,2.5/3,0.99,;,,,,,,,,,,,,,,;2,2,2^48;香港马*;1.69,3.60,3.80,1.10,半/一,0.75,1.85,1.03,半/一,0.75,1.78,0.83,2.5/3,0.87,;1.90,3.50,3.10,0.90,半球,0.95,1.85,0.79,平/半,1.02,1.81,0.74,2.5/3,0.97,;,,,,,,,,,,,,,,;2,2,2^9;威*;1.85,3.60,3.80,0.85,半球,1.00,1.85,0.95,半球,0.80,1.75,0.62,2.5,1.20,;2.10,3.60,3.10,1.10,半球,0.75,1.85,0.80,平/半,0.91,1.71,0.62,2.5,1.20,;,,,,,,,,,,,,,,;2,2,2^19;Interwet*;2.00,3.60,3.65,1.00,半球,0.85,1.85,1.00,半球,0.80,1.80,0.70,2.5,1.10,;2.10,3.50,3.45,1.10,半球,0.75,1.85,1.10,半球,0.73,1.83,0.65,2.5,1.20,;,,,,,,,,,,,,,,;2,2,2^50;1x*;1.94,3.91,4.12,0.95,半球,0.90,1.85,1.16,半/一,0.81,1.97,0.91,2.5/3,1.03,;2.17,3.62,3.61,0.875,平/半,0.975,1.85,1.48,半/一,0.63,2.11,0.93,2.5/3,1.01,;,,,,,,,,,,,,,,;2,2,2\"/>\n\nCrow*全指数\n\n<table><tr><td> </td><td>独赢</td><td>亚让</td><td>进球数</td><td>单双</td></tr><tr><td>全场</td><td>2.13</td><td>3.60</td><td>3.40</td><td>0.84</td><td>0/0.5</td><td>1.05</td><td>0.85</td><td>2.5/3</td><td>1.03</td><td>单0.94</td><td>双0.93</td></tr><tr><td>半场</td><td>2.59</td><td>2.30</td><td>3.85</td><td>1.14</td><td>0/0.5</td><td>0.76</td><td>1.14</td><td>1/1.5</td><td>0.75</td><td></td><td></td></tr></table>\n\n<table><tr><td>波胆</td><td>1:0</td><td>2:0</td><td>2:1</td><td>3:0</td><td>3:1</td><td>3:2</td><td>4:0</td><td>4:1</td><td>4:2</td><td>4:3</td><td>0:0</td><td>1:1</td><td>2:2</td><td>3:3</td><td>4:4</td></tr><tr><td>主</td><td>7.9</td><td>11</td><td>7.7</td><td>22</td><td>14.5</td><td>20</td><td>55</td><td>35</td><td>45</td><td>80</td><td>12.5</td><td>6.1</td><td>11.5</td><td>40</td><td>160</td></tr><tr><td>客</td><td>10.5</td><td>19</td><td>10.5</td><td>50</td><td>25</td><td>28</td><td>130</td><td>75</td><td>70</td><td>100</td></tr></table>\n\n<table><tr><td>入球数</td><td>0~1</td><td>2~3</td><td>4~6</td><td>7+</td></tr><tr><td>2.95</td><td>1.07</td><td>1.84</td><td>15</td></tr></table>\n\n<table><tr><td>半全场</td><td>主/主</td><td>主/和</td><td>主/客</td><td>和/主</td><td>和/和</td><td>和/客</td><td>客/主</td><td>客/和</td><td>客/客</td></tr><tr><td>2.2</td><td>14.5</td><td>35</td><td>5</td><td>4.7</td><td>7.1</td><td>30</td><td>15.5</td><td>4.4</td></tr></table>\n\n<table><tr><td>角球数</td><td>标准盘</td><td>亚让</td><td>进球数</td></tr><tr><td>1.54</td><td>8</td><td>2.9</td><td>0.97</td><td>1.5</td><td>0.85</td><td>0.95</td><td>10</td><td>0.85</td></tr></table>\n\n<table><tr><td>罚牌数</td><td>标准盘</td><td>亚让</td><td>总牌数</td></tr><tr><td>2.35</td><td>4.2</td><td>2.19</td><td>1.04</td><td>0</td><td>0.78</td><td>0.92</td><td>4</td><td>0.88</td></tr></table>\n\n<table><tr><td>总入球</td><td>主队</td><td>客队</td></tr><tr><td>0.91</td><td>1.5</td><td>0.91</td><td>1.05</td><td>1.25</td><td>0.77</td></tr></table>\n\n<table><tr><td>先/后进球</td><td>主队先进球</td><td>客队先进球</td><td>主队后进球</td><td>客队后进球</td><td>无进球</td></tr><tr><td>0.72</td><td>1.16</td><td>0.72</td><td>1.16</td><td>12.5</td></tr></table>\n\n必发指数\n\n<table><tr><td>必发标盘数据对比\n\n<a href=\"https://vip.titan007.com/betfa/detail.aspx?id=2993906\">交易明细</a>  <a href=\"https://vip.titan007.com/betfa/single.aspx?id=2993906\">大额交易</a></td></tr><tr><td>选项</td><td><select><option value=\"0\" selected=\"true\">胜平负均值</option><option value=\"3\">Crown</option><option value=\"1\">澳门</option><option value=\"4\">立博</option><option value=\"8\">365</option><option value=\"12\">易胜</option></select></td><td>必发成交数据</td><td>必发\n\n转换</td><td>庄家\n\n盈亏</td><td>盈亏\n\n指数</td><td>冷热\n\n指数</td></tr><tr><td>指数</td><td>概率</td><td>返还率</td><td>价位</td><td>概率</td><td>返还率</td><td>成交量</td><td>成交比</td></tr><tr><td>主队</td><td>2.11</td><td>44.66%</td><td>94.44%</td><td>0.00</td><td>0.00</td><td>0.00</td><td></td><td></td><td>0.00</td><td></td><td></td><td></td></tr><tr><td>平局</td><td>3.53</td><td>26.79%</td><td>0.00</td><td>0.00</td><td></td><td></td><td>三球</td><td></td><td></td><td></td></tr><tr><td>客队</td><td>3.31</td><td>28.55%</td><td>0.00</td><td>0.00</td><td></td><td></td><td>1.85</td><td></td><td></td><td></td></tr></table>\n\n<table><tr><td>必发进球数数据\n\n<a href=\"https://vip.titan007.com/betfa/single.aspx?id=2993906\">大额交易</a></td></tr><tr><td>选项</td><td>买家挂牌</td><td>价位</td><td>卖家挂牌</td><td>价位</td><td>成交额</td><td>价位</td><td>成交比例</td><td>庄家盈亏</td><td>冷热指数</td><td>必发指数</td><td>盈亏指数</td></tr><tr><td>&gt;2.5球</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&lt;2.5球</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>\n\n<input type=\"hidden\" value=\"\"/>\n\n即时走势比较<input type=\"checkbox\" checked=\"true\"/>初<input type=\"checkbox\" checked=\"true\"/>即时<input type=\"checkbox\" checked=\"true\"/>滚球\n\n<table><tr><td>公司</td><td></td><td>欧洲指数</td><td>欧转亚盘</td><td>实际最新亚盘</td><td>进球数</td><td>变化</td><td><img src=\"fx.jpg\" alt=\"\"/></td></tr><tr><td>主胜</td><td>和局</td><td>客胜</td><td>主队</td><td>亚让</td><td>客队</td><td>主队</td><td>亚让</td><td>客队</td><td>大球</td><td>盘口</td><td>小球</td></tr><tr><td>澳*</td><td>初</td><td>1.98</td><td>3.53</td><td>3.07</td><td>0.975</td><td>半球</td><td>0.875</td><td>0.98</td><td>半球</td><td>0.86</td><td>0.91</td><td>2.5/3</td><td>0.89</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=1\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.09</td><td>3.55</td><td>2.83</td><td>1.10</td><td>半球</td><td>0.75</td><td>0.82</td><td>平/半</td><td>1.02</td><td>0.84</td><td>2.5/3</td><td>0.96</td></tr><tr><td>Crow*</td><td>初</td><td>1.98</td><td>3.60</td><td>3.65</td><td>0.975</td><td>半球</td><td>0.875</td><td>0.98</td><td>半球</td><td>0.90</td><td>0.92</td><td>2.5/3</td><td>0.94</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=3\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.13</td><td>3.60</td><td>3.40</td><td>0.85</td><td>平/半</td><td>1.00</td><td>0.84</td><td>平/半</td><td>1.05</td><td>0.85</td><td>2.5/3</td><td>1.03</td></tr><tr><td>36*</td><td>初</td><td>1.91</td><td>3.60</td><td>3.75</td><td>0.925</td><td>半球</td><td>0.925</td><td>0.98</td><td>半球</td><td>0.88</td><td>0.93</td><td>2.5/3</td><td>0.93</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=8\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.10</td><td>3.50</td><td>3.40</td><td>1.10</td><td>半球</td><td>0.75</td><td>0.83</td><td>平/半</td><td>1.03</td><td>0.85</td><td>2.5/3</td><td>1.00</td></tr><tr><td>易*</td><td>初</td><td>1.95</td><td>3.40</td><td>4.10</td><td>0.95</td><td>半球</td><td>0.90</td><td>1.22</td><td>半/一</td><td>0.76</td><td>0.89</td><td>2.5/3</td><td>0.91</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=12\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.15</td><td>3.50</td><td>3.40</td><td>0.875</td><td>平/半</td><td>0.975</td><td>0.85</td><td>平/半</td><td>1.05</td><td>0.87</td><td>2.5/3</td><td>1.00</td></tr><tr><td>伟*</td><td>初</td><td>1.95</td><td>3.60</td><td>3.50</td><td>0.95</td><td>半球</td><td>0.90</td><td>0.95</td><td>半球</td><td>0.84</td><td>0.90</td><td>2.5/3</td><td>0.89</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=14\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.10</td><td>3.40</td><td>3.30</td><td>1.10</td><td>半球</td><td>0.75</td><td>0.80</td><td>平/半</td><td>1.00</td><td>0.85</td><td>2.5/3</td><td>0.94</td></tr><tr><td>明*</td><td>初</td><td>1.98</td><td>3.45</td><td>3.50</td><td>0.975</td><td>半球</td><td>0.875</td><td>0.94</td><td>半球</td><td>0.94</td><td>0.92</td><td>2.5/3</td><td>0.94</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=17\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.19</td><td>3.60</td><td>3.15</td><td>0.95</td><td>平/半</td><td>0.90</td><td>0.89</td><td>平/半</td><td>1.05</td><td>0.90</td><td>2.5/3</td><td>1.02</td></tr><tr><td>12*</td><td>初</td><td>1.98</td><td>3.45</td><td>3.50</td><td>0.975</td><td>半球</td><td>0.875</td><td>0.94</td><td>半球</td><td>0.94</td><td>0.92</td><td>2.5/3</td><td>0.94</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=24\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.19</td><td>3.60</td><td>3.15</td><td>0.95</td><td>平/半</td><td>0.90</td><td>0.89</td><td>平/半</td><td>1.05</td><td>0.90</td><td>2.5/3</td><td>1.02</td></tr><tr><td>利*</td><td>初</td><td>2.00</td><td>3.34</td><td>3.32</td><td>1.00</td><td>半球</td><td>0.85</td><td>1.00</td><td>半球</td><td>0.90</td><td>0.96</td><td>2.5/3</td><td>0.92</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=31\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.16</td><td>3.51</td><td>3.29</td><td>0.875</td><td>平/半</td><td>0.975</td><td>0.88</td><td>平/半</td><td>1.06</td><td>0.87</td><td>2.5/3</td><td>1.05</td></tr><tr><td>盈*</td><td>初</td><td>1.98</td><td>3.84</td><td>3.53</td><td>0.975</td><td>半球</td><td>0.875</td><td>0.98</td><td>半球</td><td>0.90</td><td>0.91</td><td>2.5/3</td><td>0.95</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=35\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.12</td><td>3.81</td><td>3.20</td><td>0.85</td><td>平/半</td><td>1.00</td><td>0.87</td><td>平/半</td><td>1.05</td><td>0.88</td><td>2.5/3</td><td>1.02</td></tr><tr><td>18*</td><td>初</td><td>1.83</td><td>3.80</td><td>3.90</td><td>0.825</td><td>半球</td><td>1.025</td><td>0.82</td><td>半球</td><td>0.95</td><td>0.82</td><td>2.5/3</td><td>0.94</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=42\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.15</td><td>3.50</td><td>3.40</td><td>0.875</td><td>平/半</td><td>0.975</td><td>0.81</td><td>平/半</td><td>1.02</td><td>0.85</td><td>2.5/3</td><td>0.98</td></tr><tr><td>平*</td><td>初</td><td>2.19</td><td>3.46</td><td>3.20</td><td>0.95</td><td>平/半</td><td>0.90</td><td>0.90</td><td>平/半</td><td>0.92</td><td>1.00</td><td>2.5/3</td><td>0.80</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=47\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>2.14</td><td>3.50</td><td>3.68</td><td>0.875</td><td>平/半</td><td>0.975</td><td>0.85</td><td>平/半</td><td>1.09</td><td>0.92</td><td>2.5/3</td><td>0.99</td></tr><tr><td>香港马*</td><td>初</td><td>1.69</td><td>3.60</td><td>3.80</td><td>1.10</td><td>半/一</td><td>0.75</td><td>1.03</td><td>半/一</td><td>0.75</td><td>0.83</td><td>2.5/3</td><td>0.87</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx?id=2993906&amp;companyID=48\">详</a></td><td><img src=\"sub.jpg\" alt=\"\"/></td></tr><tr><td>即时</td><td>1.90</td><td>3.50</td><td>3.10</td><td>0.90</td><td>半球</td><td>0.95</td><td>0.79</td><td>平/半</td><td>1.02</td><td>0.74</td><td>2.5/3</td><td>0.97</td></tr><tr><td>威*</td><td>初</td><td>1.85</td><td>3.60</td><td>3.80</td><td>0.85</td><td>半球</td><td>1.00</td><td>0.95</td><td>半球</td><td>0.80</td><td>0.62</td><td>2.5</td><td>1.20</td><td><a href=\"https://vip.titan007.com/changeDetail/handicap.aspx"
+}

@@ -12,55 +12,19 @@ import uuid
 from typing import Any
 
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingRegressor
+from .v11_research import build_pregame_score_examples, build_live_score_features, fit_v11_ridge_score_models
 
 from .dataset_store import DatasetStore
 from .decision import evaluate_two_sides
 from .recommendation_gate import evaluate_direction
 from .market_simulation import simulate_markets
 from .page_snapshot import validate_page_snapshot
-from .train_history import build_live_features, game_time, make_examples, team_name, final
+from .train_history import game_time, final
 
 
 def _fit_score_models(x: np.ndarray, home_y: np.ndarray, away_y: np.ndarray):
-    n = len(x)
-    cut = int(n * 0.8)
-    if cut < 100 or n - cut < 30:
-        raise ValueError("insufficient chronological history; require >=100 train and >=30 validation rows")
-
-    def model():
-        return HistGradientBoostingRegressor(
-            max_iter=250, learning_rate=0.05, max_leaf_nodes=15,
-            l2_regularization=2, random_state=42,
-        )
-
-    home_validation = model().fit(x[:cut], home_y[:cut])
-    away_validation = model().fit(x[:cut], away_y[:cut])
-    home_residual = home_y[cut:] - home_validation.predict(x[cut:])
-    away_residual = away_y[cut:] - away_validation.predict(x[cut:])
-    home_std = float(max(np.std(home_residual, ddof=1), 5.0))
-    away_std = float(max(np.std(away_residual, ddof=1), 5.0))
-    if np.std(home_residual) > 1e-9 and np.std(away_residual) > 1e-9:
-        correlation = float(np.corrcoef(home_residual, away_residual)[0, 1])
-        if not math.isfinite(correlation):
-            correlation = 0.0
-    else:
-        correlation = 0.0
-    correlation = float(np.clip(correlation, -0.8, 0.8))
-
-    home_final = model().fit(x, home_y)
-    away_final = model().fit(x, away_y)
-    metrics = {
-        "training_samples": int(cut),
-        "validation_samples": int(n - cut),
-        "home_score_mae": float(np.mean(np.abs(home_residual))),
-        "away_score_mae": float(np.mean(np.abs(away_residual))),
-        "home_score_rmse": float(np.sqrt(np.mean(home_residual ** 2))),
-        "away_score_rmse": float(np.sqrt(np.mean(away_residual ** 2))),
-        "residual_correlation": correlation,
-    }
-    paired_residuals = np.column_stack([home_residual, away_residual])
-    return home_final, away_final, home_std, away_std, correlation, metrics, paired_residuals
+    """V11 standardized Ridge score model with paired chronological residuals."""
+    return fit_v11_ridge_score_models(x, home_y, away_y, alpha=10.0)
 
 
 def run_nba_prediction_from_history(
@@ -69,7 +33,7 @@ def run_nba_prediction_from_history(
     *,
     database_path: str,
     min_training_rows: int = 150,
-    model_version: str = "NBA-V10.2-SCORE-BASELINE",
+    model_version: str = "NBA-V11-RIDGE-ELO-EXPERIMENTAL",
     n_simulations: int = 200_000,
     min_edge: float = 0.025,
     min_ev: float = 0.02,
@@ -88,7 +52,7 @@ def run_nba_prediction_from_history(
         if final(game) and game_time(game) < event_time
     ]
     excluded = len(historical_games) - len(pregame)
-    x_rows, home_y, away_y, dates, _ = make_examples(pregame)
+    x_rows, home_y, away_y, dates = build_pregame_score_examples(pregame, include_elo=True)
     if len(x_rows) < min_training_rows:
         raise ValueError(
             f"only {len(x_rows)} usable pregame training rows; need {min_training_rows}"
@@ -97,8 +61,8 @@ def run_nba_prediction_from_history(
     hy = np.asarray(home_y, dtype=float)
     ay = np.asarray(away_y, dtype=float)
     home_model, away_model, home_std, away_std, corr, fit_metrics, paired_residuals = _fit_score_models(x, hy, ay)
-    live_x, feature_audit = build_live_features(
-        historical_games, snapshot.home_team, snapshot.away_team, event_time
+    live_x, feature_audit = build_live_score_features(
+        historical_games, snapshot.home_team, snapshot.away_team, event_time, home_advantage=65.0
     )
     expected_home = float(home_model.predict(live_x)[0])
     expected_away = float(away_model.predict(live_x)[0])

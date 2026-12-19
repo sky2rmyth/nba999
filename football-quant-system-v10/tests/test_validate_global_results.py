@@ -35,5 +35,5 @@ def test_wfd_keeps_provider_competition_and_penalty_fields():
           round="Round 1",home_team_id=None,away_team_id=None,full_time=None,
           pen_home=5,pen_away=4,source_row_id="WFD-1")
     out=validate_frame(pd.DataFrame([r]))
-    assert out.iloc[0].competition_id=="WFD:comp eng"
+    assert out.iloc[0].competition_id=="WFD:comp england premier league"
     assert out.iloc[0].result_scope=="PENALTY_SHOOTOUT"

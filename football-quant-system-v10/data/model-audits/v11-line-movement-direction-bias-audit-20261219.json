@@ -1,0 +1,41 @@
+{
+  "audit_id": "F-V11-BIAS-AUDIT-20261219-001",
+  "sport": "football",
+  "model_branch": "v11/football-experiments",
+  "created_at": "2026-12-19T20:00:00+08:00",
+  "trigger": "User challenged repeated away-handicap/under lean and asked whether line moves imply fixed betting directions or bookmaker traps.",
+  "finding": {
+    "line_move_is_not_a_pick": true,
+    "upward_handicap_move_does_not_automatically_mean_back_favorite": true,
+    "downward_handicap_move_does_not_automatically_mean_back_underdog": true,
+    "upward_total_move_does_not_automatically_mean_over": true,
+    "downward_total_move_does_not_automatically_mean_under": true,
+    "bookmaker_trap_claim_requires_evidence": true,
+    "repeated_away_handicap_under_lean_is_a_bias_audit_trigger": true
+  },
+  "mandatory_v11_review": [
+    "Evaluate both sides of every market independently on the exact same line and timestamp.",
+    "Compare model fair probability and expected value against de-vigged market probability; do not select the side with the higher raw probability alone.",
+    "Track opening-to-live line and price changes separately; retain bookmaker, timestamp, line, and odds.",
+    "Check whether line movement is broad bookmaker consensus or isolated outlier movement.",
+    "Test whether price movement confirms or contradicts line movement.",
+    "Record team news, lineup, injuries, schedule, motivation, weather and match context only when sourced and timestamped.",
+    "Classify movement as information-supported, market-flow/heat, price-protection, possible bait/trap, or unexplained; 'trap' must remain a hypothesis unless independently evidenced.",
+    "Run a directional-bias report by market, league, favorite/underdog, home/away, line movement direction and odds band.",
+    "Compare recommendation frequency and realized calibration for favorite vs underdog, over vs under; inspect whether the model has a systematic under/away-side bias.",
+    "Do not force a recommendation to balance directions. Choose either side only when its own calibrated edge/EV gates pass; otherwise label analytical lean and HOLD."
+  ],
+  "case_3018903": {
+    "archive_id": "F-V11-20261219-3018903-001",
+    "prior_directional_lean": {
+      "1x2": "home",
+      "asian_handicap": "away +1.0/+1.25",
+      "total_3_5": "under"
+    },
+    "status": "directional lean only; not a production V11 calibrated recommendation",
+    "review_note": "Prior analysis leaned away + handicap and under without a completed V11 production simulation or calibrated market probability. Do not count it as a validated model pick."
+  },
+  "production_change": false,
+  "training_change": false,
+  "note": "This file records an audit requirement and does not claim the model code has already been changed or the bias has been empirically proven."
+}

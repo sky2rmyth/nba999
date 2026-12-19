@@ -1,0 +1,44 @@
+name: Football V11 research tests
+on:
+  push:
+    branches: [v11/integrated]
+    paths:
+      - "football-quant-system-v10/**"
+      - ".github/workflows/football-v11-research.yml"
+  pull_request:
+    branches: [v11/integrated]
+    paths:
+      - "football-quant-system-v10/**"
+      - ".github/workflows/football-v11-research.yml"
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: football-quant-system-v10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: football-quant-system-v10/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: PYTHONPATH=. pytest -q
+      - run: PYTHONPATH=. pytest -q tests/test_v11_research.py
+      - name: Run FOOTBALL V11 feedback shadow learning
+        run: PYTHONPATH=. python -m app.feedback_learning --date "$(date -u -d 'yesterday' +%F)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-v11-feedback-shadow
+          path: football-quant-system-v10/data/training/v11-feedback-shadow-*.json
+          if-no-files-found: error
+      - run: PYTHONPATH=. python -m app.run_v11_research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-v11-walk-forward-report
+          path: football-quant-system-v10/data/training/v11-walk-forward-report.json
+          if-no-files-found: error

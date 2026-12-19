@@ -1,0 +1,270 @@
+{
+  "sport": "nba",
+  "competition": "NBA",
+  "event_id": "729035",
+  "match_number": "NBA-00000006",
+  "captured_at": "2026-12-19T21:23:15+08:00",
+  "source_url": "https://nba.titan007.com/analysis/729035.htm",
+  "page_title": "达拉斯独行侠 VS 芝加哥公牛(2026-2027赛季NBA)-数据分析-新球体育-球探体育",
+  "page_update_time": "2026-12-19 21:23:15",
+  "home_team": "达拉斯独行侠",
+  "away_team": "芝加哥公牛",
+  "tipoff": "2026-12-20 09:00 +08:00",
+  "raw_handicap_convention": "NBA Titan007 display positive home handicap magnitude for home favorite; normalized home_spread=-raw_handicap. Direction remains provisional until historical ATS corroboration.",
+  "companies": [
+    [
+      "Crow*",
+      6.5,
+      229,
+      6.5,
+      227.5,
+      0.91,
+      0.95,
+      0.93,
+      0.93,
+      0.92,
+      0.92,
+      0.94,
+      0.9
+    ],
+    [
+      "澳*",
+      6.5,
+      228.5,
+      6.5,
+      227.5,
+      0.85,
+      0.87,
+      0.91,
+      0.81,
+      0.89,
+      0.83,
+      0.88,
+      0.84
+    ],
+    [
+      "易*",
+      6,
+      229,
+      6,
+      227.5,
+      0.94,
+      0.95,
+      0.92,
+      0.97,
+      0.96,
+      0.91,
+      0.92,
+      0.95
+    ],
+    [
+      "36*",
+      6.5,
+      227.5,
+      6.5,
+      227.5,
+      0.87,
+      0.95,
+      0.94,
+      0.89,
+      0.91,
+      0.91,
+      0.94,
+      0.89
+    ],
+    [
+      "伟*",
+      6.5,
+      228.5,
+      5.5,
+      228.5,
+      0.8,
+      0.95,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9
+    ],
+    [
+      "威*",
+      7.5,
+      227.5,
+      6.5,
+      227.5,
+      0.91,
+      0.91,
+      0.91,
+      0.91,
+      0.8,
+      0.95,
+      0.91,
+      0.91
+    ],
+    [
+      "Interwet*",
+      6.5,
+      227.5,
+      6.5,
+      227.5,
+      0.85,
+      0.85,
+      0.95,
+      0.85,
+      0.8,
+      0.9,
+      0.9,
+      0.9
+    ],
+    [
+      "立*",
+      6.5,
+      228.5,
+      6.5,
+      227.5,
+      0.85,
+      0.91,
+      0.91,
+      0.85,
+      0.91,
+      0.85,
+      0.91,
+      0.85
+    ],
+    [
+      "12*",
+      7,
+      227.5,
+      6,
+      227.5,
+      0.92,
+      0.9,
+      0.91,
+      0.97,
+      0.9,
+      0.9,
+      0.95,
+      0.91
+    ],
+    [
+      "利*",
+      6.5,
+      228.5,
+      6,
+      228,
+      0.93,
+      0.93,
+      0.92,
+      0.96,
+      0.92,
+      0.92,
+      0.98,
+      0.88
+    ],
+    [
+      "BWi*",
+      6.5,
+      228.5,
+      6.5,
+      227.5,
+      0.88,
+      0.95,
+      0.95,
+      0.88,
+      0.95,
+      0.88,
+      0.93,
+      0.88
+    ]
+  ],
+  "team_stats": {
+    "mavs": {
+      "record": "15-11",
+      "ppg": 113.2,
+      "opp_ppg": 111.8,
+      "net": 1.4,
+      "home_record": "9-5",
+      "home_ppg": 114.4,
+      "home_opp_ppg": 107.9,
+      "last6": "3-3",
+      "last6_ppg": 116.3,
+      "last6_opp_ppg": 110.2,
+      "last10_ppg": 115,
+      "last10_opp_ppg": 111,
+      "fg_pct": 46.7,
+      "three_pct": 33.6,
+      "rebounds": 43,
+      "assists": 26.7,
+      "steals": 9.9,
+      "turnovers": 14.3
+    },
+    "bulls": {
+      "record": "12-15",
+      "ppg": 115,
+      "opp_ppg": 118.5,
+      "net": -3.5,
+      "home_record": "6-9",
+      "away_record": "6-6",
+      "home_ppg": 117.7,
+      "home_opp_ppg": 117.9,
+      "last6": "4-2",
+      "last6_ppg": 112.3,
+      "last6_opp_ppg": 109,
+      "last10_ppg": 112,
+      "last10_opp_ppg": 110,
+      "fg_pct": 46.2,
+      "three_pct": 35.1,
+      "rebounds": 42.5,
+      "assists": 28.1,
+      "steals": 7.9,
+      "turnovers": 15.4
+    }
+  },
+  "injury_page_extract": {
+    "mavs": [
+      {
+        "player": "凯里-欧文",
+        "reason": "膝伤",
+        "status": "缺阵1周"
+      },
+      {
+        "player": "杰特-霍华德",
+        "reason": "膝伤",
+        "status": "缺阵1周"
+      },
+      {
+        "player": "PJ-华盛顿",
+        "reason": "手指受伤",
+        "status": "短期伤停"
+      },
+      {
+        "player": "德里克-莱夫利",
+        "reason": "右足部手术",
+        "status": "短期伤停"
+      }
+    ],
+    "bulls": [
+      {
+        "player": "凯莱布·威尔逊",
+        "reason": "手掌受伤",
+        "status": "短期伤停"
+      },
+      {
+        "player": "托比·阿瓦卡",
+        "reason": "受伤",
+        "status": "预计缺阵"
+      }
+    ]
+  },
+  "missing_fields": [
+    "moneyline_odds_not_present_in_main_analysis_table",
+    "official_starting_lineups_not_confirmed",
+    "player_level_advanced_metrics_not_encoded_in_score_model",
+    "spread_source_side_mapping_not_independently_verified",
+    "injury_status_requires_official_confirmation",
+    "no_official_moneyline_price"
+  ],
+  "market_observation_count": 44,
+  "source_note": "Manually transcribed from Titan007 page 729035. Company schema [company, opening_home_spread_magnitude, opening_total, live_home_spread_magnitude, live_total, opening_home_HK_odds, opening_away_HK_odds, live_home_HK_odds, live_away_HK_odds, opening_over_HK_odds, opening_under_HK_odds, live_over_HK_odds, live_under_HK_odds]. Hong Kong odds converted to decimal by adding 1 in runner. Historical ATS side-sign mapping remains provisional."
+}

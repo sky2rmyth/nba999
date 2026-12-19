@@ -1,0 +1,183 @@
+{
+  "sport": "football",
+  "model_version": "FOOTBALL-V11-TIME-DECAY-BIVARIATE-POISSON",
+  "history_source": "bundled OpenFootball CC0 results; competition_id=ENG_PL",
+  "odds_source": "Odds-API.io Historical Closing Odds Sample v1.1.0, CC BY 4.0",
+  "history_rows": 2253,
+  "odds_rows_bet365": 664,
+  "unique_odds_events": 231,
+  "predicted_events_by_market": {
+    "1x2": 231,
+    "asian_handicap": 168,
+    "total": 186
+  },
+  "skips": {},
+  "markets": {
+    "1x2": {
+      "market": "1x2",
+      "event_count": 231,
+      "train_count": 161,
+      "test_count": 70,
+      "method": "Platt scaling on chronological training period; untouched later test",
+      "status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "platt_parameters": {
+        "intercept": -0.32648938148012946,
+        "slope": 0.6153166899260969
+      },
+      "test_metrics": {
+        "raw_model": {
+          "brier": 0.2224736685808142,
+          "log_loss": 0.6357447857466584,
+          "ece": 0.1141593929657729,
+          "n": 70
+        },
+        "platt_calibrated": {
+          "brier": 0.2264709104607473,
+          "log_loss": 0.6451872694120441,
+          "ece": 0.07834498661157951,
+          "n": 70
+        },
+        "no_vig_market": {
+          "brier": 0.20962220997978964,
+          "log_loss": 0.6070906514200445,
+          "ece": 0.08197883717686588,
+          "n": 70
+        },
+        "platt_minus_market_brier": 0.016848700480957702,
+        "platt_minus_market_brier_event_bootstrap_95_ci": [
+          -0.010944354165376773,
+          0.04218725342543104
+        ],
+        "flat_stake_roi": -0.21845714285714288,
+        "priced_test_count": 70,
+        "flat_stake_roi_event_bootstrap_95_ci": [
+          -0.42854285714285706,
+          -0.015271428571428571
+        ],
+        "calibrated_ev_filter": {
+          "threshold": "calibrated_probability * decimal_odds > 1",
+          "bet_count": 9,
+          "flat_stake_roi": -0.3472222222222222,
+          "event_bootstrap_95_ci": [
+            -1.0,
+            0.625
+          ]
+        }
+      },
+      "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required"
+    },
+    "asian_handicap": {
+      "market": "asian_handicap",
+      "event_count": 168,
+      "train_count": 117,
+      "test_count": 51,
+      "method": "Platt scaling on chronological training period; untouched later test",
+      "status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "platt_parameters": {
+        "intercept": -0.29162649524150175,
+        "slope": 0.28683678472816043
+      },
+      "test_metrics": {
+        "raw_model": {
+          "brier": 0.26046068468700145,
+          "log_loss": 0.7150961130929073,
+          "ece": 0.06696521610104036,
+          "n": 51
+        },
+        "platt_calibrated": {
+          "brier": 0.2547061306171319,
+          "log_loss": 0.7026349839656031,
+          "ece": 0.06107109781912222,
+          "n": 51
+        },
+        "no_vig_market": {
+          "brier": 0.252927062828124,
+          "log_loss": 0.6990038439874393,
+          "ece": 0.048881605428094936,
+          "n": 51
+        },
+        "platt_minus_market_brier": 0.0017790677890079027,
+        "platt_minus_market_brier_event_bootstrap_95_ci": [
+          -0.015126315351995833,
+          0.01808680879235462
+        ],
+        "flat_stake_roi": -0.018137254901960737,
+        "priced_test_count": 51,
+        "flat_stake_roi_event_bootstrap_95_ci": [
+          -0.2828431372549019,
+          0.2504901960784314
+        ],
+        "calibrated_ev_filter": {
+          "threshold": "calibrated_probability * decimal_odds > 1",
+          "bet_count": 1,
+          "flat_stake_roi": 0.9750000000000001,
+          "event_bootstrap_95_ci": [
+            0.9750000000000001,
+            0.9750000000000001
+          ]
+        }
+      },
+      "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required"
+    },
+    "total": {
+      "market": "total",
+      "event_count": 186,
+      "train_count": 130,
+      "test_count": 56,
+      "method": "Platt scaling on chronological training period; untouched later test",
+      "status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "platt_parameters": {
+        "intercept": -0.6247423447990319,
+        "slope": 0.9848023846886356
+      },
+      "test_metrics": {
+        "raw_model": {
+          "brier": 0.24600584064294276,
+          "log_loss": 0.6854807251698876,
+          "ece": 0.11262306118119635,
+          "n": 56
+        },
+        "platt_calibrated": {
+          "brier": 0.2541319401202513,
+          "log_loss": 0.7015160616146253,
+          "ece": 0.12231548444693299,
+          "n": 56
+        },
+        "no_vig_market": {
+          "brier": 0.24858669855191193,
+          "log_loss": 0.6903203925741147,
+          "ece": 0.07409554730983323,
+          "n": 56
+        },
+        "platt_minus_market_brier": 0.005545241568339386,
+        "platt_minus_market_brier_event_bootstrap_95_ci": [
+          -0.025783991981801653,
+          0.03684808314221472
+        ],
+        "flat_stake_roi": -0.05133928571428575,
+        "priced_test_count": 56,
+        "flat_stake_roi_event_bootstrap_95_ci": [
+          -0.2941964285714286,
+          0.19464285714285715
+        ],
+        "calibrated_ev_filter": {
+          "threshold": "calibrated_probability * decimal_odds > 1",
+          "bet_count": 1,
+          "flat_stake_roi": -1.0,
+          "event_bootstrap_95_ci": [
+            -1.0,
+            -1.0
+          ]
+        }
+      },
+      "promotion_gate": "research-only; paired Brier and flat-stake ROI event-bootstrap intervals are reported; manual promotion review still required"
+    }
+  },
+  "promotion": "NOT_PROMOTED: research-only; one-vs-rest directional selection, closing-price sample, limited seasons, no opening-price replay",
+  "warnings": [
+    "All target-day bundled results are excluded from pre-match history.",
+    "Only one Bet365 closing quote per event-market is used; bookmaker rows are not independent samples.",
+    "Asian handicap and totals half-win/half-loss/push events are excluded from binary probability calibration.",
+    "This report does not prove executable edge or support production calibration promotion."
+  ]
+}

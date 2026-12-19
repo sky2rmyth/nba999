@@ -1,0 +1,74 @@
+{
+  "snapshot_id": "titan007-football-3004001-20261219104706",
+  "sport": "football",
+  "match_id": "3004001",
+  "competition": "英超",
+  "round": 16,
+  "season": "2026-2027",
+  "kickoff_beijing": "2026-12-19T20:30:00+08:00",
+  "home_team": "布伦特福德",
+  "away_team": "纽卡斯尔",
+  "source_url": "https://zq.titan007.com/analysis/3004001sb.htm",
+  "captured_at": "2026-12-19T10:47:06+08:00",
+  "capture_type": "structured_page_extraction_summary",
+  "raw_html_archived": false,
+  "team_stats": {
+    "home": {
+      "rank": 5,
+      "goals_for": 28,
+      "goals_against": 13,
+      "avg_goals_for": 1.87,
+      "avg_goals_against": 0.87,
+      "home_goals_for": 16,
+      "home_goals_against": 5,
+      "home_avg_goals_for": 2,
+      "home_avg_goals_against": 0.63,
+      "last6_goals_for": 12,
+      "last6_goals_against": 4
+    },
+    "away": {
+      "rank": 10,
+      "goals_for": 21,
+      "goals_against": 20,
+      "avg_goals_for": 1.4,
+      "avg_goals_against": 1.33,
+      "away_goals_for": 11,
+      "away_goals_against": 9,
+      "away_avg_goals_for": 1.57,
+      "away_avg_goals_against": 1.29,
+      "last6_goals_for": 9,
+      "last6_goals_against": 5
+    }
+  },
+  "odds": {
+    "asian_handicap": {
+      "opening": "布伦特福德 -0.5",
+      "current": "布伦特福德 -0.5（多数公司）"
+    },
+    "european_odds_example": {
+      "bookmaker": "Crown",
+      "opening": {
+        "home": 1.81,
+        "draw": 4.4,
+        "away": 3.85
+      },
+      "current": {
+        "home": 2.05,
+        "draw": 3.7,
+        "away": 3.5
+      }
+    },
+    "total_goals": {
+      "opening": 3.25,
+      "current": 3
+    },
+    "market_movement": "主胜赔率普遍上调，平局与客胜赔率下降；大小球由3/3.5降至3"
+  },
+  "page_context": "布伦特福德联赛排名第五，主场防守数据较好；纽卡斯尔排名第十，客场有竞争力。页面情报提及布伦特福德后防伤停及纽卡对抗、长传特点。",
+  "limitations": [
+    "此记录为页面结构化提取摘要，并非网页原始HTML或完整逐公司赔率快照",
+    "伤停信息未独立验证",
+    "无经验证的V11模型概率校准结果",
+    "未执行真实蒙特卡洛模拟"
+  ]
+}

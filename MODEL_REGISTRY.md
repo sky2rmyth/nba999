@@ -1,0 +1,56 @@
+# Canonical model registry — V11 integrated
+
+This branch is the single integration target for all three independent sports models.
+
+## Canonical layout
+
+| Sport | Package | Prediction workflow | Tests / research workflow |
+|---|---|---|---|
+| NBA | `nba-quant-system-v10/` | `nba-v11-predict.yml` | `nba-v11-settlement-ledger.yml`, `nba-v11-tests.yml`, `nba-v11-research.yml`, `nba-v11-market-calibration.yml` |
+| CBA | `cba-quant-system-v10/` | `cba-v11-predict.yml` | `cba-v11-settlement-ledger.yml`, `cba-v11-tests.yml`, `cba-v11-research.yml` |
+| Football | `football-quant-system-v10/` | `football-v11-predict.yml` | `football-v11-settlement-ledger.yml`, `football-v11-tests.yml`, `football-v11-research.yml`, `football-v11-market-validation.yml` |
+
+## Isolation rules
+
+- The three sport packages retain independent source code, datasets, feature pipelines, model artifacts, simulations, settlement logic, and archives.
+- No training rows, market labels, calibrators, or weights may cross sports.
+- Every prediction must record sport, package/model version, code commit, event ID, market, line, price, source snapshot, decision time, probability provenance, and settlement status.
+- A workflow success means execution succeeded; it does not mean the model is promoted or profitable.
+- Current V11 outputs remain research/directional-only unless the sport/market model card explicitly records a passed promotion gate. Default decision remains NO_BET when market calibration or sign verification is missing.
+
+## Version naming
+
+- V10 score baselines are retained as baselines and historical comparators.
+- V11 is the current experimental candidate family for each sport, not an assertion that every market is production-ready.
+- V11.1 and later are candidate revisions inside the relevant sport package. Never create a new top-level model version without updating this registry and the corresponding model card.
+- Shadow/research runs are separate from page-capture predictions and must never be labeled as production inference.
+
+## Canonical entry points
+
+- NBA: `nba-quant-system-v10/scripts/run_prediction.py`
+- CBA: `cba-quant-system-v10/scripts/run_prediction.py`
+- Football: `football-quant-system-v10/scripts/run_prediction.py`
+
+The three prediction workflows are deliberately named by sport to avoid the old same-name `predict.yml` collision. Each prediction workflow also appends the page's bookmaker observations to that sport's idempotent market-history ledger; settlement workflows separately turn verified final scores into frozen-line settlement records. They all target the `v11/integrated` branch and only respond to their own package's page-capture paths or explicit workflow dispatch.
+
+
+## Shared archive
+
+The root `archive-write.yml` and `scripts/github_archive.py` are a human-readable, multi-sport append-only audit archive. They are not a model-training source and do not replace the sport-specific SQLite/JSONL prediction, market-history, and settlement archives.
+
+## New capture intake
+
+Automatic page-capture prediction is restricted to new files placed under the sport-specific inbox:
+- NBA: `nba-quant-system-v10/data/page-captures/inbox/*.json`
+- CBA: `cba-quant-system-v10/data/page-captures/inbox/*.json`
+- Football: `football-quant-system-v10/data/page-captures/inbox/*.json`
+
+Existing page-capture history is retained but is not automatically replayed when the integration branch is first created. Manual workflow dispatch remains available for an explicitly selected capture path. This prevents old snapshots, smoke fixtures, and incomplete historical captures from being mistaken for new prediction requests.
+
+## Legacy isolation
+
+The pre-V11 Supabase-era NBA package and its manual/scheduled workflows are moved under `archive/` and are not active GitHub Actions workflows. Their source is retained for historical recovery only. Do not use them for new predictions.
+
+## Cleanup policy
+
+Historical records, snapshots, settlement ledgers, and model artifacts are retained. Legacy branches and old V10 directories are not deleted until a verified replacement and archive-integrity check exist. Duplicate shared workflow names are not copied into this branch; the sport-specific workflows above are canonical.

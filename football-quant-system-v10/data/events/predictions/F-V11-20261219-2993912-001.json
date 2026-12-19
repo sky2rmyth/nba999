@@ -1,0 +1,75 @@
+{
+  "prediction_id": "F-V11-20261219-2993912-001",
+  "event_id": "prediction:F-V11-20261219-2993912-001",
+  "ledger_event_id": "prediction:F-V11-20261219-2993912-001",
+  "event_type": "prediction",
+  "sport": "football",
+  "model_version": "FOOTBALL-V11-page-based-independent-Poisson-proxy-unvalidated",
+  "captured_date": "2026-12-19",
+  "event_time": "2026-12-19T22:00:00+08:00",
+  "home_team": "萨索洛",
+  "away_team": "帕尔马",
+  "competition": "意甲",
+  "match_id": "2993912",
+  "source_url": "https://zq.titan007.com/analysis/2993912sb.htm",
+  "snapshot_id": "titan007-football-2993912-20261219-page-analysis",
+  "snapshot_path": "football-quant-system-v10/data/page-captures/2026-12-19/football-2993912-page-analysis.json",
+  "status": "pre_match_unsettled",
+  "confidence": "low",
+  "probabilities": {
+    "source": "本次对话页面数据基础上的泊松近似复算；未运行仓库V11生产管线，未经过本联赛滚动校准，不可视为生产级概率",
+    "home_win": 0.45,
+    "draw": 0.268,
+    "away_win": 0.282,
+    "home_minus_0_5_win": 0.45,
+    "away_plus_0_5_cover": 0.55,
+    "over_2_5": 0.443,
+    "under_2_5": 0.557,
+    "goal_expectation_home": 1.4,
+    "goal_expectation_away": 1.05
+  },
+  "recommendations": [
+    {
+      "market": "1x2",
+      "selection": "萨索洛主胜",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": 0.45,
+      "reason": "主场优势及客队客场进攻偏弱；主胜概率不足五成，市场欧赔上调削弱信心。"
+    },
+    {
+      "market": "asian_handicap",
+      "line": -0.5,
+      "selection": "帕尔马 +0.5",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": 0.55,
+      "reason": "主让半球下客队受让覆盖包含平局；这是覆盖概率，不代表客胜概率更高。"
+    },
+    {
+      "market": "total",
+      "line": 2.5,
+      "selection": "小于2.5",
+      "decision": "LEAN_LOW_CONFIDENCE",
+      "probability": 0.557,
+      "reason": "总球盘口由2.75降至2.5且帕尔马客场进球偏低；萨索洛主场失球偏高构成反向风险。"
+    }
+  ],
+  "selection": "胜平负：萨索洛主胜；亚洲让球：帕尔马+0.5；大小球：小2.5。三项均为低信心方向记录，不代表已验证投注价值。",
+  "consistency_check": {
+    "status": "passed",
+    "rule": "主胜与客队+0.5方向可以同时作为不同市场的概率判断：主队胜率45%，客队+0.5覆盖概率55%；大小球独立计算。",
+    "handicap_mapping": "页面主队萨索洛让半球，标准化主队盘口为-0.5；客队受让+0.5。"
+  },
+  "simulation": {
+    "executed": false,
+    "runs": 0,
+    "method": "not executed; probability figures are provisional Poisson approximation",
+    "qualification": "不得将本记录描述为V11正式模拟输出。"
+  },
+  "limitations": [
+    "V11实验模型未晋升为生产基线，校准未通过正式晋升门槛。",
+    "本场未执行仓库V11完整预测入口或真实Monte Carlo模拟。",
+    "页面球队数据与盘口已记录；缺少本场独立xG、伤停和完整逐笔盘口。",
+    "所有概率为临时估算，需赛后核验，不应用于声称已验证的投注优势。"
+  ],
+  "prediction_summary": "萨索洛主胜45.0%；帕尔马+0.5覆盖55.0%；小2.5约55.7%。比分参考1-0、1-1。低信心、非生产校准输出。"
+}

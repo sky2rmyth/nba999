@@ -1,0 +1,64 @@
+{
+  "sport": "football",
+  "result_source": "Public match results cross-checked against BetExplorer and Football Mania",
+  "results": [
+    {
+      "sport": "football",
+      "status": "final",
+      "match_id": "2993909",
+      "home_team": "弗洛西诺尼",
+      "away_team": "拉齐奥",
+      "final_score": {
+        "home": 2,
+        "away": 6
+      },
+      "source_url": "https://football-mania.com/agenda/2026-12-18",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "Football Mania; cross-checked BetExplorer"
+    },
+    {
+      "sport": "football",
+      "status": "final",
+      "match_id": "2996249",
+      "home_team": "特尔斯达",
+      "away_team": "威廉二世",
+      "final_score": {
+        "home": 2,
+        "away": 0
+      },
+      "source_url": "https://football-mania.com/agenda/2026-12-18",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "Football Mania; cross-checked BetExplorer"
+    },
+    {
+      "sport": "football",
+      "status": "final",
+      "match_id": "3018905",
+      "home_team": "拜仁慕尼黑",
+      "away_team": "云达不莱梅",
+      "final_score": {
+        "home": 2,
+        "away": 0
+      },
+      "source_url": "https://football-mania.com/agenda/2026-12-18",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "Football Mania; cross-checked BetExplorer"
+    },
+    {
+      "sport": "football",
+      "status": "final",
+      "match_id": "3019228",
+      "home_team": "科特布斯",
+      "away_team": "荷尔斯泰因",
+      "final_score": {
+        "home": 1,
+        "away": 0
+      },
+      "source_url": "https://football-mania.com/agenda/2026-12-18",
+      "verified_at": "2026-12-19T14:00:00+08:00",
+      "result_source": "Football Mania; cross-checked BetExplorer"
+    }
+  ],
+  "settlement_import_version": "v1-frozen-line-settlement",
+  "training_refresh_version": "v2-settlement-report"
+}

@@ -1,0 +1,126 @@
+{
+  "prediction_id": "F-V10-20261218-3019228-SAMPLE-001",
+  "sport": "football",
+  "model_family": "FOOTBALL_V10_INDEPENDENT",
+  "model_status": "EXPERIMENTAL_SAMPLE_FORECAST",
+  "production_route_status": "HOLD_UNMAPPED_COMPETITION",
+  "event_id": "3019228",
+  "event_date": "2026-12-19T01:30:00+08:00",
+  "competition": "德乙",
+  "home_team": "科特布斯",
+  "away_team": "荷尔斯泰因",
+  "source_snapshot_id": "titan007-football-3019228-20261218201659",
+  "forecast_created_at": "2026-12-18T20:16:59+08:00",
+  "method": {
+    "model": "market-anchored independent Poisson score simulation",
+    "simulations": 500000,
+    "random_seed": 3019228,
+    "lambda_home": 1.1,
+    "lambda_away": 1.8,
+    "calibration_note": "Exploratory sample forecast. Goal-rate parameters are provisional and market-anchored against the contemporaneous 1X2 and total-goals market, then used to generate score distributions. Not a validated out-of-sample V10 production prediction. Do not treat as independently proven edge.",
+    "inputs": [
+      "Titan007 15-company opening/live odds snapshot",
+      "home/away season and recent-form summaries extracted from the match page",
+      "injury and tactical notes from the match page; not independently confirmed"
+    ]
+  },
+  "probabilities": {
+    "home_win": 0.231842,
+    "draw": 0.23063,
+    "away_win": 0.537528,
+    "away_win_by_2_or_more": 0.301702,
+    "away_win_by_exactly_1": 0.235826,
+    "away_not_win": 0.462472,
+    "over_3_goals": 0.329514,
+    "exactly_3_goals_push": 0.22438,
+    "under_3_goals": 0.446106
+  },
+  "top_scorelines": [
+    {
+      "score": "1-1",
+      "probability": 0.10823
+    },
+    {
+      "score": "0-1",
+      "probability": 0.099418
+    },
+    {
+      "score": "1-2",
+      "probability": 0.098126
+    },
+    {
+      "score": "0-2",
+      "probability": 0.089354
+    },
+    {
+      "score": "2-1",
+      "probability": 0.060712
+    },
+    {
+      "score": "1-0",
+      "probability": 0.060434
+    },
+    {
+      "score": "1-3",
+      "probability": 0.058604
+    },
+    {
+      "score": "0-0",
+      "probability": 0.055202
+    }
+  ],
+  "market_decisions": [
+    {
+      "market": "1x2",
+      "selection": "荷尔斯泰因胜",
+      "reference_decimal_odds": 1.74,
+      "model_probability": 0.537528,
+      "expected_roi": -0.064701,
+      "decision": "PASS",
+      "reason": "方向支持客胜，但1.74价格不足以覆盖模型风险。"
+    },
+    {
+      "market": "asian_handicap",
+      "selection": "荷尔斯泰因 -0.75",
+      "reference_decimal_odds": 1.95,
+      "model_probability_components": {
+        "win_by_2_or_more": 0.301702,
+        "win_by_exactly_1_half_win": 0.235826,
+        "not_win": 0.462472
+      },
+      "expected_roi": -0.063838,
+      "decision": "PASS",
+      "reason": "客队方向占优，但赢两球概率不足以支撑-0.75的当前价格。"
+    },
+    {
+      "market": "total",
+      "selection": "小于3球（亚洲盘 Under 3.0）",
+      "reference_decimal_odds": 2.05,
+      "model_probability_components": {
+        "under_3": 0.446106,
+        "push_at_3": 0.22438,
+        "over_3": 0.329514
+      },
+      "expected_roi": 0.138897,
+      "decision": "SAMPLE_LEAN",
+      "reason": "模型分布下小3有正向价格空间；3球走水。由于参数未经联赛级历史验证，只作为样本倾向，不列为生产级强推。"
+    }
+  ],
+  "sample_conclusion": {
+    "primary_direction": "荷尔斯泰因胜",
+    "best_sample_price_signal": "小3 @2.05",
+    "confidence": "LOW_TO_MODERATE",
+    "predicted_score": "1-1 / 1-2",
+    "formal_v10_recommendation": "NOT_ISSUED",
+    "reason": "德乙当前未映射到经过验证的生产模型；本预测为用户明确要求的训练样本输出。"
+  },
+  "archive_requirements": {
+    "retain_page_snapshot": true,
+    "retain_market_observations": true,
+    "retain_model_parameters": true,
+    "retain_simulation_probabilities": true,
+    "retain_market_decisions": true,
+    "settle_after_match": true,
+    "include_in_future_training_only_after_result_validation": true
+  }
+}

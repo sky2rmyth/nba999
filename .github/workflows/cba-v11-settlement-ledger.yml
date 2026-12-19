@@ -1,0 +1,78 @@
+name: CBA V11 prediction and settlement ledger
+on:
+  push:
+    branches: [v11/integrated]
+    paths:
+      - "cba-quant-system-v10/data/events/**/*.json"
+      - "cba-quant-system-v10/data/events/*.json"
+      - "cba-quant-system-v10/data/results/**/*.json"
+      - "cba-quant-system-v10/data/results/*.json"
+      - "cba-quant-system-v10/scripts/ledger_event_writer.py"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cba-v11-archive-serial
+  cancel-in-progress: false
+jobs:
+  append-events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: v11/integrated, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Convert verified final scores into frozen-line settlements
+        working-directory: cba-quant-system-v10
+        run: |
+          set -euo pipefail
+          mkdir -p data/results data/events/predictions data/events/settlements
+          while IFS= read -r -d '' file; do python scripts/ledger_event_writer.py --result "$file"; done < <(find data/results -type f -name '*.json' -print0 | sort -z)
+      - name: Append V11 prediction and settlement events idempotently
+        working-directory: cba-quant-system-v10
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            if python - "$file" <<'PY'
+          import json, sys
+          event = json.load(open(sys.argv[1], encoding="utf-8"))
+          sim = event.get("simulation") or {}
+          required = ("prediction_id", "snapshot_id", "model_version", "market", "selection", "decision")
+          valid = event.get("event_type") == "prediction" and all(event.get(k) is not None for k in required)
+          valid = valid and isinstance(event.get("recommendations"), list) and int(sim.get("runs", 0)) > 0 and sim.get("seed") is not None
+          raise SystemExit(0 if valid else 1)
+          PY
+            then
+              python scripts/ledger_event_writer.py "$file"
+            else
+              echo "Skipping legacy/non-canonical prediction event: $file"
+            fi
+          done < <(find data/events/predictions -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+          while IFS= read -r -d '' file; do
+            if python - "$file" <<'PY'
+          import json, sys
+          event = json.load(open(sys.argv[1], encoding="utf-8"))
+          valid = event.get("event_type") == "settlement"
+          valid = valid and event.get("status") in {"win", "loss", "push", "half_win", "half_loss", "void"}
+          valid = valid and event.get("home_score") is not None and event.get("away_score") is not None
+          raise SystemExit(0 if valid else 1)
+          PY
+            then
+              python scripts/ledger_event_writer.py "$file"
+            else
+              echo "Skipping incomplete settlement event: $file"
+            fi
+          done < <(find data/events/settlements -type f -name '*.json' ! -name '*.smoke.json' -print0 | sort -z)
+      - name: Install isolated model dependencies
+        working-directory: cba-quant-system-v10
+        run: python -m pip install -r requirements.txt
+      - name: Commit immutable ledgers
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cba-quant-system-v10/data/events/predictions cba-quant-system-v10/data/events/settlements cba-quant-system-v10/data/history
+          if git diff --cached --quiet; then echo "No new settlements or events."; exit 0; fi
+          git commit -m "Append CBA verified result settlements"
+          git pull --rebase origin v11/integrated
+          git push origin HEAD:v11/integrated

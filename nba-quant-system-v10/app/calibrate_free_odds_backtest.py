@@ -83,6 +83,35 @@ def finish(a):
       "flat_stake_roi":a["profit"]/a["bets"] if a["bets"] else None,
       "profit_units":a["profit"]}
 
+
+def probability_quality(probabilities, labels, bins=10):
+    """Out-of-sample probability quality: Brier, log loss, ECE and reliability bins."""
+    p = np.asarray(probabilities, dtype=float)
+    y = np.asarray(labels, dtype=float)
+    if p.ndim != 1 or y.ndim != 1 or len(p) != len(y) or len(p) == 0:
+        raise ValueError("probabilities and labels must be non-empty aligned vectors")
+    if not np.isfinite(p).all() or not np.isfinite(y).all() or np.any((p < 0) | (p > 1)) or np.any((y < 0) | (y > 1)):
+        raise ValueError("probabilities and labels must be finite values in [0,1]")
+    clipped = np.clip(p, 1e-8, 1-1e-8)
+    brier = float(np.mean((p-y)**2))
+    logloss = float(-np.mean(y*np.log(clipped) + (1-y)*np.log(1-clipped)))
+    edges = np.linspace(0.0, 1.0, bins+1)
+    reliability = []
+    ece = 0.0
+    for i in range(bins):
+        mask = (p >= edges[i]) & (p < edges[i+1] if i < bins-1 else p <= edges[i+1])
+        if not np.any(mask):
+            continue
+        confidence = float(np.mean(p[mask]))
+        observed = float(np.mean(y[mask]))
+        count = int(np.sum(mask))
+        ece += count/len(p) * abs(confidence-observed)
+        reliability.append({"bin_lower":float(edges[i]),"bin_upper":float(edges[i+1]),
+                            "count":count,"mean_probability":confidence,"observed_frequency":observed})
+    return {"brier":brier,"log_loss":logloss,"ece_10_bins":float(ece),
+            "sample_count":int(len(p)),"reliability_bins":reliability}
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--sport",choices=("nba",),required=True); args=ap.parse_args()
     path=DATA/"nba-model-odds-backtest.csv"
@@ -173,6 +202,8 @@ def main():
           "calibrator":{"type":"Platt logistic","slope":float(cal.coef_[0][0]),"intercept":float(cal.intercept_[0])},
           "test_conditional_brier_raw":float(np.mean((raw_arr-labels_arr)**2)),
           "test_conditional_brier_calibrated":float(np.mean((cal_arr-labels_arr)**2)),
+          "raw_probability_quality":probability_quality(raw_arr,labels_arr),
+          "calibrated_probability_quality":probability_quality(cal_arr,labels_arr),
           "raw_model_test":finish(raw_acc),"market_favourite_test":finish(fav_acc),
           "calibrated_model_test":finish(cal_acc)}
     (DATA/"nba-calibrated-market-backtest.csv").write_text("",encoding="utf-8")

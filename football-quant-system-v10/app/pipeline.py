@@ -1,4 +1,4 @@
-"""End-to-end Football V10 snapshot -> history fit -> simulation -> market decisions."""
+"""End-to-end Football V11 snapshot -> recency-weighted history -> bivariate-Poisson simulation -> archive."""
 from __future__ import annotations
 from datetime import datetime,timezone
 import uuid
@@ -9,16 +9,16 @@ from .bundled_history import load_bundled_history
 from .consensus import aggregate_market_consensus
 from .competition import model_route
 from .decision import evaluate_1x2,evaluate_asian_handicap,evaluate_total,evaluate_two_way
-from .history import fit_football_history
-from .market_simulation import simulate_football
+from .v11_research import fit_time_weighted_strengths, dynamic_goal_rates
+from .market_simulation import simulate_football_v11
 from .page_snapshot import validate_page_snapshot
-from .score_model import estimate_goal_parameters
+from .score_model import GoalParameters
 from .recommendation_gate import evaluate_direction
 
 
 def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: list[dict[str,Any]]|None,
                             *,database_path: str,min_team_games: int=5,
-                            model_version: str="FOOTBALL-V10.1",n_simulations: int=200_000,
+                            model_version: str="FOOTBALL-V11-TIME-DECAY-BIVARIATE-POISSON",n_simulations: int=200_000,
                             min_edge: float=.02,min_ev: float=.01,
                             raw_page_content: str|None=None,code_commit: str|None=None):
     snap=validate_page_snapshot(snapshot_payload)
@@ -43,23 +43,27 @@ def run_football_prediction(snapshot_payload: dict[str,Any],historical_games: li
         return {"sport":"football","event_id":snap.event_id,"snapshot_id":snap.snapshot_id,
                 "competition":classification,"model_route":{"status":"HOLD","reason":"no historical rows for this exact competition_id"},
                 "status":"HOLD","results":[],"archive_counts":store.counts()}
-    fitted=fit_football_history(matching_history,snap.event_time,min_team_games)
+    fitted=fit_time_weighted_strengths(matching_history,snap.event_time,half_life_days=180.0,min_team_games=min_team_games)
     model_audit = {
-        "model_family": "V10 attack-defence goal baseline + Dixon-Coles simulation",
+        "model_family": "V11 180-day time-decayed attack-defence + bivariate Poisson simulation",
         "competition_id": classification["competition_id"],
         "historical_game_count": fitted["historical_game_count"],
         "excluded_future_games": fitted["excluded_future_games"],
         "as_of": fitted["as_of"],
         "teams_fitted": sorted(fitted["profiles"]),
         "min_team_games": min_team_games,
-        "market_probability_calibration": "NOT_AVAILABLE: no historical market labels in this pipeline call",
+        "market_probability_calibration": "NOT_PROMOTED: requires chronological out-of-sample market-label calibration",
+        "recency_half_life_days": 180.0,
+        "simulation_family": "bivariate_poisson_shared_component_5pct",
     }
     if snap.home_team not in fitted["profiles"] or snap.away_team not in fitted["profiles"]:
         raise ValueError("home/away team missing from fitted pre-kickoff history")
-    params=estimate_goal_parameters(fitted["profiles"][snap.home_team],
-        fitted["profiles"][snap.away_team],league_home_goals=fitted["league_home_goals"],
-        league_away_goals=fitted["league_away_goals"])
-    sim=simulate_football(snap.event_id,model_version,params,n_simulations=n_simulations)
+    lambda_home,lambda_away=dynamic_goal_rates(snap.home_team,snap.away_team,fitted,
+        shrinkage_games=8.0,home_advantage=1.0)
+    params=GoalParameters(lambda_home,lambda_away,0.0,12,
+        fitted["league_home_goals"],fitted["league_away_goals"])
+    sim=simulate_football_v11(snap.event_id,model_version,lambda_home,lambda_away,
+        n_simulations=n_simulations,shared_fraction=0.05,max_goals=12)
     results=[]
     for market in snap.markets:
         evaluation=None

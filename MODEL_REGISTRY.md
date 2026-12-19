@@ -6,9 +6,9 @@ This branch is the single integration target for all three independent sports mo
 
 | Sport | Package | Prediction workflow | Tests / research workflow |
 |---|---|---|---|
-| NBA | `nba-quant-system-v10/` | `nba-v11-predict.yml` | `nba-v11-tests.yml`, `nba-v11-research.yml`, `nba-v11-market-calibration.yml` |
-| CBA | `cba-quant-system-v10/` | `cba-v11-predict.yml` | `cba-v11-tests.yml`, `cba-v11-research.yml` |
-| Football | `football-quant-system-v10/` | `football-v11-predict.yml` | `football-v11-tests.yml`, `football-v11-research.yml` |
+| NBA | `nba-quant-system-v10/` | `nba-v11-predict.yml` | `nba-v11-settlement-ledger.yml`, `nba-v11-tests.yml`, `nba-v11-research.yml`, `nba-v11-market-calibration.yml` |
+| CBA | `cba-quant-system-v10/` | `cba-v11-predict.yml` | `cba-v11-settlement-ledger.yml`, `cba-v11-tests.yml`, `cba-v11-research.yml` |
+| Football | `football-quant-system-v10/` | `football-v11-predict.yml` | `football-v11-settlement-ledger.yml`, `football-v11-tests.yml`, `football-v11-research.yml`, `football-v11-market-validation.yml` |
 
 ## Isolation rules
 
@@ -31,8 +31,12 @@ This branch is the single integration target for all three independent sports mo
 - CBA: `cba-quant-system-v10/scripts/run_prediction.py`
 - Football: `football-quant-system-v10/scripts/run_prediction.py`
 
-The three prediction workflows are deliberately named by sport to avoid the old same-name `predict.yml` collision. They all target the `v11/integrated` branch and only respond to their own package's page-capture paths or explicit workflow dispatch.
+The three prediction workflows are deliberately named by sport to avoid the old same-name `predict.yml` collision. Each prediction workflow also appends the page's bookmaker observations to that sport's idempotent market-history ledger; settlement workflows separately turn verified final scores into frozen-line settlement records. They all target the `v11/integrated` branch and only respond to their own package's page-capture paths or explicit workflow dispatch.
 
+
+## Shared archive
+
+The root `archive-write.yml` and `scripts/github_archive.py` are a human-readable, multi-sport append-only audit archive. They are not a model-training source and do not replace the sport-specific SQLite/JSONL prediction, market-history, and settlement archives.
 
 ## New capture intake
 

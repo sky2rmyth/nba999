@@ -1,0 +1,35 @@
+name: Football V11 free historical market sample
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - v11/integrated
+    paths:
+      - "football-quant-system-v10/app/acquire_free_odds_sample.py"
+      - "football-quant-system-v10/app/audit_free_odds_baseline.py"
+      - ".github/workflows/football-v11-market-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: football-quant-system-v10/requirements.txt
+      - name: Install baseline runtime
+        run: python -m pip install -r football-quant-system-v10/requirements.txt
+      - name: Download and verify CC BY 4.0 historical odds sample
+        run: python football-quant-system-v10/app/acquire_free_odds_sample.py --sport football
+      - name: Audit bookmaker closing-market baseline
+        run: python football-quant-system-v10/app/audit_free_odds_baseline.py --sport football
+      - name: Upload licensed odds sample and market audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-v11-market-validation-${{ github.run_id }}
+          path: football-quant-system-v10/data/historical_odds/
+          retention-days: 90
+          if-no-files-found: error

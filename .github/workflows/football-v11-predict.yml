@@ -1,12 +1,12 @@
-name: Football V11 page-capture runner (research; uncalibrated)
+name: Football V11 production page-capture prediction
 
 on:
   push:
     branches:
       - v11/integrated
     paths:
-      - "football-quant-system-v10/data/page-captures/inbox/**/*.json"
-      - "football-quant-system-v10/data/page-captures/inbox/*.json"
+      - "football-quant-system-v10/data/page-captures/**/*.json"
+      - "football-quant-system-v10/data/page-captures/*.json"
   workflow_dispatch:
     inputs:
       capture_path:
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: football-v11-prediction-archive
+  group: football-v11-archive-serial
   cancel-in-progress: false
 
 jobs:
@@ -64,9 +64,9 @@ jobs:
           else
             before="${{ github.event.before }}"
             if [[ "${before}" =~ ^0+$ ]]; then
-              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" ls-tree -r --name-only "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures/inbox")
+              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" ls-tree -r --name-only "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures")
             else
-              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" diff --name-only "${before}" "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures/inbox")
+              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" diff --name-only "${before}" "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures")
             fi
             for file in "${changed[@]}"; do
               [[ "${file}" == *.json && "${file}" != *.smoke.json ]] || continue
@@ -82,17 +82,18 @@ jobs:
           for capture in "${captures[@]}"; do
             echo "Processing capture: ${capture}"
             python -m scripts.run_prediction --capture "${capture}"  --simulations "${SIMULATIONS}"
+            python scripts/import_capture_to_ledger.py "${capture}"
           done
       - name: Persist Football V11 prediction archive
         run: |
           set -euo pipefail
           git -C "$GITHUB_WORKSPACE" config user.name "github-actions[bot]"
           git -C "$GITHUB_WORKSPACE" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$GITHUB_WORKSPACE" add football-quant-system-v10/data/prediction-archive.sqlite3 football-quant-system-v10/data/events
+          git -C "$GITHUB_WORKSPACE" add football-quant-system-v10/data/prediction-archive.sqlite3 football-quant-system-v10/data/events football-quant-system-v10/data/market-history
           if git -C "$GITHUB_WORKSPACE" diff --cached --quiet; then
             echo "No new prediction archive output."
             exit 0
           fi
-          git -C "$GITHUB_WORKSPACE" commit -m "archive: Football V10 page predictions"
+          git -C "$GITHUB_WORKSPACE" commit -m "archive: Football V11 predictions and market ledger"
           git -C "$GITHUB_WORKSPACE" pull --rebase origin "$GITHUB_REF_NAME"
           git -C "$GITHUB_WORKSPACE" push origin "HEAD:$GITHUB_REF_NAME"

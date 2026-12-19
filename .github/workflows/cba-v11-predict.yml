@@ -1,12 +1,12 @@
-name: CBA V11 page-capture runner (research; uncalibrated)
+name: CBA V11 production page-capture prediction
 
 on:
   push:
     branches:
       - v11/integrated
     paths:
-      - "cba-quant-system-v10/data/page-captures/inbox/**/*.json"
-      - "cba-quant-system-v10/data/page-captures/inbox/*.json"
+      - "cba-quant-system-v10/data/page-captures/**/*.json"
+      - "cba-quant-system-v10/data/page-captures/*.json"
   workflow_dispatch:
     inputs:
       capture_path:
@@ -34,7 +34,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cba-v11-prediction-archive
+  group: cba-v11-archive-serial
   cancel-in-progress: false
 
 jobs:
@@ -75,9 +75,9 @@ jobs:
           else
             before="${{ github.event.before }}"
             if [[ "${before}" =~ ^0+$ ]]; then
-              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" ls-tree -r --name-only "${GITHUB_SHA}" -- "cba-quant-system-v10/data/page-captures/inbox")
+              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" ls-tree -r --name-only "${GITHUB_SHA}" -- "cba-quant-system-v10/data/page-captures")
             else
-              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" diff --name-only "${before}" "${GITHUB_SHA}" -- "cba-quant-system-v10/data/page-captures/inbox")
+              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" diff --name-only "${before}" "${GITHUB_SHA}" -- "cba-quant-system-v10/data/page-captures")
             fi
             for file in "${changed[@]}"; do
               [[ "${file}" == *.json && "${file}" != *.smoke.json ]] || continue
@@ -93,17 +93,18 @@ jobs:
           for capture in "${captures[@]}"; do
             echo "Processing capture: ${capture}"
             python -m scripts.run_prediction --capture "${capture}" --first-season "${FIRST_SEASON}" --last-season "${LAST_SEASON}" --simulations "${SIMULATIONS}"
+            python scripts/import_capture_to_ledger.py "${capture}"
           done
       - name: Persist CBA V11 prediction archive
         run: |
           set -euo pipefail
           git -C "$GITHUB_WORKSPACE" config user.name "github-actions[bot]"
           git -C "$GITHUB_WORKSPACE" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C "$GITHUB_WORKSPACE" add cba-quant-system-v10/data/prediction-archive.sqlite3 cba-quant-system-v10/data/events
+          git -C "$GITHUB_WORKSPACE" add cba-quant-system-v10/data/prediction-archive.sqlite3 cba-quant-system-v10/data/events cba-quant-system-v10/data/market-history
           if git -C "$GITHUB_WORKSPACE" diff --cached --quiet; then
             echo "No new prediction archive output."
             exit 0
           fi
-          git -C "$GITHUB_WORKSPACE" commit -m "archive: CBA V10 page predictions"
+          git -C "$GITHUB_WORKSPACE" commit -m "archive: CBA V11 predictions and market ledger"
           git -C "$GITHUB_WORKSPACE" pull --rebase origin "$GITHUB_REF_NAME"
           git -C "$GITHUB_WORKSPACE" push origin "HEAD:$GITHUB_REF_NAME"

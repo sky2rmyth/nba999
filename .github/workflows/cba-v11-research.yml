@@ -2,8 +2,9 @@ name: CBA V11 research tests
 on:
   push:
     branches: [v11/integrated]
-  pull_request:
-    branches: [v11/integrated]
+    paths:
+      - "cba-quant-system-v10/**"
+      - ".github/workflows/cba-v11-research.yml"
   schedule:
     - cron: '30 2 * * *'
   workflow_dispatch:

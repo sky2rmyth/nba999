@@ -5,7 +5,7 @@ on:
     paths:
       - "nba-quant-system-v10/scripts/rebuild_v11_market_calibration.py"
       - "nba-quant-system-v10/app/v11_calibration_audit.py"
-      - ".github/workflows/v11-nba-market-calibration.yml"
+      - ".github/workflows/nba-v11-market-calibration.yml"
   workflow_dispatch:
 permissions:
   contents: write

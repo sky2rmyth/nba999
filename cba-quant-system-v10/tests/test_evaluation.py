@@ -27,26 +27,40 @@ def test_walk_forward_splits_by_time_without_shuffle():
 
 def test_walk_forward_requires_holdout():
     with pytest.raises(ValueError):
-        chronological_walk_forward([{"event_time":"2026-12-01T12:00:00+08:00"}])
+        chronological_walk_forward([{"event_time": "2026-12-01T12:00:00+08:00"}])
 
 
 def test_metrics_include_roi_calibration_drawdown_and_only_comparable_clv():
     rows = [
-        {"selection":"HOME","market":"spread","line":-4.5,"odds":1.9,
-         "conditional_probability":.6,"settlement_status":"win","closing_line":-5.5},
-        {"selection":"UNDER","market":"total","line":195.5,"odds":1.9,
-         "conditional_probability":.55,"settlement_status":"loss"},
-        {"selection":"OVER","market":"total","line":188.5,"odds":1.9,
-         "conditional_probability":.58,"settlement_status":"push","closing_line":187.5},
+        {"selection": "HOME", "market": "spread", "line": -4.5, "odds": 1.9,
+         "conditional_probability": .6, "settlement_status": "win", "closing_line": -5.5},
+        {"selection": "UNDER", "market": "total", "line": 195.5, "odds": 1.9,
+         "conditional_probability": .55, "settlement_status": "loss"},
+        {"selection": "OVER", "market": "total", "line": 188.5, "odds": 1.9,
+         "conditional_probability": .58, "settlement_status": "push", "closing_line": 187.5},
     ]
     result = evaluate_records(rows)
-    assert result["bet_count"] == 2
+    assert result["bet_count"] == 3
     assert result["wins"] == 1 and result["losses"] == 1
-    assert result["roi"] == pytest.approx(-.05)
+    assert result["roi"] == pytest.approx((.9 - 1.0) / 3)
     assert result["brier_score"] is not None
     assert result["log_loss"] is not None
-    assert result["clv_sample_count"] == 2  # comparable closing line supplied for win and push only? push excluded from bet CLV
+    assert result["clv_sample_count"] == 2
     assert result["max_drawdown"] > 0
+
+
+def test_quarter_spread_and_total_half_settlement():
+    # Home -0.25: 50% at 0, 50% at -0.5. A draw is half loss for HOME.
+    assert settle_prediction("spread", "HOME", -0.25, 100, 100) == "half_loss"
+    assert settle_prediction("spread", "AWAY", -0.25, 100, 100) == "half_win"
+    # Over 200.25 at exactly 200: half push at 200, half loss at 200.5.
+    assert settle_prediction("total", "OVER", 200.25, 100, 100) == "half_loss"
+    assert settle_prediction("total", "UNDER", 200.25, 100, 100) == "half_win"
+
+
+def test_invalid_line_increment_is_rejected():
+    with pytest.raises(ValueError, match="0.25"):
+        settle_prediction("spread", "HOME", 1.125, 100, 100)
 
 
 def test_settlement_rejects_selection_from_another_market():

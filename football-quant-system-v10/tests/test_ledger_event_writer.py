@@ -45,8 +45,8 @@ def test_verified_result_settles_recommendations_and_quarter_line(tmp_path):
       "model_version":"V10","decision":"PASS",
       "simulation":{"runs":1000,"seed":7,"source":"test","parameters":{"total_line":2.75}},
       "recommendations":[
-        {"market":"asian_handicap","selection":"客队 +0.75","decision":"PASS"},
-        {"market":"total","selection":"小于2.75球","decision":"PASS"}]}
+        {"market":"asian_handicap","selection":"客队 +0.25","decision":"PASS"},
+        {"market":"total","selection":"小于1.75球","decision":"PASS"}]}
     (pred_dir/"f-1.json").write_text(json.dumps(pred,ensure_ascii=False),encoding="utf-8")
     result = {"sport":"football","status":"final","match_id":"F-100",
       "home_team":"主队","away_team":"客队","final_score":{"home":1,"away":1},
@@ -55,7 +55,7 @@ def test_verified_result_settles_recommendations_and_quarter_line(tmp_path):
     assert out["created"] == 2
     rows = [json.loads(p.read_text()) for p in (root/"data/events/settlements").glob("*.json")]
     by_market = {x["market"]:x for x in rows}
-    assert by_market["asian_handicap"]["line"] == -0.75
+    assert by_market["asian_handicap"]["line"] == -0.25
     assert by_market["asian_handicap"]["status"] == "half_win"
-    assert by_market["total"]["line"] == 2.75
+    assert by_market["total"]["line"] == 1.75
     assert by_market["total"]["status"] == "half_loss"

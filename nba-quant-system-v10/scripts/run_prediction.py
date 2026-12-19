@@ -1,4 +1,4 @@
-"""Execute one validated NBA V10 page capture through the isolated model pipeline."""
+"""Execute one validated NBA V11 page capture through the isolated model pipeline."""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +16,24 @@ from app.page_snapshot import validate_page_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
+NBA_TEAM_ALIASES = {
+    "亚特兰大老鹰": "Atlanta Hawks", "波士顿凯尔特人": "Boston Celtics",
+    "布鲁克林篮网": "Brooklyn Nets", "夏洛特黄蜂": "Charlotte Hornets",
+    "芝加哥公牛": "Chicago Bulls", "克利夫兰骑士": "Cleveland Cavaliers",
+    "达拉斯独行侠": "Dallas Mavericks", "丹佛掘金": "Denver Nuggets",
+    "底特律活塞": "Detroit Pistons", "金州勇士": "Golden State Warriors",
+    "休斯顿火箭": "Houston Rockets", "印第安纳步行者": "Indiana Pacers",
+    "洛杉矶快船": "LA Clippers", "洛杉矶湖人": "Los Angeles Lakers",
+    "孟菲斯灰熊": "Memphis Grizzlies", "迈阿密热火": "Miami Heat",
+    "密尔沃基雄鹿": "Milwaukee Bucks", "明尼苏达森林狼": "Minnesota Timberwolves",
+    "新奥尔良鹈鹕": "New Orleans Pelicans", "纽约尼克斯": "New York Knicks",
+    "俄克拉荷马雷霆": "Oklahoma City Thunder", "奥兰多魔术": "Orlando Magic",
+    "费城76人": "Philadelphia 76ers", "菲尼克斯太阳": "Phoenix Suns",
+    "波特兰开拓者": "Portland Trail Blazers", "萨克拉门托国王": "Sacramento Kings",
+    "圣安东尼奥马刺": "San Antonio Spurs", "多伦多猛龙": "Toronto Raptors",
+    "犹他爵士": "Utah Jazz", "华盛顿奇才": "Washington Wizards",
+}
+
 
 def normalize_titan007_structured_capture(payload: dict[str, Any]) -> dict[str, Any]:
     """Convert browser-extractor NBA JSON into the normalized V11 snapshot contract."""
@@ -24,7 +42,8 @@ def normalize_titan007_structured_capture(payload: dict[str, Any]) -> dict[str, 
     if str(payload.get("sport", "")).lower() != "nba" or not payload.get("companies"):
         raise ValueError("NBA capture must be normalized or use the Titan007 structured capture schema")
     event_id = str(payload.get("event_id") or "")
-    home, away = payload.get("home_team"), payload.get("away_team")
+    home = NBA_TEAM_ALIASES.get(str(payload.get("home_team") or ""), payload.get("home_team"))
+    away = NBA_TEAM_ALIASES.get(str(payload.get("away_team") or ""), payload.get("away_team"))
     tipoff = str(payload.get("tipoff") or "")
     if not event_id or not home or not away or not tipoff:
         raise ValueError("structured NBA capture requires event_id, teams and tipoff")
@@ -132,6 +151,7 @@ def main() -> None:
     if not capture_path.is_relative_to(capture_root) or not capture_path.is_file():
         raise ValueError("--capture must name an existing JSON file inside data/page-captures")
     payload = json.loads(capture_path.read_text(encoding="utf-8"))
+    payload = normalize_titan007_structured_capture(payload)
     snapshot = validate_page_snapshot(payload)
     if snapshot.sport != "nba":
         raise ValueError("capture sport must be nba")

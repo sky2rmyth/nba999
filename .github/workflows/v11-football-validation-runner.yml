@@ -2,8 +2,6 @@ name: Football V11 isolated validation runner
 on:
   push:
     branches: [v11/nba-experiments]
-    paths:
-      - ".github/workflows/v11-football-validation-runner.yml"
   workflow_dispatch:
 jobs:
   validate-football:

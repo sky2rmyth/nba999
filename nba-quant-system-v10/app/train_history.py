@@ -129,6 +129,36 @@ def fit(X,y,cut):
 
 
 
+def load_settlement_ledger():
+    """Summarize verified postgame outcomes; never leak them into pregame score features."""
+    path = DATA_DIR / "history" / "settlement-ledger.jsonl"
+    rows, malformed = [], 0
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+                if row.get("sport") == SPORT_NAME and row.get("source_url") and row.get("verified_at"):
+                    rows.append(row)
+            except json.JSONDecodeError:
+                malformed += 1
+    return {
+        "file": path.name,
+        "event_count": len(rows),
+        "unique_prediction_count": len({r.get("prediction_id") for r in rows}),
+        "market_counts": {m: sum(r.get("market") == m for r in rows)
+                          for m in sorted({r.get("market") for r in rows if r.get("market")})},
+        "status_counts": {s: sum(r.get("status") == s for r in rows)
+                          for s in sorted({r.get("status") for r in rows if r.get("status")})},
+        "probability_observation_count": sum(r.get("probability") is not None or r.get("probability_components") is not None for r in rows),
+        "production_calibration_eligible_count": sum(r.get("production_calibration_eligible") is True for r in rows),
+        "diagnostic_only_count": sum(r.get("production_calibration_eligible") is not True for r in rows),
+        "malformed_lines": malformed,
+        "usage": "Verified outcomes are available for postgame evaluation; only explicitly production-calibrated probabilities may fit betting calibrators. Never use result fields as pregame features."
+    }
+
+
 def load_analysis_feedback_pool():
     """Read prior match-analysis records without leaking uncalibrated picks into score fitting."""
     import glob
@@ -156,6 +186,7 @@ def load_analysis_feedback_pool():
         "prediction_missing_count": sum(r.get("label_status") == "result_known_prediction_missing" for r in records),
         "production_calibration_eligible_count": sum(r.get("production_model_fit_eligible") is True for r in records),
         "malformed_lines": malformed,
+        "settlement_ledger": load_settlement_ledger(),
         "policy": "Feedback records are ingested for audit and future market calibration; only explicitly eligible production probabilities may fit a betting calibrator. They are not added to score-model fitting.",
     }
 

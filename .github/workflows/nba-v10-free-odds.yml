@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/nba-v10-free-odds.yml"
       - "nba-quant-system-v10/app/acquire_free_odds_sample.py"
+      - "nba-quant-system-v10/app/audit_free_odds_baseline.py"
   workflow_dispatch:
   schedule:
     - cron: "30 2 * * 1"
@@ -21,6 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Download and validate CC BY 4.0 sample
         run: python nba-quant-system-v10/app/acquire_free_odds_sample.py --sport nba
+      - name: Calculate descriptive closing-market baseline
+        run: python nba-quant-system-v10/app/audit_free_odds_baseline.py --sport nba
       - name: Upload sport-specific odds archive
         uses: actions/upload-artifact@v4
         with:

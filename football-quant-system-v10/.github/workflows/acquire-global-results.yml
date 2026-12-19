@@ -3,7 +3,7 @@ on:
   push:
     branches: [v10/football-independent]
     paths:
-      - football-quant-system-v10/app/acquire_global_results.py
+      - football-quant-system-v10/app/acquire_global_results.py\n      - football-quant-system-v10/app/validate_global_results.py\n      - football-quant-system-v10/tests/test_validate_global_results.py
       - football-quant-system-v10/.github/workflows/acquire-global-results.yml
   workflow_dispatch:
   schedule:

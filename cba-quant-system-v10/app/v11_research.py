@@ -385,8 +385,8 @@ def compare_optional_boosters(x, y_home, y_away, train_end: int) -> dict[str, An
             pred = model.predict(x[train_end:])
             blend = 0.5 * ridge_pred + 0.5 * pred
             report["candidates"].setdefault(name, {})[side] = {
-                "mae": float(mean_absolute_error(y[train_end:], pred)),
-                "rmse": float(mean_squared_error(y[train_end:], pred) ** 0.5),
+                "mae": float(np.mean(np.abs(y[train_end:] - pred))),
+                "rmse": float(np.sqrt(np.mean((y[train_end:] - pred) ** 2))),
             }
             report["candidates"].setdefault("ridge_50_" + name + "_50", {})[side] = {
                 "mae": float(np.mean(np.abs(y[train_end:] - blend))),

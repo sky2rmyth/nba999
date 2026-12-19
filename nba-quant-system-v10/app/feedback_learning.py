@@ -20,7 +20,7 @@ def read_jsonl(path):
 
 def settle(market, selection, line, score):
     h,a=float(score["home"]),float(score["away"])
-    if market=="1x2":
+    if market in {"1x2","moneyline"}:
         actual="HOME" if h>a else "AWAY" if a>h else "DRAW"
         return "win" if selection==actual else "loss"
     if line is None: return None

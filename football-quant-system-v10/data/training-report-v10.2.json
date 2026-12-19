@@ -1,6 +1,6 @@
 {
   "model_version": "FOOTBALL-V10.2-CC0-EXPANDING",
-  "trained_at": "2026-12-19T05:29:34.424601+00:00",
+  "trained_at": "2026-12-19T05:31:07.446774+00:00",
   "data_source": "OpenFootball football.json, CC0 public domain",
   "data_sha256": "8cc1a2696b9f8e2dec0aca729e4b6032fe19ffbc165c2e7eeb32d046aea7590f",
   "source_files": [
@@ -21,7 +21,9 @@
     "policy": "Feedback records are retained for audit and future market calibration; uncalibrated/manual probabilities are not used to fit production probabilities."
   },
   "error_analysis_pool": {
-    "file": "error-analysis-2026-12-18.jsonl",
+    "files": [
+      "error-analysis-2026-12-18.jsonl"
+    ],
     "record_count": 5,
     "market_counts": {
       "1x2": 1,
@@ -29,6 +31,7 @@
       "total": 1
     },
     "root_cause_confirmed_count": 0,
+    "control_sample_count": 0,
     "malformed_lines": 0,
     "usage": "postgame diagnostic and future model-improvement evidence only; never a pregame feature or direct score-model label"
   },

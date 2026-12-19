@@ -32,8 +32,8 @@ def test_cba_candidate_benchmark():
     x=np.arange(240,dtype=float).reshape(80,3)/10
     y=x[:,0]-x[:,1]
     result=compare_score_regressors(x,y+100,y+95,60)
-    assert result["protocol"]=="chronological_holdout_no_shuffle"
-    assert len(result["results"])==4
+    assert result["protocol"]=="chronological_holdout_plus_three_expanding_forward_folds"
+    assert len(result["results"])==4\n    assert len(result["forward_folds"])==3
 
 
 def test_pregame_builder_batches_identical_timestamps():

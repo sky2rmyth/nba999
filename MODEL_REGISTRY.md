@@ -33,6 +33,16 @@ This branch is the single integration target for all three independent sports mo
 
 The three prediction workflows are deliberately named by sport to avoid the old same-name `predict.yml` collision. They all target the `v11/integrated` branch and only respond to their own package's page-capture paths or explicit workflow dispatch.
 
+
+## New capture intake
+
+Automatic page-capture prediction is restricted to new files placed under the sport-specific inbox:
+- NBA: `nba-quant-system-v10/data/page-captures/inbox/*.json`
+- CBA: `cba-quant-system-v10/data/page-captures/inbox/*.json`
+- Football: `football-quant-system-v10/data/page-captures/inbox/*.json`
+
+Existing page-capture history is retained but is not automatically replayed when the integration branch is first created. Manual workflow dispatch remains available for an explicitly selected capture path. This prevents old snapshots, smoke fixtures, and incomplete historical captures from being mistaken for new prediction requests.
+
 ## Cleanup policy
 
 Historical records, snapshots, settlement ledgers, and model artifacts are retained. Legacy branches and old V10 directories are not deleted until a verified replacement and archive-integrity check exist. Duplicate shared workflow names are not copied into this branch; the sport-specific workflows above are canonical.

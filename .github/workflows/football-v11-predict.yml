@@ -5,8 +5,8 @@ on:
     branches:
       - v11/integrated
     paths:
-      - "football-quant-system-v10/data/page-captures/**/*.json"
-      - "football-quant-system-v10/data/page-captures/*.json"
+      - "football-quant-system-v10/data/page-captures/inbox/**/*.json"
+      - "football-quant-system-v10/data/page-captures/inbox/*.json"
   workflow_dispatch:
     inputs:
       capture_path:
@@ -64,9 +64,9 @@ jobs:
           else
             before="${{ github.event.before }}"
             if [[ "${before}" =~ ^0+$ ]]; then
-              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" ls-tree -r --name-only "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures")
+              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" ls-tree -r --name-only "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures/inbox")
             else
-              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" diff --name-only "${before}" "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures")
+              mapfile -t changed < <(git -C "$GITHUB_WORKSPACE" diff --name-only "${before}" "${GITHUB_SHA}" -- "football-quant-system-v10/data/page-captures/inbox")
             fi
             for file in "${changed[@]}"; do
               [[ "${file}" == *.json && "${file}" != *.smoke.json ]] || continue

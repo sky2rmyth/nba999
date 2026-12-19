@@ -1,3 +1,5 @@
+> **Important scope note (2026-12-19):** This file documents the earlier licensed-sample audit using the HistGradientBoosting score baseline. It is **not** a V11 Ridge+Elo calibration result. The reproducible V11 reconstruction and current promotion decision are in [NBA-V11-RECONSTRUCTED-CALIBRATION.md](NBA-V11-RECONSTRUCTED-CALIBRATION.md). Do not transfer this file's calibrator or metrics to V11.
+
 # NBA V11 — real historical market validation (first licensed sample)
 
 Run: GitHub Actions `50469459801`  

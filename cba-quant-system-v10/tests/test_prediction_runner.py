@@ -20,7 +20,7 @@ def payload(sport="cba"):
 
 
 def test_runner_rejects_non_cba_capture():
-    with pytest.raises(ValueError, match="CBA package accepts CBA snapshots only"):
+    with pytest.raises(ValueError, match="non-CBA"):
         run_capture_payload(payload("nba"), [], database_path="unused.sqlite")
 
 
